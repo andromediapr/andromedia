@@ -3,6 +3,48 @@
 <head>
 <meta charset="utf-8">
 <style id="amGalCss">
+/* ---------- Beni bul: yüzle fotoğraf arama ---------- */
+.fb-btn{justify-self:start;width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:.6rem;margin-top:1.1rem;padding:.85rem 1.3rem .85rem .9rem;border:0;border-radius:999px;cursor:pointer;color:#fff;font:800 .95rem var(--f-ui,'Manrope',sans-serif);
+  background:linear-gradient(135deg,#067D7A 0%,#2BA3A2 45%,#EF2953 120%);box-shadow:0 18px 34px -18px rgba(6,90,90,.9),inset 0 2px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.fb-btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(239,41,83,.7),inset 0 2px 0 rgba(255,255,255,.35)}
+.fb-btn i{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-style:normal}
+.fb-btn i svg{width:1.15rem;height:1.15rem}
+.fb-btn small{display:block;font:700 .62rem var(--f-mono,'Space Mono',monospace);letter-spacing:.16em;opacity:.85;text-transform:uppercase}
+.fb-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:fbShine 3.6s ease-in-out infinite}
+@keyframes fbShine{55%,100%{transform:translateX(120%)}}
+.fb{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;padding:1rem;background:rgba(6,14,16,.82);opacity:0;transition:opacity .3s}
+.fb.on{opacity:1}
+.fb-box{position:relative;width:min(30rem,100%);max-height:94vh;overflow:auto;border-radius:26px;background:#FBFAF5;color:#0E1414;padding:1.6rem 1.5rem 1.4rem;text-align:center;
+  box-shadow:0 50px 100px -30px rgba(0,0,0,.7);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+html[data-theme="koyu"] .fb-box{background:#101A1C;color:#EAF4F3}
+.fb.on .fb-box{transform:none}
+.fb-x{position:absolute;right:.9rem;top:.9rem;width:2.3rem;height:2.3rem;border:0;border-radius:50%;background:rgba(14,20,20,.07);color:inherit;cursor:pointer;font-size:1rem}
+html[data-theme="koyu"] .fb-x{background:rgba(255,255,255,.08)}
+.fb-ic{width:4.2rem;height:4.2rem;margin:.2rem auto .8rem;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#067D7A,#2BA3A2 50%,#EF2953);box-shadow:0 14px 30px -14px rgba(6,90,90,.9)}
+.fb-ic svg{width:2rem;height:2rem}
+.fb h3{margin:0 0 .4rem;font:800 1.5rem/1.1 var(--f-disp,'Syne',sans-serif);letter-spacing:-.02em}
+.fb p{margin:.3rem 0;font:500 .92rem/1.55 var(--f-ui,'Manrope',sans-serif);opacity:.85}
+.fb ul{text-align:left;margin:.9rem 0 1rem;padding:0;list-style:none;display:grid;gap:.5rem}
+.fb li{display:flex;gap:.6rem;align-items:flex-start;font:600 .86rem/1.45 var(--f-ui,'Manrope',sans-serif);padding:.6rem .75rem;border-radius:14px;background:rgba(43,163,162,.08)}
+.fb li b{flex:none;color:#067D7A}
+.fb .go{width:100%;justify-content:center;margin-top:.4rem;padding:.95rem 1.2rem;border:0;border-radius:999px;cursor:pointer;color:#fff;font:800 1rem var(--f-ui,'Manrope',sans-serif);background:linear-gradient(180deg,#FC7189,#EF2953);box-shadow:0 14px 28px -14px rgba(239,41,83,.9)}
+.fb .go:disabled{opacity:.45;cursor:not-allowed}
+.fb .lnk{display:inline-block;margin-top:.7rem;font:700 .78rem var(--f-ui,'Manrope',sans-serif);color:#067D7A}
+.fb-cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;margin:.6rem auto .8rem;border-radius:22px;overflow:hidden;background:#000}
+.fb-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.fb-cam .ov{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 30% at 50% 45%,transparent 98%,rgba(0,0,0,.55) 100%)}
+.fb-cam .ring{position:absolute;left:50%;top:45%;width:68%;height:60%;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed rgba(255,255,255,.7);transition:border-color .3s,box-shadow .3s}
+.fb-cam.ok .ring{border:3px solid #5CFFC8;box-shadow:0 0 0 6px rgba(92,255,200,.18),0 0 40px rgba(92,255,200,.45)}
+.fb-cam .scan{position:absolute;left:16%;right:16%;height:3px;top:15%;background:linear-gradient(90deg,transparent,#5CFFC8,transparent);box-shadow:0 0 18px #5CFFC8;opacity:0}
+.fb-cam.busy .scan{opacity:1;animation:fbScan 1.1s ease-in-out infinite alternate}
+@keyframes fbScan{to{top:74%}}
+.fb-st{font:700 .78rem var(--f-mono,'Space Mono',monospace);letter-spacing:.08em;min-height:1.3em;color:#067D7A}
+.fb-st.err{color:#EF2953}
+.fb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fb-flash.on{animation:fbFl .45s ease-out}
+@keyframes fbFl{from{opacity:.9}to{opacity:0}}
+.fb-prog{height:6px;border-radius:9px;background:rgba(43,163,162,.15);overflow:hidden;margin:.6rem 0}
+.fb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2BA3A2,#EF2953);transition:width .3s}
 /* ---------- Site içi Drive galerisi ---------- */
 .dv{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;background:rgba(6,14,16,.86);color:#EAF4F3;opacity:0;transition:opacity .3s}
 .dv.on{opacity:1}
@@ -3723,7 +3765,7 @@ var ALBUMLER = [
   function src(){var t=document.getElementById('osSrc').textContent;return t.replace(/<\\\/script/gi,'<'+'/script').replace(/<\\!--/g,'<!--')}
   function mount(){
     if(frame)return;
-    frame=document.createElement('iframe');frame.className='os-frame';frame.title='AndroMedia OS';frame.setAttribute('allow','autoplay; clipboard-write');
+    frame=document.createElement('iframe');frame.className='os-frame';frame.title='AndroMedia OS';frame.setAttribute('allow','autoplay; clipboard-write; camera');
     frame.srcdoc=src();document.body.appendChild(frame);
     document.documentElement.classList.add('os-on');
     try{sessionStorage.setItem(KEY,'1')}catch(e){}
@@ -4203,6 +4245,48 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
 <head>
 <meta charset="utf-8">
 <style id="amGalCss">
+/* ---------- Beni bul: yüzle fotoğraf arama ---------- */
+.fb-btn{justify-self:start;width:fit-content;max-width:100%;display:inline-flex;align-items:center;gap:.6rem;margin-top:1.1rem;padding:.85rem 1.3rem .85rem .9rem;border:0;border-radius:999px;cursor:pointer;color:#fff;font:800 .95rem var(--f-ui,'Manrope',sans-serif);
+  background:linear-gradient(135deg,#067D7A 0%,#2BA3A2 45%,#EF2953 120%);box-shadow:0 18px 34px -18px rgba(6,90,90,.9),inset 0 2px 0 rgba(255,255,255,.35);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.fb-btn:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(239,41,83,.7),inset 0 2px 0 rgba(255,255,255,.35)}
+.fb-btn i{width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.2);font-style:normal}
+.fb-btn i svg{width:1.15rem;height:1.15rem}
+.fb-btn small{display:block;font:700 .62rem var(--f-mono,'Space Mono',monospace);letter-spacing:.16em;opacity:.85;text-transform:uppercase}
+.fb-btn:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);animation:fbShine 3.6s ease-in-out infinite}
+@keyframes fbShine{55%,100%{transform:translateX(120%)}}
+.fb{position:fixed;inset:0;z-index:2147483300;display:grid;place-items:center;padding:1rem;background:rgba(6,14,16,.82);opacity:0;transition:opacity .3s}
+.fb.on{opacity:1}
+.fb-box{position:relative;width:min(30rem,100%);max-height:94vh;overflow:auto;border-radius:26px;background:#FBFAF5;color:#0E1414;padding:1.6rem 1.5rem 1.4rem;text-align:center;
+  box-shadow:0 50px 100px -30px rgba(0,0,0,.7);transform:translateY(24px) scale(.97);transition:transform .45s cubic-bezier(.16,1,.3,1)}
+html[data-theme="koyu"] .fb-box{background:#101A1C;color:#EAF4F3}
+.fb.on .fb-box{transform:none}
+.fb-x{position:absolute;right:.9rem;top:.9rem;width:2.3rem;height:2.3rem;border:0;border-radius:50%;background:rgba(14,20,20,.07);color:inherit;cursor:pointer;font-size:1rem}
+html[data-theme="koyu"] .fb-x{background:rgba(255,255,255,.08)}
+.fb-ic{width:4.2rem;height:4.2rem;margin:.2rem auto .8rem;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#067D7A,#2BA3A2 50%,#EF2953);box-shadow:0 14px 30px -14px rgba(6,90,90,.9)}
+.fb-ic svg{width:2rem;height:2rem}
+.fb h3{margin:0 0 .4rem;font:800 1.5rem/1.1 var(--f-disp,'Syne',sans-serif);letter-spacing:-.02em}
+.fb p{margin:.3rem 0;font:500 .92rem/1.55 var(--f-ui,'Manrope',sans-serif);opacity:.85}
+.fb ul{text-align:left;margin:.9rem 0 1rem;padding:0;list-style:none;display:grid;gap:.5rem}
+.fb li{display:flex;gap:.6rem;align-items:flex-start;font:600 .86rem/1.45 var(--f-ui,'Manrope',sans-serif);padding:.6rem .75rem;border-radius:14px;background:rgba(43,163,162,.08)}
+.fb li b{flex:none;color:#067D7A}
+.fb .go{width:100%;justify-content:center;margin-top:.4rem;padding:.95rem 1.2rem;border:0;border-radius:999px;cursor:pointer;color:#fff;font:800 1rem var(--f-ui,'Manrope',sans-serif);background:linear-gradient(180deg,#FC7189,#EF2953);box-shadow:0 14px 28px -14px rgba(239,41,83,.9)}
+.fb .go:disabled{opacity:.45;cursor:not-allowed}
+.fb .lnk{display:inline-block;margin-top:.7rem;font:700 .78rem var(--f-ui,'Manrope',sans-serif);color:#067D7A}
+.fb-cam{position:relative;width:100%;aspect-ratio:3/4;max-height:62vh;margin:.6rem auto .8rem;border-radius:22px;overflow:hidden;background:#000}
+.fb-cam video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.fb-cam .ov{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 30% at 50% 45%,transparent 98%,rgba(0,0,0,.55) 100%)}
+.fb-cam .ring{position:absolute;left:50%;top:45%;width:68%;height:60%;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed rgba(255,255,255,.7);transition:border-color .3s,box-shadow .3s}
+.fb-cam.ok .ring{border:3px solid #5CFFC8;box-shadow:0 0 0 6px rgba(92,255,200,.18),0 0 40px rgba(92,255,200,.45)}
+.fb-cam .scan{position:absolute;left:16%;right:16%;height:3px;top:15%;background:linear-gradient(90deg,transparent,#5CFFC8,transparent);box-shadow:0 0 18px #5CFFC8;opacity:0}
+.fb-cam.busy .scan{opacity:1;animation:fbScan 1.1s ease-in-out infinite alternate}
+@keyframes fbScan{to{top:74%}}
+.fb-st{font:700 .78rem var(--f-mono,'Space Mono',monospace);letter-spacing:.08em;min-height:1.3em;color:#067D7A}
+.fb-st.err{color:#EF2953}
+.fb-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.fb-flash.on{animation:fbFl .45s ease-out}
+@keyframes fbFl{from{opacity:.9}to{opacity:0}}
+.fb-prog{height:6px;border-radius:9px;background:rgba(43,163,162,.15);overflow:hidden;margin:.6rem 0}
+.fb-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2BA3A2,#EF2953);transition:width .3s}
 /* ---------- Site içi Drive galerisi ---------- */
 .dv{position:fixed;inset:0;z-index:2147483100;display:flex;flex-direction:column;background:rgba(6,14,16,.86);color:#EAF4F3;opacity:0;transition:opacity .3s}
 .dv.on{opacity:1}
@@ -9128,13 +9212,13 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
     function isDir(f){return f.mimeType==='application/vnd.google-apps.folder'}
 
     var dv=null,stack=[],state=null;
-    function open(folder,title,href){
+    function open(folder,title,href,list){
       if(!dv){
         dv=document.createElement('div');dv.className='dv';
         dv.innerHTML='<div class="dv-top"><button type="button" class="dv-back" aria-label="'+T('Geri')+'" hidden>←</button><div class="dv-tt"><small></small><b></b></div><a class="dv-ext" target="_blank" rel="noopener">'+I.out+'<span>'+T("Drive'da aç")+'</span></a><button type="button" class="dv-x" aria-label="'+T('Kapat')+'">✕</button></div><div class="dv-body"></div>';
         document.body.appendChild(dv);
         dv.querySelector('.dv-x').onclick=close;
-        dv.querySelector('.dv-back').onclick=function(){stack.pop();var p=stack.pop();if(p)load(p.f,p.t,p.h)};
+        dv.querySelector('.dv-back').onclick=function(){stack.pop();var p=stack.pop();if(p)load(p.f,p.t,p.h,p.l)};
         dv.querySelector('.dv-body').addEventListener('click',function(e){
           var it=e.target.closest('.dv-it');if(!it)return;
           var f=state.files[+it.dataset.i];
@@ -9144,18 +9228,19 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
         requestAnimationFrame(function(){requestAnimationFrame(function(){dv.classList.add('on')})});
         document.documentElement.style.overflow='hidden';
       }
-      stack=[];load(folder,title,href);
+      stack=[];load(folder,title,href,list);
     }
     function close(){if(!dv)return;var d=dv;dv=null;d.classList.remove('on');setTimeout(function(){d.remove()},300);if(!document.querySelector('.gm'))document.documentElement.style.overflow=''}
     var io=null;
-    function load(folder,title,href){
-      stack.push({f:folder,t:title,h:href});
+    function load(folder,title,href,list){
+      stack.push({f:folder,t:title,h:href,l:list});
       state={folder:folder,files:[],media:[],token:null,busy:false,done:false,shown:0};
       dv.querySelector('.dv-back').hidden=stack.length<2;
       dv.querySelector('.dv-tt b').textContent=title||'';
       dv.querySelector('.dv-tt small').textContent=T('Yükleniyor…');
-      var ext=dv.querySelector('.dv-ext');ext.href=href||('https://drive.google.com/drive/folders/'+folder);
+      var ext=dv.querySelector('.dv-ext');ext.href=href||('https://drive.google.com/drive/folders/'+folder);ext.style.display=list?'none':'';
       var body=dv.querySelector('.dv-body');body.scrollTop=0;
+      if(list){body.innerHTML='<div class="dv-grid"></div>';state.files=list.slice();state.done=true;render();return}
       if(!KEY()){fail({},href);return}
       body.innerHTML='<div class="dv-grid">'+new Array(12).join('<div class="dv-sk"></div>')+'</div><div class="dv-more"></div>';
       if(CACHE[folder]){var c=CACHE[folder];state.files=c.files.slice();state.token=c.token;state.done=c.done;body.querySelector('.dv-grid').innerHTML='';render();watch();return}
@@ -9222,7 +9307,7 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
     function show(i){
       cur=i;var f=state.media[i],box=lb.querySelector('.lb-media'),n=state.media.length;
       lb.querySelector('.lb-n').textContent=(i+1)+' / '+n+(state.done?'':'+');
-      lb.querySelector('.lb-cap').textContent=f.name||'';
+      lb.querySelector('.lb-cap').textContent=(f.name||'')+(f.folder?' · '+f.folder:'');
       lb.querySelector('.dl').href='https://drive.google.com/uc?export=download&id='+f.id;
       lb.querySelector('.dr').href='https://drive.google.com/file/d/'+f.id+'/view';
       if(isVid(f)){box.innerHTML='<iframe src="https://drive.google.com/file/d/'+f.id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';return}
@@ -9248,6 +9333,114 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
       var t=a.querySelector('.nm,.t,b');open(id,t?t.textContent:(a.textContent||'').trim(),a.href);
     });
     window.__openDrive=open;
+    window.__openDriveList=function(f,t,sub){open('list',t,'',f);if(sub&&dv)dv.querySelector('.dv-tt small').textContent=sub};
+  })();
+<\/script>
+<script>
+  /* =====================================================================
+     Beni bul: ziyaretçinin selfie'si ile galerideki fotoğraflarını bulur.
+     Selfie cihazda işlenir; hiçbir yere gönderilmez, saklanmaz.
+     ===================================================================== */
+  (function(){
+    var FA='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
+    var LIM=.5; /* benzerlik eşiği: küçüldükçe daha seçici */
+    var T=function(t){return window.__tr?__tr(t):t};
+    var ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+    var IFACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15c1.6 1.3 4.4 1.3 6 0"/></svg>';
+    function KEY(){return typeof window.DRIVE_API_KEY==='string'&&window.DRIVE_API_KEY.length>20}
+    /* galeri başlığına düğmeyi ekle */
+    function addBtn(){
+      if(!KEY())return;var h=document.querySelector('#galeri .sec-head');if(!h||h.querySelector('.fb-btn'))return;
+      var b=document.createElement('button');b.type='button';b.className='fb-btn';
+      b.innerHTML='<i>'+IFACE+'</i><span>'+T('Fotoğraflarında kendini bul')+'<small>'+T('Selfie çek · yüz tanıma')+'</small></span>';
+      b.onclick=start;h.appendChild(b);
+    }
+    var libP=null,dbP=null;
+    function lib(){
+      if(libP)return libP;
+      libP=new Promise(function(res,rej){if(window.faceapi)return res();var s=document.createElement('script');s.src=FA;s.onload=res;s.onerror=function(){libP=null;rej(new Error('lib'))};document.head.appendChild(s)})
+        .then(function(){return Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(MODEL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)])});
+      return libP;
+    }
+    function db(){if(!dbP)dbP=fetch('yuzler.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('nodb');return r.json()}).catch(function(e){dbP=null;throw e});return dbP}
+    function dq(b){var s=atob(b),a=new Float32Array(128);for(var i=0;i<128;i++){var v=s.charCodeAt(i);a[i]=(v>127?v-256:v)/400}return a}
+    function dist(a,b){var s=0;for(var i=0;i<128;i++){var d=a[i]-b[i];s+=d*d}return Math.sqrt(s)}
+
+    var fb=null,stream=null,timer=null;
+    function shell(h){
+      if(!fb){fb=document.createElement('div');fb.className='fb';document.body.appendChild(fb);
+        fb.addEventListener('click',function(e){if(e.target===fb||e.target.closest('.fb-x'))close()});
+        requestAnimationFrame(function(){requestAnimationFrame(function(){fb&&fb.classList.add('on')})})}
+      fb.innerHTML='<div class="fb-box" role="dialog" aria-modal="true"><button type="button" class="fb-x" aria-label="'+T('Kapat')+'">✕</button>'+h+'</div>';
+      return fb.querySelector('.fb-box');
+    }
+    function stop(){clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+    function close(){stop();if(!fb)return;var f=fb;fb=null;f.classList.remove('on');setTimeout(function(){f.remove()},300)}
+    addEventListener('keydown',function(e){if(fb&&e.key==='Escape'){close();e.stopImmediatePropagation()}},true);
+    function start(){
+      lib().catch(function(){}); db().catch(function(){}); /* arka planda hazırlanmaya başla */
+      var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+T('Fotoğraflarında kendini bul')+'</h3><p>'+T('Bir selfie çek; galerideki etkinlik fotoğrafları arasından seni içerenleri gösterelim.')+'</p>'+
+        '<ul><li><b>①</b><span>'+T('Selfie yalnızca senin cihazında işlenir. Hiçbir yere gönderilmez, kaydedilmez.')+'</span></li>'+
+        '<li><b>②</b><span>'+T('Yüzünden çıkarılan sayısal iz, sadece galerideki fotoğraflarla karşılaştırılır ve sayfa kapanınca silinir.')+'</span></li>'+
+        '<li><b>③</b><span>'+T('Sadece canlı kamera ile arama yapılabilir; başkasının fotoğrafıyla arama yapılamaz.')+'</span></li></ul>'+
+        '<button type="button" class="go">'+T('Kabul ediyorum, kamerayı aç')+'</button><a class="lnk" href="gizlilik.html#yuz" target="_blank" rel="noopener">'+T('Gizlilik ve KVKK bilgisi')+' ↗</a>');
+      box.querySelector('.go').onclick=camera;
+    }
+    function camera(){
+      var box=shell('<h3>'+T('Yüzünü çerçeveye yerleştir')+'</h3><div class="fb-cam"><video playsinline muted autoplay></video><div class="ov"></div><div class="ring"></div><div class="scan"></div><div class="fb-flash"></div></div><div class="fb-st">'+T('Kamera açılıyor…')+'</div><button type="button" class="go" disabled>'+T('Fotoğraf çek ve ara')+'</button>');
+      var v=box.querySelector('video'),st=box.querySelector('.fb-st'),go=box.querySelector('.go'),cam=box.querySelector('.fb-cam');
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.className='fb-st err';st.textContent=T('Bu tarayıcı kamerayı desteklemiyor.');return}
+      navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:1280}},audio:false}).then(function(s){
+        stream=s;v.srcObject=s;v.play&&v.play();st.textContent=T('Yüz tanıma hazırlanıyor…');
+        return lib();
+      }).then(function(){
+        if(!fb)return;st.textContent=T('Yüzünü çerçevenin içine getir');
+        var busy=false;
+        timer=setInterval(function(){if(busy||!v.videoWidth)return;busy=true;
+          faceapi.detectSingleFace(v,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5})).then(function(d){busy=false;if(!fb)return;
+            var ok=!!d&&d.box.width>v.videoWidth*.18;cam.classList.toggle('ok',ok);go.disabled=!ok;
+            st.className='fb-st';st.textContent=ok?T('✓ Yüz algılandı, hazırsın'):(d?T('Biraz daha yaklaş'):T('Yüzünü çerçevenin içine getir'));
+          }).catch(function(){busy=false})},350);
+        go.onclick=function(){shoot(v,cam,st,go)};
+      }).catch(function(e){
+        if(!fb)return;st.className='fb-st err';
+        st.textContent=e&&e.name==='NotAllowedError'?T('Kamera izni verilmedi. Tarayıcı ayarlarından izin verip tekrar dene.'):(e&&e.message==='lib'?T('Yüz tanıma yüklenemedi. İnternet bağlantını kontrol et.'):T('Kamera açılamadı.'));
+      });
+    }
+    function shoot(v,cam,st,go){
+      clearInterval(timer);go.disabled=true;cam.classList.add('busy');cam.querySelector('.fb-flash').classList.add('on');
+      st.className='fb-st';st.textContent=T('Yüzün inceleniyor…');
+      var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+      var opt=new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:.45});
+      /* üç kareden ortalama iz: daha kararlı sonuç */
+      var descs=[];
+      function grab(src){return faceapi.detectSingleFace(src,opt).withFaceLandmarks().withFaceDescriptor().then(function(r){if(r)descs.push(r.descriptor)})}
+      grab(c).then(function(){return new Promise(function(r){setTimeout(r,150)})}).then(function(){return grab(v)}).then(function(){return grab(v)}).then(function(){
+        stop();
+        if(!descs.length){cam.classList.remove('busy');st.className='fb-st err';st.textContent=T('Yüz net görünmedi. Işığa dönüp tekrar dene.');setTimeout(function(){fb&&camera()},1800);return}
+        var me=new Float32Array(128);descs.forEach(function(d){for(var i=0;i<128;i++)me[i]+=d[i]/descs.length});
+        st.textContent=T('Galeride aranıyor…');
+        return db().then(function(D){
+          var hits=[];
+          Object.keys(D.f||{}).forEach(function(id){var e=D.f[id],best=9;(e.d||[]).forEach(function(b){var x=dist(dq(b),me);if(x<best)best=x});if(best<LIM)hits.push({id:id,name:e.n||'',p:e.p,dist:best})});
+          hits.sort(function(a,b){return a.dist-b.dist});
+          me=null;descs=null;
+          if(!hits.length){
+            var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+T('Seni bulamadık')+'</h3><p>'+T('Galerideki fotoğraflarda eşleşme çıkmadı. Daha aydınlık bir yerde, yüzün tam karşıdan görünecek şekilde tekrar deneyebilirsin.')+'</p><button type="button" class="go">'+T('Tekrar dene')+'</button>');
+            box.querySelector('.go').onclick=camera;return;
+          }
+          close();
+          var files=hits.map(function(h){return {id:h.id,name:h.name,mimeType:'image/jpeg',folder:(D.folders||{})[h.p]||''}});
+          window.__openDriveList&&__openDriveList(files,T('Seni bulduğumuz kareler'),hits.length+' '+T('fotoğraf'));
+        });
+      }).catch(function(e){
+        stop();
+        var nodb=e&&e.message==='nodb';
+        var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+(nodb?T('Yüz arama hazırlanıyor'):T('Bir sorun oldu'))+'</h3><p>'+(nodb?T('Galerideki fotoğraflar henüz yüz aramaya eklenmedi. Çok yakında burada!'):T('Arama tamamlanamadı, lütfen tekrar dene.'))+'</p><button type="button" class="go">'+T('Kapat')+'</button>');
+        box.querySelector('.go').onclick=close;
+      });
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
   })();
 <\/script>
 </body>
@@ -9284,13 +9477,13 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
     function isDir(f){return f.mimeType==='application/vnd.google-apps.folder'}
 
     var dv=null,stack=[],state=null;
-    function open(folder,title,href){
+    function open(folder,title,href,list){
       if(!dv){
         dv=document.createElement('div');dv.className='dv';
         dv.innerHTML='<div class="dv-top"><button type="button" class="dv-back" aria-label="'+T('Geri')+'" hidden>←</button><div class="dv-tt"><small></small><b></b></div><a class="dv-ext" target="_blank" rel="noopener">'+I.out+'<span>'+T("Drive'da aç")+'</span></a><button type="button" class="dv-x" aria-label="'+T('Kapat')+'">✕</button></div><div class="dv-body"></div>';
         document.body.appendChild(dv);
         dv.querySelector('.dv-x').onclick=close;
-        dv.querySelector('.dv-back').onclick=function(){stack.pop();var p=stack.pop();if(p)load(p.f,p.t,p.h)};
+        dv.querySelector('.dv-back').onclick=function(){stack.pop();var p=stack.pop();if(p)load(p.f,p.t,p.h,p.l)};
         dv.querySelector('.dv-body').addEventListener('click',function(e){
           var it=e.target.closest('.dv-it');if(!it)return;
           var f=state.files[+it.dataset.i];
@@ -9300,18 +9493,19 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
         requestAnimationFrame(function(){requestAnimationFrame(function(){dv.classList.add('on')})});
         document.documentElement.style.overflow='hidden';
       }
-      stack=[];load(folder,title,href);
+      stack=[];load(folder,title,href,list);
     }
     function close(){if(!dv)return;var d=dv;dv=null;d.classList.remove('on');setTimeout(function(){d.remove()},300);if(!document.querySelector('.gm'))document.documentElement.style.overflow=''}
     var io=null;
-    function load(folder,title,href){
-      stack.push({f:folder,t:title,h:href});
+    function load(folder,title,href,list){
+      stack.push({f:folder,t:title,h:href,l:list});
       state={folder:folder,files:[],media:[],token:null,busy:false,done:false,shown:0};
       dv.querySelector('.dv-back').hidden=stack.length<2;
       dv.querySelector('.dv-tt b').textContent=title||'';
       dv.querySelector('.dv-tt small').textContent=T('Yükleniyor…');
-      var ext=dv.querySelector('.dv-ext');ext.href=href||('https://drive.google.com/drive/folders/'+folder);
+      var ext=dv.querySelector('.dv-ext');ext.href=href||('https://drive.google.com/drive/folders/'+folder);ext.style.display=list?'none':'';
       var body=dv.querySelector('.dv-body');body.scrollTop=0;
+      if(list){body.innerHTML='<div class="dv-grid"></div>';state.files=list.slice();state.done=true;render();return}
       if(!KEY()){fail({},href);return}
       body.innerHTML='<div class="dv-grid">'+new Array(12).join('<div class="dv-sk"></div>')+'</div><div class="dv-more"></div>';
       if(CACHE[folder]){var c=CACHE[folder];state.files=c.files.slice();state.token=c.token;state.done=c.done;body.querySelector('.dv-grid').innerHTML='';render();watch();return}
@@ -9378,7 +9572,7 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
     function show(i){
       cur=i;var f=state.media[i],box=lb.querySelector('.lb-media'),n=state.media.length;
       lb.querySelector('.lb-n').textContent=(i+1)+' / '+n+(state.done?'':'+');
-      lb.querySelector('.lb-cap').textContent=f.name||'';
+      lb.querySelector('.lb-cap').textContent=(f.name||'')+(f.folder?' · '+f.folder:'');
       lb.querySelector('.dl').href='https://drive.google.com/uc?export=download&id='+f.id;
       lb.querySelector('.dr').href='https://drive.google.com/file/d/'+f.id+'/view';
       if(isVid(f)){box.innerHTML='<iframe src="https://drive.google.com/file/d/'+f.id+'/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>';return}
@@ -9404,6 +9598,114 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
       var t=a.querySelector('.nm,.t,b');open(id,t?t.textContent:(a.textContent||'').trim(),a.href);
     });
     window.__openDrive=open;
+    window.__openDriveList=function(f,t,sub){open('list',t,'',f);if(sub&&dv)dv.querySelector('.dv-tt small').textContent=sub};
+  })();
+</script>
+<script>
+  /* =====================================================================
+     Beni bul: ziyaretçinin selfie'si ile galerideki fotoğraflarını bulur.
+     Selfie cihazda işlenir; hiçbir yere gönderilmez, saklanmaz.
+     ===================================================================== */
+  (function(){
+    var FA='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
+    var LIM=.5; /* benzerlik eşiği: küçüldükçe daha seçici */
+    var T=function(t){return window.__tr?__tr(t):t};
+    var ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+    var IFACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15c1.6 1.3 4.4 1.3 6 0"/></svg>';
+    function KEY(){return typeof window.DRIVE_API_KEY==='string'&&window.DRIVE_API_KEY.length>20}
+    /* galeri başlığına düğmeyi ekle */
+    function addBtn(){
+      if(!KEY())return;var h=document.querySelector('#galeri .sec-head');if(!h||h.querySelector('.fb-btn'))return;
+      var b=document.createElement('button');b.type='button';b.className='fb-btn';
+      b.innerHTML='<i>'+IFACE+'</i><span>'+T('Fotoğraflarında kendini bul')+'<small>'+T('Selfie çek · yüz tanıma')+'</small></span>';
+      b.onclick=start;h.appendChild(b);
+    }
+    var libP=null,dbP=null;
+    function lib(){
+      if(libP)return libP;
+      libP=new Promise(function(res,rej){if(window.faceapi)return res();var s=document.createElement('script');s.src=FA;s.onload=res;s.onerror=function(){libP=null;rej(new Error('lib'))};document.head.appendChild(s)})
+        .then(function(){return Promise.all([faceapi.nets.tinyFaceDetector.loadFromUri(MODEL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)])});
+      return libP;
+    }
+    function db(){if(!dbP)dbP=fetch('yuzler.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('nodb');return r.json()}).catch(function(e){dbP=null;throw e});return dbP}
+    function dq(b){var s=atob(b),a=new Float32Array(128);for(var i=0;i<128;i++){var v=s.charCodeAt(i);a[i]=(v>127?v-256:v)/400}return a}
+    function dist(a,b){var s=0;for(var i=0;i<128;i++){var d=a[i]-b[i];s+=d*d}return Math.sqrt(s)}
+
+    var fb=null,stream=null,timer=null;
+    function shell(h){
+      if(!fb){fb=document.createElement('div');fb.className='fb';document.body.appendChild(fb);
+        fb.addEventListener('click',function(e){if(e.target===fb||e.target.closest('.fb-x'))close()});
+        requestAnimationFrame(function(){requestAnimationFrame(function(){fb&&fb.classList.add('on')})})}
+      fb.innerHTML='<div class="fb-box" role="dialog" aria-modal="true"><button type="button" class="fb-x" aria-label="'+T('Kapat')+'">✕</button>'+h+'</div>';
+      return fb.querySelector('.fb-box');
+    }
+    function stop(){clearInterval(timer);timer=null;if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null}}
+    function close(){stop();if(!fb)return;var f=fb;fb=null;f.classList.remove('on');setTimeout(function(){f.remove()},300)}
+    addEventListener('keydown',function(e){if(fb&&e.key==='Escape'){close();e.stopImmediatePropagation()}},true);
+    function start(){
+      lib().catch(function(){}); db().catch(function(){}); /* arka planda hazırlanmaya başla */
+      var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+T('Fotoğraflarında kendini bul')+'</h3><p>'+T('Bir selfie çek; galerideki etkinlik fotoğrafları arasından seni içerenleri gösterelim.')+'</p>'+
+        '<ul><li><b>①</b><span>'+T('Selfie yalnızca senin cihazında işlenir. Hiçbir yere gönderilmez, kaydedilmez.')+'</span></li>'+
+        '<li><b>②</b><span>'+T('Yüzünden çıkarılan sayısal iz, sadece galerideki fotoğraflarla karşılaştırılır ve sayfa kapanınca silinir.')+'</span></li>'+
+        '<li><b>③</b><span>'+T('Sadece canlı kamera ile arama yapılabilir; başkasının fotoğrafıyla arama yapılamaz.')+'</span></li></ul>'+
+        '<button type="button" class="go">'+T('Kabul ediyorum, kamerayı aç')+'</button><a class="lnk" href="gizlilik.html#yuz" target="_blank" rel="noopener">'+T('Gizlilik ve KVKK bilgisi')+' ↗</a>');
+      box.querySelector('.go').onclick=camera;
+    }
+    function camera(){
+      var box=shell('<h3>'+T('Yüzünü çerçeveye yerleştir')+'</h3><div class="fb-cam"><video playsinline muted autoplay></video><div class="ov"></div><div class="ring"></div><div class="scan"></div><div class="fb-flash"></div></div><div class="fb-st">'+T('Kamera açılıyor…')+'</div><button type="button" class="go" disabled>'+T('Fotoğraf çek ve ara')+'</button>');
+      var v=box.querySelector('video'),st=box.querySelector('.fb-st'),go=box.querySelector('.go'),cam=box.querySelector('.fb-cam');
+      if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.className='fb-st err';st.textContent=T('Bu tarayıcı kamerayı desteklemiyor.');return}
+      navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:960},height:{ideal:1280}},audio:false}).then(function(s){
+        stream=s;v.srcObject=s;v.play&&v.play();st.textContent=T('Yüz tanıma hazırlanıyor…');
+        return lib();
+      }).then(function(){
+        if(!fb)return;st.textContent=T('Yüzünü çerçevenin içine getir');
+        var busy=false;
+        timer=setInterval(function(){if(busy||!v.videoWidth)return;busy=true;
+          faceapi.detectSingleFace(v,new faceapi.TinyFaceDetectorOptions({inputSize:320,scoreThreshold:.5})).then(function(d){busy=false;if(!fb)return;
+            var ok=!!d&&d.box.width>v.videoWidth*.18;cam.classList.toggle('ok',ok);go.disabled=!ok;
+            st.className='fb-st';st.textContent=ok?T('✓ Yüz algılandı, hazırsın'):(d?T('Biraz daha yaklaş'):T('Yüzünü çerçevenin içine getir'));
+          }).catch(function(){busy=false})},350);
+        go.onclick=function(){shoot(v,cam,st,go)};
+      }).catch(function(e){
+        if(!fb)return;st.className='fb-st err';
+        st.textContent=e&&e.name==='NotAllowedError'?T('Kamera izni verilmedi. Tarayıcı ayarlarından izin verip tekrar dene.'):(e&&e.message==='lib'?T('Yüz tanıma yüklenemedi. İnternet bağlantını kontrol et.'):T('Kamera açılamadı.'));
+      });
+    }
+    function shoot(v,cam,st,go){
+      clearInterval(timer);go.disabled=true;cam.classList.add('busy');cam.querySelector('.fb-flash').classList.add('on');
+      st.className='fb-st';st.textContent=T('Yüzün inceleniyor…');
+      var c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+      var opt=new faceapi.TinyFaceDetectorOptions({inputSize:512,scoreThreshold:.45});
+      /* üç kareden ortalama iz: daha kararlı sonuç */
+      var descs=[];
+      function grab(src){return faceapi.detectSingleFace(src,opt).withFaceLandmarks().withFaceDescriptor().then(function(r){if(r)descs.push(r.descriptor)})}
+      grab(c).then(function(){return new Promise(function(r){setTimeout(r,150)})}).then(function(){return grab(v)}).then(function(){return grab(v)}).then(function(){
+        stop();
+        if(!descs.length){cam.classList.remove('busy');st.className='fb-st err';st.textContent=T('Yüz net görünmedi. Işığa dönüp tekrar dene.');setTimeout(function(){fb&&camera()},1800);return}
+        var me=new Float32Array(128);descs.forEach(function(d){for(var i=0;i<128;i++)me[i]+=d[i]/descs.length});
+        st.textContent=T('Galeride aranıyor…');
+        return db().then(function(D){
+          var hits=[];
+          Object.keys(D.f||{}).forEach(function(id){var e=D.f[id],best=9;(e.d||[]).forEach(function(b){var x=dist(dq(b),me);if(x<best)best=x});if(best<LIM)hits.push({id:id,name:e.n||'',p:e.p,dist:best})});
+          hits.sort(function(a,b){return a.dist-b.dist});
+          me=null;descs=null;
+          if(!hits.length){
+            var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+T('Seni bulamadık')+'</h3><p>'+T('Galerideki fotoğraflarda eşleşme çıkmadı. Daha aydınlık bir yerde, yüzün tam karşıdan görünecek şekilde tekrar deneyebilirsin.')+'</p><button type="button" class="go">'+T('Tekrar dene')+'</button>');
+            box.querySelector('.go').onclick=camera;return;
+          }
+          close();
+          var files=hits.map(function(h){return {id:h.id,name:h.name,mimeType:'image/jpeg',folder:(D.folders||{})[h.p]||''}});
+          window.__openDriveList&&__openDriveList(files,T('Seni bulduğumuz kareler'),hits.length+' '+T('fotoğraf'));
+        });
+      }).catch(function(e){
+        stop();
+        var nodb=e&&e.message==='nodb';
+        var box=shell('<div class="fb-ic">'+IFACE+'</div><h3>'+(nodb?T('Yüz arama hazırlanıyor'):T('Bir sorun oldu'))+'</h3><p>'+(nodb?T('Galerideki fotoğraflar henüz yüz aramaya eklenmedi. Çok yakında burada!'):T('Arama tamamlanamadı, lütfen tekrar dene.'))+'</p><button type="button" class="go">'+T('Kapat')+'</button>');
+        box.querySelector('.go').onclick=close;
+      });
+    }
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
   })();
 </script>
 </body>

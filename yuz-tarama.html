@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AndroMedia · Yüz tarama (yönetici)</title>
+<style>
+:root{--teal:#067D7A;--teal2:#2BA3A2;--coral:#EF2953;--ink:#0E1414;--bg:#F7F4EC}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 0 0,#DFF2F1 0,transparent 55%),radial-gradient(90% 70% at 100% 100%,#FFE3E8 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+h1{margin:0 0 4px;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em}
+h1 span{color:var(--coral)}
+.sub{margin:0 0 22px;color:#4C5A5A}
+.card{background:rgba(255,255,255,.88);border-radius:20px;padding:20px 22px;margin-bottom:16px;box-shadow:0 0 0 1px rgba(6,125,122,.12),0 18px 40px -28px rgba(6,60,60,.5)}
+.card h2{margin:0 0 10px;font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{appearance:none;border:0;border-radius:999px;padding:11px 18px;font:800 14px system-ui,sans-serif;cursor:pointer;background:linear-gradient(180deg,#3FB0B3,#067D7A);color:#fff;box-shadow:0 10px 20px -12px rgba(6,90,90,.8);text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button.alt{background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px rgba(6,125,122,.35)}
+button.red{background:linear-gradient(180deg,#FC7189,#EF2953)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.stat div{background:#F2F8F7;border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:22px;color:var(--teal)}
+.stat small{color:#5b6b6b;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.bar{height:10px;border-radius:99px;background:#E3EEED;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2BA3A2,#EF2953);transition:width .3s}
+.log{margin-top:12px;max-height:220px;overflow:auto;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#0E1A1D;color:#BFE9E6;border-radius:12px;padding:10px 12px;white-space:pre-wrap}
+.prev{display:flex;gap:14px;align-items:flex-start;margin-top:12px}
+.prev canvas{max-width:260px;width:100%;border-radius:12px;background:#0E1A1D}
+.note{font-size:13px;color:#5b6b6b}
+.warn{background:#FFF4E5;border-radius:14px;padding:12px 14px;color:#7a4b00;font-size:13.5px}
+.ok{color:var(--teal);font-weight:800}
+.folders{font-size:13px;margin:8px 0 0;padding-left:18px;color:#3d4c4c}
+video{width:100%;max-width:340px;border-radius:14px;background:#000;transform:scaleX(-1)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Yüz <span>tarama</span></h1>
+  <p class="sub">Bu sayfa yalnızca ekip içindir. Sitedeki albümlerin fotoğraflarını tarar ve “Beni bul” özelliğinin kullandığı <b>yuzler.json</b> dosyasını hazırlar.</p>
+
+  <div class="card">
+    <h2>1 · Hazırlık</h2>
+    <div id="prep" class="note">Site ayarları okunuyor…</div>
+    <ul class="folders" id="folders"></ul>
+  </div>
+
+  <div class="card">
+    <h2>2 · Tarama</h2>
+    <p class="note" style="margin-top:0">Daha önce taranmış fotoğraflar atlanır, sadece yeniler taranır. Tarama sırasında bu sekmeyi açık tut; bilgisayar uyku moduna geçmesin.</p>
+    <div class="row">
+      <button id="start" disabled>▶ Taramayı başlat</button>
+      <button id="pause" class="alt" disabled>⏸ Duraklat</button>
+      <button id="save" class="red" disabled>⬇ yuzler.json indir</button>
+    </div>
+    <div class="stat">
+      <div><small>Fotoğraf</small><b id="sTot">0</b></div>
+      <div><small>Taranan</small><b id="sDone">0</b></div>
+      <div><small>Bulunan yüz</small><b id="sFaces">0</b></div>
+      <div><small>Kalan süre</small><b id="sEta">–</b></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="prev"><canvas id="cv" width="260" height="180"></canvas><div class="note" id="cur"></div></div>
+    <div class="log" id="log"></div>
+  </div>
+
+  <div class="card">
+    <h2>3 · Yükleme</h2>
+    <p class="note" style="margin:0">İnen <b>yuzler.json</b> dosyasını GitHub'da index.html'in yanına yükle (Add file → Upload files). Aynı isimde eskisi varsa üzerine yaz. Birkaç dakika içinde sitedeki “Beni bul” yeni fotoğrafları da bulur.</p>
+  </div>
+
+  <div class="card">
+    <h2>Birini çıkar (KVKK talebi)</h2>
+    <p class="note" style="margin-top:0">Biri “yüz aramada çıkmak istemiyorum” derse: kişinin yüzünü kameraya göster ya da kişinin net bir fotoğrafını seç. O kişiye ait yüz izleri dosyadan silinir; sonra yeni yuzler.json'u indirip yükle. Fotoğrafların kendisi Drive'da kalır.</p>
+    <div class="row">
+      <button id="rmCam" class="alt">📷 Kamerayla</button>
+      <label class="btn" style="background:#fff;color:var(--teal);box-shadow:inset 0 0 0 1.5px rgba(6,125,122,.35)">🖼 Fotoğraf seç<input type="file" id="rmFile" accept="image/*" hidden></label>
+    </div>
+    <div class="prev"><video id="rmVid" playsinline muted hidden></video><div class="note" id="rmMsg"></div></div>
+    <div class="row" style="margin-top:8px"><button id="rmShot" hidden>Çek ve sil</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+<script>
+(function(){
+  var MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
+  var $=function(i){return document.getElementById(i)};
+  var KEY='',ROOTS=[],DB={v:1,t:'',folders:{},f:{}},queue=[],running=false,paused=false,done=0,faces=0,t0=0,doneAtStart=0;
+  function log(t){var l=$('log');l.textContent+=t+'\n';l.scrollTop=l.scrollHeight}
+  function q8(d){var a=new Int8Array(128);for(var i=0;i<128;i++)a[i]=Math.max(-127,Math.min(127,Math.round(d[i]*400)));var s='';for(i=0;i<128;i++)s+=String.fromCharCode(a[i]&255);return btoa(s)}
+  function dq(b){var s=atob(b),a=new Float32Array(128);for(var i=0;i<128;i++){var v=s.charCodeAt(i);a[i]=(v>127?v-256:v)/400}return a}
+  function dist(a,b){var s=0;for(var i=0;i<128;i++){var d=a[i]-b[i];s+=d*d}return Math.sqrt(s)}
+
+  /* 1) index.html'den API anahtarını ve albüm klasörlerini oku */
+  function prep(){
+    return fetch('index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){
+      var m=h.match(/var DRIVE_API_KEY\s*=\s*"([^"]+)"/);KEY=m?m[1]:'';
+      var a=h.indexOf('var ALBUMLER = [');var b=h.indexOf('\n];',a);var blk=h.slice(a,b);
+      blk=blk.replace(/\/\*[\s\S]*?\*\//g,'');
+      var seen={},re=/drive\.google\.com\/drive\/folders\/([\w-]{10,})/g,x;
+      while((x=re.exec(blk))){if(!seen[x[1]]){seen[x[1]]=1;ROOTS.push(x[1])}}
+      if(!KEY)throw new Error('index.html içinde DRIVE_API_KEY bulunamadı.');
+      if(!ROOTS.length)throw new Error('ALBUMLER listesinde Drive klasörü bulunamadı.');
+      return fetch('yuzler.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).catch(function(){return null});
+    }).then(function(old){
+      if(old&&old.f){DB=old;DB.folders=DB.folders||{};}
+      var n=Object.keys(DB.f).length;
+      $('prep').innerHTML='<span class="ok">✓ Hazır.</span> '+ROOTS.length+' albüm klasörü bulundu'+(n?' · önceki dosyada <b>'+n+'</b> taranmış fotoğraf var (atlanacak)':'')+'. Modeller yükleniyor…';
+      return Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL),faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),faceapi.nets.faceRecognitionNet.loadFromUri(MODEL),faceapi.nets.tinyFaceDetector.loadFromUri(MODEL)]);
+    }).then(function(){
+      $('prep').innerHTML=$('prep').innerHTML.replace('Modeller yükleniyor…','<span class="ok">Modeller yüklendi.</span>');
+      $('start').disabled=false;$('save').disabled=!Object.keys(DB.f).length;
+    }).catch(function(e){
+      var local=!/^https?:$/.test(location.protocol);
+      $('prep').innerHTML='<div class="warn"><b>Başlatılamadı:</b> '+(local?'Bu sayfa, site internette yayındayken (andromediapr.github.io/andromedia/yuz-tarama.html) açılmalı.':(e&&e.message||e))+'</div>';
+    });
+  }
+  function api(q,token){
+    var u='https://www.googleapis.com/drive/v3/files?q='+encodeURIComponent(q)+'&key='+KEY+'&pageSize=1000&fields='+encodeURIComponent('nextPageToken,files(id,name,mimeType,thumbnailLink)')+'&supportsAllDrives=true&includeItemsFromAllDrives=true'+(token?'&pageToken='+token:'');
+    return fetch(u).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);return j})});
+  }
+  function listAll(folder,name,path){
+    var out=[];
+    function page(tok){return api("'"+folder+"' in parents and trashed=false",tok).then(function(j){
+      var subs=[];
+      (j.files||[]).forEach(function(f){
+        if(f.mimeType==='application/vnd.google-apps.folder')subs.push(f);
+        else if(/^image\/(jpeg|png|webp|heic|heif)/.test(f.mimeType))out.push({id:f.id,n:f.name,p:folder,th:f.thumbnailLink});
+      });
+      DB.folders[folder]=path;
+      var next=j.nextPageToken?page(j.nextPageToken):Promise.resolve();
+      return next.then(function(){return subs.reduce(function(pr,s){return pr.then(function(){return listAll(s.id,s.name,path+' › '+s.name).then(function(r){out=out.concat(r)})})},Promise.resolve())});
+    })}
+    return page().then(function(){return out});
+  }
+  function loadImg(it){
+    /* önce küçük önizleme (hızlı), olmazsa orijinal dosya */
+    function viaBlob(u){return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob()}).then(function(b){return createImageBitmap(b)})}
+    var thumb=it.th?it.th.replace(/=s\d+(-[a-z0-9-]+)?$/i,'=s1600'):null;
+    var p=thumb?viaBlob(thumb):Promise.reject();
+    return p.catch(function(){return viaBlob('https://www.googleapis.com/drive/v3/files/'+it.id+'?alt=media&key='+KEY)});
+  }
+  var cv=$('cv'),cx=cv.getContext('2d');
+  function scanOne(it){
+    return loadImg(it).then(function(bmp){
+      var s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+      var c=document.createElement('canvas');c.width=Math.round(bmp.width*s);c.height=Math.round(bmp.height*s);
+      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
+      return faceapi.detectAllFaces(c,new faceapi.SsdMobilenetv1Options({minConfidence:.45,maxResults:60})).withFaceLandmarks().withFaceDescriptors().then(function(res){
+        res=res.filter(function(r){return r.detection.box.width>=28});
+        var ps=Math.min(260/c.width,180/c.height);cv.width=Math.round(c.width*ps);cv.height=Math.round(c.height*ps);
+        cx.drawImage(c,0,0,cv.width,cv.height);cx.strokeStyle='#EF2953';cx.lineWidth=2;
+        res.forEach(function(r){var b=r.detection.box;cx.strokeRect(b.x*ps,b.y*ps,b.width*ps,b.height*ps)});
+        DB.f[it.id]={p:it.p,n:it.n,d:res.map(function(r){return q8(r.descriptor)})};
+        faces+=res.length;
+      });
+    }).catch(function(e){log('⚠ '+it.n+': okunamadı ('+(e&&e.message||e)+')')});
+  }
+  function tick(){
+    $('sDone').textContent=done;$('sFaces').textContent=faces;
+    var tot=queue.length+done;$('bar').style.width=(tot?done/tot*100:0)+'%';
+    var el=(performance.now()-t0)/1000,rate=(done-doneAtStart)/Math.max(el,1),rem=queue.length/Math.max(rate,.01);
+    $('sEta').textContent=queue.length?(rem>90?Math.round(rem/60)+' dk':Math.round(rem)+' sn'):'bitti';
+  }
+  function loop(){
+    if(paused||!queue.length){running=false;if(!queue.length){log('✓ Tarama bitti. Şimdi yuzler.json dosyasını indir.');$('start').disabled=false;$('pause').disabled=true;$('cur').textContent='';}return}
+    var it=queue.shift();$('cur').innerHTML='<b>'+it.n+'</b><br>'+(DB.folders[it.p]||'');
+    scanOne(it).then(function(){done++;tick();if(done%25===0)$('save').disabled=false;setTimeout(loop,0)});
+  }
+  $('start').onclick=function(){
+    $('start').disabled=true;log('Klasörler listeleniyor…');
+    ROOTS.reduce(function(pr,r){return pr.then(function(acc){return api("'"+r+"' in parents and trashed=false").then(function(){return fetch('https://www.googleapis.com/drive/v3/files/'+r+'?key='+KEY+'&fields=name&supportsAllDrives=true').then(function(x){return x.json()})}).then(function(m){return listAll(r,m.name||r,m.name||r)}).then(function(l){log('• '+(DB.folders[r]||r)+': '+l.length+' fotoğraf');return acc.concat(l)})})},Promise.resolve([]))
+    .then(function(all){
+      var seen={};all=all.filter(function(x){if(seen[x.id])return false;seen[x.id]=1;return true});
+      /* Drive'da silinmiş fotoğrafları dosyadan da çıkar */
+      Object.keys(DB.f).forEach(function(id){if(!seen[id])delete DB.f[id]});
+      queue=all.filter(function(x){return !DB.f[x.id]});
+      faces=Object.keys(DB.f).reduce(function(s,k){return s+DB.f[k].d.length},0);
+      done=all.length-queue.length;doneAtStart=done;
+      $('sTot').textContent=all.length;log('Toplam '+all.length+' fotoğraf, '+queue.length+' tanesi taranacak.');
+      t0=performance.now();running=true;paused=false;$('pause').disabled=false;$('save').disabled=false;tick();loop();
+    }).catch(function(e){log('✗ Hata: '+(e.message||e));$('start').disabled=false});
+  };
+  $('pause').onclick=function(){paused=!paused;this.textContent=paused?'▶ Devam':'⏸ Duraklat';if(!paused&&!running){running=true;loop()}};
+  $('save').onclick=function(){
+    DB.t=new Date().toISOString();
+    var b=new Blob([JSON.stringify(DB)],{type:'application/json'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='yuzler.json';document.body.appendChild(a);a.click();a.remove();
+    log('⬇ yuzler.json indirildi ('+Math.round(b.size/1024)+' KB). GitHub\'a yükleyebilirsin.');
+  };
+  /* ---- Birini çıkar ---- */
+  function removeBy(desc){
+    var n=0,ph=0;
+    Object.keys(DB.f).forEach(function(id){var e=DB.f[id],before=e.d.length;e.d=e.d.filter(function(b){return dist(dq(b),desc)>=.5});if(e.d.length<before){n+=before-e.d.length;ph++}});
+    $('rmMsg').innerHTML=n?'<span class="ok">✓ '+ph+' fotoğraftaki '+n+' yüz izi silindi.</span> Şimdi yuzler.json\'u indirip GitHub\'a yükle.':'Bu kişiye ait yüz izi bulunamadı.';
+    if(n)$('save').disabled=false;
+  }
+  function descOf(src){return faceapi.detectSingleFace(src,new faceapi.SsdMobilenetv1Options({minConfidence:.5})).withFaceLandmarks().withFaceDescriptor()}
+  $('rmFile').onchange=function(){var f=this.files[0];if(!f)return;createImageBitmap(f).then(function(b){var c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);return descOf(c)}).then(function(r){if(!r){$('rmMsg').textContent='Fotoğrafta yüz bulunamadı.';return}removeBy(r.descriptor)})};
+  var stream=null;
+  $('rmCam').onclick=function(){navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}}).then(function(s){stream=s;var v=$('rmVid');v.srcObject=s;v.hidden=false;v.play();$('rmShot').hidden=false})};
+  $('rmShot').onclick=function(){var v=$('rmVid');descOf(v).then(function(r){stream&&stream.getTracks().forEach(function(t){t.stop()});v.hidden=true;$('rmShot').hidden=true;if(!r){$('rmMsg').textContent='Yüz bulunamadı, tekrar dene.';return}removeBy(r.descriptor)})};
+  prep();
+})();
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /andromedia/tesekkurler.html
+Disallow: /andromedia/yuz-tarama.html
+Disallow: /andromedia/yuzler.json
 
 Sitemap: https://andromediapr.github.io/andromedia/sitemap.xml
