@@ -1,0 +1,6 @@
+dlib-bin==19.24.6
+face_recognition_models==0.3.0
+numpy<2.3
+pillow>=10
+pillow-heif>=0.16
+requests>=2.31
