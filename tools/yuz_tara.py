@@ -88,7 +88,7 @@ def list_all(fid, path, folders, out, seen_folders):
     subs = []
     while True:
         p = {'q': f"'{fid}' in parents and trashed=false", 'pageSize': 1000,
-             'fields': 'nextPageToken,files(id,name,mimeType,modifiedTime)',
+             'fields': 'nextPageToken,files(id,name,mimeType,thumbnailLink)',
              'includeItemsFromAllDrives': 'true'}
         if token:
             p['pageToken'] = token
@@ -97,7 +97,7 @@ def list_all(fid, path, folders, out, seen_folders):
             if f['mimeType'] == 'application/vnd.google-apps.folder':
                 subs.append(f)
             elif IMG_MIME.match(f['mimeType']):
-                out[f['id']] = {'n': f['name'], 'p': fid}
+                out[f['id']] = {'n': f['name'], 'p': fid, 'th': f.get('thumbnailLink')}
         token = j.get('nextPageToken')
         if not token:
             break
@@ -105,22 +105,53 @@ def list_all(fid, path, folders, out, seen_folders):
         list_all(s['id'], f"{path} › {s['name']}", folders, out, seen_folders)
 
 
+def fetch_image(sess, fid, thumb, key, api, max_side):
+    """Önce Drive'ın büyük önizlemesini indir (hızlı, kota harcamaz), olmazsa orijinal dosyayı."""
+    import random
+    errs = []
+    if thumb:
+        u = re.sub(r'=s\d+(-[a-z0-9-]+)?$', f'=s{max_side}', thumb)
+        for attempt in range(3):
+            try:
+                r = sess.get(u, timeout=60)
+                if r.ok and r.headers.get('content-type', '').startswith('image/') and len(r.content) > 2000:
+                    return r.content, None
+                errs.append(f'önizleme {r.status_code}')
+                if r.status_code not in (429, 500, 502, 503):
+                    break
+            except Exception as e:
+                errs.append(f'önizleme {type(e).__name__}')
+            time.sleep(1 + attempt + random.random())
+    for attempt in range(6):
+        try:
+            r = sess.get(f'{api}/files/{fid}', params={'alt': 'media', 'key': key, 'supportsAllDrives': 'true'}, timeout=180)
+            if r.ok:
+                return r.content, None
+            reason = ''
+            try:
+                reason = r.json()['error']['errors'][0].get('reason', '')
+            except Exception:
+                pass
+            errs.append(f'{r.status_code} {reason}'.strip())
+            # kota/yoğunluk hatalarında bekleyip yeniden dene; diğerlerinde vazgeç
+            if r.status_code in (429, 500, 502, 503) or reason in ('rateLimitExceeded', 'userRateLimitExceeded', 'backendError'):
+                time.sleep(min(60, 2 ** attempt) + random.random() * 2)
+                continue
+            break
+        except Exception as e:
+            errs.append(type(e).__name__)
+            time.sleep(2 + attempt)
+    return None, ', '.join(dict.fromkeys(errs)) or 'bilinmeyen hata'
+
+
 def scan_one(args):
     """Ayrı süreçte çalışır: indir → döndür → küçült → yüzleri bul → izleri çıkar."""
-    fid, key, api, max_side = args
+    fid, thumb, key, api, max_side = args
     import face_recognition as fr
     sess = requests.Session()
-    data = None
-    for attempt in range(4):
-        try:
-            r = sess.get(f'{api}/files/{fid}', params={'alt': 'media', 'key': key, 'supportsAllDrives': 'true'}, timeout=120)
-            if r.status_code in (429, 500, 502, 503):
-                time.sleep(2 ** attempt); continue
-            r.raise_for_status(); data = r.content; break
-        except Exception as e:
-            err = str(e); time.sleep(1 + attempt)
+    data, err = fetch_image(sess, fid, thumb, key, api, max_side)
     if data is None:
-        return fid, None, 'indirilemedi'
+        return fid, None, f'indirilemedi ({err})'
     try:
         im = Image.open(io.BytesIO(data))
         im = ImageOps.exif_transpose(im).convert('RGB')
@@ -172,8 +203,9 @@ def main():
     if todo:
         workers = max(1, os.cpu_count() or 2)
         done = faces = 0
+        failed = []
         with ProcessPoolExecutor(max_workers=workers) as ex:
-            futs = {ex.submit(scan_one, (fid, KEY, API, MAX_SIDE)): fid for fid in todo}
+            futs = {ex.submit(scan_one, (fid, files[fid].get('th'), KEY, API, MAX_SIDE)): fid for fid in todo}
             for fu in as_completed(futs):
                 fid, d, err = fu.result()
                 done += 1
@@ -185,11 +217,24 @@ def main():
                 if done % 20 == 0 or done == len(todo):
                     el = time.time() - t0
                     log(f'  {done}/{len(todo)} · {faces} yüz · {el/60:.1f} dk')
+                if err:
+                    failed.append(fid)
                 if time.time() - t0 > TIME_BUDGET:
                     log('Süre sınırına gelindi; kalanlar bir sonraki çalışmada taranacak.')
                     for f in futs:
                         f.cancel()
                     break
+    if todo and failed and time.time() - t0 < TIME_BUDGET:
+        log(f'İndirilemeyen {len(failed)} fotoğraf yavaşça yeniden deneniyor…')
+        time.sleep(30)
+        ok = 0
+        with ProcessPoolExecutor(max_workers=2) as ex:
+            for fid, d, err in ex.map(scan_one, [(f, files[f].get('th'), KEY, API, MAX_SIDE) for f in failed]):
+                if err:
+                    log(f'  ✗ {files[fid]["n"]}: {err}')
+                else:
+                    db['f'][fid] = {'p': files[fid]['p'], 'n': files[fid]['n'], 'd': d}; ok += 1; changed = True
+        log(f'  Yeniden denemede {ok}/{len(failed)} fotoğraf alındı. Kalanlar bir sonraki çalışmada tekrar denenecek.')
     if changed or not os.path.exists(OUT):
         db['t'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
         with open(OUT, 'w', encoding='utf-8') as fh:
