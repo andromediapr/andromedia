@@ -9343,7 +9343,7 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
      ===================================================================== */
   (function(){
     var FA='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
-    var LIM=.5; /* benzerlik eşiği: küçüldükçe daha seçici */
+    var LIM=.45; /* benzerlik eşiği: küçüldükçe daha seçici (aynı kişi ~0.25, benzer görünen farklı kişi ~0.5) */
     var T=function(t){return window.__tr?__tr(t):t};
     var ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     var IFACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15c1.6 1.3 4.4 1.3 6 0"/></svg>';
@@ -9608,7 +9608,7 @@ html[data-theme="koyu"] .note.bad{color:#FF8FA3}
      ===================================================================== */
   (function(){
     var FA='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js',MODEL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
-    var LIM=.5; /* benzerlik eşiği: küçüldükçe daha seçici */
+    var LIM=.45; /* benzerlik eşiği: küçüldükçe daha seçici (aynı kişi ~0.25, benzer görünen farklı kişi ~0.5) */
     var T=function(t){return window.__tr?__tr(t):t};
     var ICAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     var IFACE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M9 15c1.6 1.3 4.4 1.3 6 0"/></svg>';
