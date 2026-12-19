@@ -1755,7 +1755,7 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
           </div>
         </div>
         <div class="cw-form">
-          <form class="form" data-subject="Medya Talebi">
+          <form class="form gform" data-subject="Medya Talebi">
             <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="row">
               <div class="field"><input id="c1" name="Ad soyad" required placeholder=" " autocomplete="name"><label for="c1">Ad Soyad</label></div>
@@ -1765,10 +1765,50 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
               <div class="field"><input id="c3" name="Etkinlik adı" required placeholder=" "><label for="c3">Etkinlik Adı</label></div>
               <div class="field static"><input id="c4" type="date" name="Tarih" required><label for="c4">Etkinlik Tarihi</label></div>
             </div>
-            <div class="field static"><select id="c5" name="Tür"><option>MUN</option><option>Çalıştay</option><option>Konser</option><option>Zirve ve Kongre</option><option>Gala ve Tören</option><option>Diğer</option></select><label for="c5">Etkinlik Türü</label></div>
+            <div class="row">
+              <div class="field static"><select id="c5" name="Tür" required><option>MUN</option><option>Çalıştay</option><option>Konser</option><option>Zirve ve Kongre</option><option>Gala ve Tören</option><option>Diğer</option></select><label for="c5">Etkinlik Türü</label></div>
+              <div class="field"><input id="c9" name="Mekan" required placeholder=" "><label for="c9">Etkinlik Mekanı</label></div>
+            </div>
+            <div class="row">
+              <div class="field"><input id="c8" name="Okul veya kurum" placeholder=" "><label for="c8">Okul / Kurum (varsa)</label></div>
+              <div class="field"><input id="c7" type="tel" name="Telefon" placeholder=" " autocomplete="tel"><label for="c7">Telefon (varsa)</label></div>
+            </div>
+            <div class="choice-block" id="cbHizmetler" data-req-group>
+              <div class="cb-head"><span>Hizmetlerimiz *</span><small>Yararlanmak istediğiniz hizmetler — birden fazla seçebilirsiniz</small></div>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Kameramanlık">Kameramanlık</label>
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Web Sitesi">Web Sitesi</label>
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Tasarım">Tasarım</label>
+              </div>
+            </div>
+            <div class="choice-block" id="cbKameramanlik" data-req-group hidden>
+              <div class="cb-head"><span>Kameramanlık İmkanları</span><small>Çekim ekibine sağlayabileceğiniz imkanlar</small></div>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)">Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="İnternet bağlantısı">İnternet bağlantısı</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Çekim ekibine tahsis edilecek bir oda">Çekim ekibine tahsis edilecek bir oda</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Ekip için yemek ve su sağlanması">Ekip için yemek ve su sağlanması</label>
+              </div>
+            </div>
+            <div class="choice-block" id="cbWeb" data-req-groups hidden>
+              <div class="cb-head"><span>Web Sitesi</span><small>Yeni site mi, mevcut siteyi yenileme mi?</small></div>
+              <div class="choice-sub" data-req-group><span class="cs-label">Site durumu *</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="web-tip" value="Yeni bir web sitesi yaptırmak istiyoruz.">Yeni bir web sitesi yaptırmak istiyoruz.</label>
+                  <label class="opt"><input type="radio" name="web-tip" value="Mevcut sitemizi yenilemek istiyoruz.">Mevcut sitemizi yenilemek istiyoruz.</label>
+                </div>
+              </div>
+              <div class="choice-sub" data-req-group><span class="cs-label">Paket *</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="web-paket" value="Başlangıç Paketi">Başlangıç Paketi</label>
+                  <label class="opt"><input type="radio" name="web-paket" value="Standart Paket">Standart Paket</label>
+                  <label class="opt"><input type="radio" name="web-paket" value="Premium Paket">Premium Paket</label>
+                </div>
+              </div>
+            </div>
             <div class="field"><textarea id="c6" name="Mesaj" rows="4" placeholder=" "></textarea><label for="c6">Etkinliğiniz hakkında detaylar…</label></div>
             <div class="actions-row"><button class="btn primary" type="submit">Talebi Gönder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button><p class="note" role="status"></p></div>
-            <p class="consent">Formu göndererek <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunuzu kabul etmiş olursunuz.</p>
+            <p class="consent">Formu göndererek <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunuzu kabul etmiş olursunuz. Dilerseniz <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9oumZiRSc_UpsuiwWQgFterbmrV7lChd7hazH-yJl_4T2Hg/viewform" target="_blank" rel="noopener">Google Formu</a>nu doğrudan da doldurabilirsiniz.</p>
           </form>
         </div>
       </div>
@@ -2188,6 +2228,14 @@ var ALBUMLER = [
       else if(v&&c.tagName==='TEXTAREA'&&c.required&&v.length<10)k='short';
       if(k){setErr(fl,k);first=first||c}else clearErr(fl);
     });
+    [].forEach.call(f.querySelectorAll('[data-req-group]'),function(g){
+      if(g.hidden||g.closest('[hidden]'))return;
+      if(!g.querySelector('input:checked')){
+        g.classList.add('bad');
+        var e=g.querySelector('.err');if(!e){e=document.createElement('small');e.className='err';e.setAttribute('role','alert');g.appendChild(e)}
+        e.textContent=errMsg('req');first=first||g.querySelector('input');
+      }else{g.classList.remove('bad');var e2=g.querySelector('.err');e2&&e2.remove()}
+    });
     if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
       var n=f.querySelector('.note');if(n){n.className='note bad';n.textContent=EN_()?'Please check the highlighted fields.':'Lütfen işaretli alanları kontrol edin.'}}
     return !first;
@@ -2199,12 +2247,58 @@ var ALBUMLER = [
   }
   $$('.form').forEach(function(f){
     f.setAttribute('novalidate','');
+    var syncG=null;
+    if(f.classList.contains('gform')){
+      syncG=function(){
+        var on=function(v){var i=f.querySelector('input[name="Hizmetler"][value="'+v+'"]');return !!(i&&i.checked)};
+        var ka=f.querySelector('#cbKameramanlik'),wb=f.querySelector('#cbWeb');
+        if(ka)ka.hidden=!on('Kameramanlık');
+        if(wb)wb.hidden=!on('Web Sitesi');
+      };
+      syncG();
+      f.addEventListener('change',function(e){
+        var g=e.target.closest&&e.target.closest('[data-req-group]');
+        if(g&&g.querySelector('input:checked')){g.classList.remove('bad');var er=g.querySelector('.err');er&&er.remove()}
+        if(e.target.name==='Hizmetler')syncG();
+      });
+    }
     f.addEventListener('input',function(e){var fl=e.target.closest&&e.target.closest('.field');if(fl&&fl.classList.contains('bad'))clearErr(fl)});
     f.addEventListener('change',function(e){var fl=e.target.closest&&e.target.closest('.field');if(fl&&fl.classList.contains('bad'))clearErr(fl)});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       if(f.dataset.busy)return;
       if(!validate(f))return;
+      if(f.classList.contains('gform')){
+        var gv=function(id){var el=f.querySelector('#'+id);return el?String(el.value||'').trim():''};
+        var gchecks=function(nm){return [].map.call(f.querySelectorAll('input[name="'+nm+'"]:checked'),function(i){return i.value})};
+        var gradio=function(nm){var i=f.querySelector('input[name="'+nm+'"]:checked');return i?i.value:''};
+        var svc=gchecks('Hizmetler'),hasKA=svc.indexOf('Kameramanlık')>-1,hasWeb=svc.indexOf('Web Sitesi')>-1;
+        var kaVals=hasKA?gchecks('KA-imkan'):['Kameramanlık hizmeti istemiyoruz.'];
+        var contact=[gv('c2'),gv('c7')].filter(Boolean).join(' · ');
+        var gbody=['Ad soyad: '+gv('c1'),'E-posta: '+gv('c2'),'Telefon: '+gv('c7'),'Etkinlik adı: '+gv('c3'),'Tarih: '+gv('c4'),'Tür: '+gv('c5'),'Mekan: '+gv('c9'),'Okul veya kurum: '+gv('c8'),'Hizmetler: '+svc.join(', '),'Kameramanlık imkanları: '+kaVals.join(', '),'Web sitesi durumu: '+(hasWeb?gradio('web-tip'):'Web sitesi hizmetinden yararlanmak istemiyoruz.'),'Web sitesi paketi: '+(hasWeb?gradio('web-paket'):'Web sitesi kurulum hizmeti almak istemiyoruz.'),'Mesaj: '+gv('c6')].filter(function(L){return !/: $/.test(L)}).join('\n');
+        var params=new URLSearchParams();
+        var gset=function(k,v){if(v)params.append(k,v)};
+        gset('entry.1052441066',gv('c3'));gset('entry.144258615',gv('c5'));gset('entry.607890667',gv('c8'));
+        gset('entry.826530663',gv('c4'));gset('entry.1567201149',gv('c9'));
+        svc.forEach(function(v){params.append('entry.632293978',v)});
+        gset('entry.1784552294',gv('c1'));gset('entry.1069625673',contact);
+        kaVals.forEach(function(v){params.append('entry.2079910057',v)});
+        gset('entry.1446467157',hasWeb?gradio('web-tip'):'Web sitesi hizmetinden yararlanmak istemiyoruz.');
+        gset('entry.1534894179',hasWeb?gradio('web-paket'):'Web sitesi kurulum hizmeti almak istemiyoruz.');
+        gset('entry.428388691',gv('c6'));
+        var gn=f.querySelector('.note'),gbtn=f.querySelector('button[type=submit]'),glabel=gbtn.innerHTML,gdone=false;
+        var gfinish=function(ok){
+          if(gdone)return;gdone=true;clearTimeout(gtm);delete f.dataset.busy;gbtn.disabled=false;gbtn.innerHTML=glabel;
+          if(ok){thanks(f.dataset.subject);gn.className='note ok';gn.textContent=gv('c2')?'Mesajınız iletildi ✓ En kısa sürede '+gv('c2')+' adresine dönüş yapacağız.':'Mesajınız iletildi ✓ Teşekkür ederiz.';f.reset();syncG&&syncG()}
+          else{gn.className='note';gn.textContent='';draftBox(f,'AndroMedia · '+f.dataset.subject,gbody)}
+        };
+        f.dataset.busy=1;gbtn.disabled=true;gbtn.innerHTML='<span class="spin"></span> Gönderiliyor…';gn.textContent='';gn.className='note';
+        var gtm=setTimeout(function(){gfinish(false)},15000);
+        if(f.querySelector('[name=_honey]').value){gfinish(true);return}
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9oumZiRSc_UpsuiwWQgFterbmrV7lChd7hazH-yJl_4T2Hg/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()})
+          .then(function(){gfinish(true)}).catch(function(){gfinish(false)});
+        return;
+      }
       var n=f.querySelector('.note'),btn=f.querySelector('button[type=submit]'),label=btn.innerHTML;
       var subject=f.dataset.subject,lines=[],data={_subject:'AndroMedia · '+subject,_template:'table',_captcha:'false',Form:subject};
       new FormData(f).forEach(function(v,k){if(k==='_honey')return;lines.push(k+': '+v);data[k]=v});
@@ -2561,7 +2655,7 @@ var ALBUMLER = [
       'Sohbet: AndroMedia':'Chat: AndroMedia','andromedia.pr@gmail.com · çevrimiçi':'andromedia.pr@gmail.com · online','AndroMedia diyor ki:':'AndroMedia says:',
       'Formu doldurun, talebiniz doğrudan ekibimize ulaşsın. Ya da bize kendiniz yazın:':'Fill in the form and your request goes straight to our team. Or write to us yourself:',
       'E-posta':'Email','Ad Soyad':'Full name','Etkinlik Adı':'Event name','Etkinlik Tarihi':'Event date','Gala ve Tören':'Gala & Ceremony','Diğer':'Other','Etkinlik Türü':'Event type',
-      'Etkinliğiniz hakkında detaylar…':'Details about your event…','Talebi Gönder':'Send request','Gönderiliyor…':'Sending…',
+      'Etkinliğiniz hakkında detaylar…':'Details about your event…','Etkinlik Mekanı':'Event Venue','Okul / Kurum (varsa)':'School / Institution (if any)','Telefon (varsa)':'Phone (if any)','Hizmetlerimiz *':'Our Services *','Yararlanmak istediğiniz hizmetler — birden fazla seçebilirsiniz':'Services you would like to use — you can select more than one','Kameramanlık İmkanları':'Cameraman Facilities','Çekim ekibine sağlayabileceğiniz imkanlar':'Facilities you can provide to the shooting crew','Web Sitesi':'Website','Yeni site mi, mevcut siteyi yenileme mi?':'New site, or a redesign of the existing one?','Site durumu *':'Site status *','Paket *':'Package *','Yeni bir web sitesi yaptırmak istiyoruz.':'We want a brand-new website.','Mevcut sitemizi yenilemek istiyoruz.':'We want to renew our existing website.','Başlangıç Paketi':'Starter Package','Standart Paket':'Standard Package','Premium Paket':'Premium Package','Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)':'Preferred sharing method or storage for deliverables (e.g. Google Drive)','İnternet bağlantısı':'Internet connection','Çekim ekibine tahsis edilecek bir oda':'A room allocated to the shooting crew','Ekip için yemek ve su sağlanması':'Food and water provided for the crew','Talebi Gönder':'Send request','Gönderiliyor…':'Sending…',
       'Mesajınız iletildi ✓ Teşekkür ederiz.':'Your message was sent ✓ Thank you.',
       'Mesaj taslağınız hazır':'Your message draft is ready','Otomatik gönderim şu an yapılamadı':'Automatic sending isn’t possible right now',
       ' (sayfa bilgisayardan dosya olarak açıldığı için; site internette yayına alınınca otomatik gönderilir)':' (the page was opened as a file on your computer; it will send automatically once the site is online)',
@@ -3993,6 +4087,24 @@ html[data-theme="koyu"] .field .err{color:#FF8FA3}
 html[data-theme="koyu"] .note.bad{color:#FF8FA3}
 .consent{margin:.2rem 0 0;font-size:.78rem;color:var(--muted);grid-column:1/-1}
 .consent a{color:inherit;text-decoration:underline}
+/* birleşik talep formu: seçim grupları (Google Form alanlarıyla aynı) */
+.choice-block{display:grid;gap:.6rem;padding:1rem;border-radius:14px;background:var(--field);box-shadow:inset 0 1px 3px rgba(var(--sh-rgb),.14),inset 0 0 0 1px rgba(var(--a-rgb),.18);transition:box-shadow .25s}
+.choice-block:not([hidden]){animation:noteIn .5s var(--ease)}
+.choice-block .cb-head{font:700 .62rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:grid;gap:.15rem}
+.choice-block .cb-head small{font:600 .72rem var(--f-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+.choice-block .opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice-block .opt{position:relative;display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;font:600 .88rem var(--f-ui);color:var(--ink);background:rgba(var(--a-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.28);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.choice-block .opt:hover{transform:translateY(-1px)}
+.choice-block .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-block .opt:has(input:checked){background:var(--gel-teal);color:#fff;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -8px rgba(var(--a-rgb),.7)}
+.choice-block .opt:has(input:focus-visible){box-shadow:0 0 0 2px var(--field),0 0 0 4px var(--accent)}
+.choice-block .opt:has(input:checked)::after{content:"✓";font-weight:800}
+.choice-block.bad{animation:fShake .35s;box-shadow:inset 0 0 0 2px #EF2953,0 0 0 3px rgba(239,41,83,.22)}
+.choice-block .err{display:block;color:#D0103A;font-size:.8rem;font-weight:700;line-height:1.3}
+html[data-theme="koyu"] .choice-block .err{color:#FF8FA3}
+.choice-sub{display:grid;gap:.45rem}
+.choice-sub+.choice-sub{margin-top:.35rem}
+.choice-sub .cs-label{font:700 .6rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 </style>
 <script>
 /* Ekran koruyucu: bir süre hareket olmazsa AndroMedia logosu DVD gibi ekranda seker; köşeye denk gelirse kutlama */
@@ -6678,7 +6790,7 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
           </div>
         </div>
         <div class="cw-form">
-          <form class="form" data-subject="Medya Talebi">
+          <form class="form gform" data-subject="Medya Talebi">
             <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="row">
               <div class="field"><input id="c1" name="Ad soyad" required placeholder=" " autocomplete="name"><label for="c1">Ad Soyad</label></div>
@@ -6688,10 +6800,50 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
               <div class="field"><input id="c3" name="Etkinlik adı" required placeholder=" "><label for="c3">Etkinlik Adı</label></div>
               <div class="field static"><input id="c4" type="date" name="Tarih" required><label for="c4">Etkinlik Tarihi</label></div>
             </div>
-            <div class="field static"><select id="c5" name="Tür"><option>MUN</option><option>Çalıştay</option><option>Konser</option><option>Zirve ve Kongre</option><option>Gala ve Tören</option><option>Diğer</option></select><label for="c5">Etkinlik Türü</label></div>
+            <div class="row">
+              <div class="field static"><select id="c5" name="Tür" required><option>MUN</option><option>Çalıştay</option><option>Konser</option><option>Zirve ve Kongre</option><option>Gala ve Tören</option><option>Diğer</option></select><label for="c5">Etkinlik Türü</label></div>
+              <div class="field"><input id="c9" name="Mekan" required placeholder=" "><label for="c9">Etkinlik Mekanı</label></div>
+            </div>
+            <div class="row">
+              <div class="field"><input id="c8" name="Okul veya kurum" placeholder=" "><label for="c8">Okul / Kurum (varsa)</label></div>
+              <div class="field"><input id="c7" type="tel" name="Telefon" placeholder=" " autocomplete="tel"><label for="c7">Telefon (varsa)</label></div>
+            </div>
+            <div class="choice-block" id="cbHizmetler" data-req-group>
+              <div class="cb-head"><span>Hizmetlerimiz *</span><small>Yararlanmak istediğiniz hizmetler — birden fazla seçebilirsiniz</small></div>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Kameramanlık">Kameramanlık</label>
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Web Sitesi">Web Sitesi</label>
+                <label class="opt"><input type="checkbox" name="Hizmetler" value="Tasarım">Tasarım</label>
+              </div>
+            </div>
+            <div class="choice-block" id="cbKameramanlik" data-req-group hidden>
+              <div class="cb-head"><span>Kameramanlık İmkanları</span><small>Çekim ekibine sağlayabileceğiniz imkanlar</small></div>
+              <div class="opts">
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)">Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="İnternet bağlantısı">İnternet bağlantısı</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Çekim ekibine tahsis edilecek bir oda">Çekim ekibine tahsis edilecek bir oda</label>
+                <label class="opt"><input type="checkbox" name="KA-imkan" value="Ekip için yemek ve su sağlanması">Ekip için yemek ve su sağlanması</label>
+              </div>
+            </div>
+            <div class="choice-block" id="cbWeb" data-req-groups hidden>
+              <div class="cb-head"><span>Web Sitesi</span><small>Yeni site mi, mevcut siteyi yenileme mi?</small></div>
+              <div class="choice-sub" data-req-group><span class="cs-label">Site durumu *</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="web-tip" value="Yeni bir web sitesi yaptırmak istiyoruz.">Yeni bir web sitesi yaptırmak istiyoruz.</label>
+                  <label class="opt"><input type="radio" name="web-tip" value="Mevcut sitemizi yenilemek istiyoruz.">Mevcut sitemizi yenilemek istiyoruz.</label>
+                </div>
+              </div>
+              <div class="choice-sub" data-req-group><span class="cs-label">Paket *</span>
+                <div class="opts">
+                  <label class="opt"><input type="radio" name="web-paket" value="Başlangıç Paketi">Başlangıç Paketi</label>
+                  <label class="opt"><input type="radio" name="web-paket" value="Standart Paket">Standart Paket</label>
+                  <label class="opt"><input type="radio" name="web-paket" value="Premium Paket">Premium Paket</label>
+                </div>
+              </div>
+            </div>
             <div class="field"><textarea id="c6" name="Mesaj" rows="4" placeholder=" "></textarea><label for="c6">Etkinliğiniz hakkında detaylar…</label></div>
             <div class="actions-row"><button class="btn primary" type="submit">Talebi Gönder <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button><p class="note" role="status"></p></div>
-            <p class="consent">Formu göndererek <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunuzu kabul etmiş olursunuz.</p>
+            <p class="consent">Formu göndererek <a href="gizlilik.html" target="_blank" rel="noopener">Gizlilik Politikası</a>’nı okuduğunuzu kabul etmiş olursunuz. Dilerseniz <a href="https://docs.google.com/forms/d/e/1FAIpQLSd9oumZiRSc_UpsuiwWQgFterbmrV7lChd7hazH-yJl_4T2Hg/viewform" target="_blank" rel="noopener">Google Formu</a>nu doğrudan da doldurabilirsiniz.</p>
           </form>
         </div>
       </div>
@@ -7100,6 +7252,14 @@ var DRIVE_API_KEY = (function(){try{return parent!==window&&parent.DRIVE_API_KEY
       else if(v&&c.tagName==='TEXTAREA'&&c.required&&v.length<10)k='short';
       if(k){setErr(fl,k);first=first||c}else clearErr(fl);
     });
+    [].forEach.call(f.querySelectorAll('[data-req-group]'),function(g){
+      if(g.hidden||g.closest('[hidden]'))return;
+      if(!g.querySelector('input:checked')){
+        g.classList.add('bad');
+        var e=g.querySelector('.err');if(!e){e=document.createElement('small');e.className='err';e.setAttribute('role','alert');g.appendChild(e)}
+        e.textContent=errMsg('req');first=first||g.querySelector('input');
+      }else{g.classList.remove('bad');var e2=g.querySelector('.err');e2&&e2.remove()}
+    });
     if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
       var n=f.querySelector('.note');if(n){n.className='note bad';n.textContent=EN_()?'Please check the highlighted fields.':'Lütfen işaretli alanları kontrol edin.'}}
     return !first;
@@ -7111,12 +7271,58 @@ var DRIVE_API_KEY = (function(){try{return parent!==window&&parent.DRIVE_API_KEY
   }
   $$('.form').forEach(function(f){
     f.setAttribute('novalidate','');
+    var syncG=null;
+    if(f.classList.contains('gform')){
+      syncG=function(){
+        var on=function(v){var i=f.querySelector('input[name="Hizmetler"][value="'+v+'"]');return !!(i&&i.checked)};
+        var ka=f.querySelector('#cbKameramanlik'),wb=f.querySelector('#cbWeb');
+        if(ka)ka.hidden=!on('Kameramanlık');
+        if(wb)wb.hidden=!on('Web Sitesi');
+      };
+      syncG();
+      f.addEventListener('change',function(e){
+        var g=e.target.closest&&e.target.closest('[data-req-group]');
+        if(g&&g.querySelector('input:checked')){g.classList.remove('bad');var er=g.querySelector('.err');er&&er.remove()}
+        if(e.target.name==='Hizmetler')syncG();
+      });
+    }
     f.addEventListener('input',function(e){var fl=e.target.closest&&e.target.closest('.field');if(fl&&fl.classList.contains('bad'))clearErr(fl)});
     f.addEventListener('change',function(e){var fl=e.target.closest&&e.target.closest('.field');if(fl&&fl.classList.contains('bad'))clearErr(fl)});
     f.addEventListener('submit',function(e){
       e.preventDefault();
       if(f.dataset.busy)return;
       if(!validate(f))return;
+      if(f.classList.contains('gform')){
+        var gv=function(id){var el=f.querySelector('#'+id);return el?String(el.value||'').trim():''};
+        var gchecks=function(nm){return [].map.call(f.querySelectorAll('input[name="'+nm+'"]:checked'),function(i){return i.value})};
+        var gradio=function(nm){var i=f.querySelector('input[name="'+nm+'"]:checked');return i?i.value:''};
+        var svc=gchecks('Hizmetler'),hasKA=svc.indexOf('Kameramanlık')>-1,hasWeb=svc.indexOf('Web Sitesi')>-1;
+        var kaVals=hasKA?gchecks('KA-imkan'):['Kameramanlık hizmeti istemiyoruz.'];
+        var contact=[gv('c2'),gv('c7')].filter(Boolean).join(' · ');
+        var gbody=['Ad soyad: '+gv('c1'),'E-posta: '+gv('c2'),'Telefon: '+gv('c7'),'Etkinlik adı: '+gv('c3'),'Tarih: '+gv('c4'),'Tür: '+gv('c5'),'Mekan: '+gv('c9'),'Okul veya kurum: '+gv('c8'),'Hizmetler: '+svc.join(', '),'Kameramanlık imkanları: '+kaVals.join(', '),'Web sitesi durumu: '+(hasWeb?gradio('web-tip'):'Web sitesi hizmetinden yararlanmak istemiyoruz.'),'Web sitesi paketi: '+(hasWeb?gradio('web-paket'):'Web sitesi kurulum hizmeti almak istemiyoruz.'),'Mesaj: '+gv('c6')].filter(function(L){return !/: $/.test(L)}).join('\n');
+        var params=new URLSearchParams();
+        var gset=function(k,v){if(v)params.append(k,v)};
+        gset('entry.1052441066',gv('c3'));gset('entry.144258615',gv('c5'));gset('entry.607890667',gv('c8'));
+        gset('entry.826530663',gv('c4'));gset('entry.1567201149',gv('c9'));
+        svc.forEach(function(v){params.append('entry.632293978',v)});
+        gset('entry.1784552294',gv('c1'));gset('entry.1069625673',contact);
+        kaVals.forEach(function(v){params.append('entry.2079910057',v)});
+        gset('entry.1446467157',hasWeb?gradio('web-tip'):'Web sitesi hizmetinden yararlanmak istemiyoruz.');
+        gset('entry.1534894179',hasWeb?gradio('web-paket'):'Web sitesi kurulum hizmeti almak istemiyoruz.');
+        gset('entry.428388691',gv('c6'));
+        var gn=f.querySelector('.note'),gbtn=f.querySelector('button[type=submit]'),glabel=gbtn.innerHTML,gdone=false;
+        var gfinish=function(ok){
+          if(gdone)return;gdone=true;clearTimeout(gtm);delete f.dataset.busy;gbtn.disabled=false;gbtn.innerHTML=glabel;
+          if(ok){thanks(f.dataset.subject);gn.className='note ok';gn.textContent=gv('c2')?'Mesajınız iletildi ✓ En kısa sürede '+gv('c2')+' adresine dönüş yapacağız.':'Mesajınız iletildi ✓ Teşekkür ederiz.';f.reset();syncG&&syncG()}
+          else{gn.className='note';gn.textContent='';draftBox(f,'AndroMedia · '+f.dataset.subject,gbody)}
+        };
+        f.dataset.busy=1;gbtn.disabled=true;gbtn.innerHTML='<span class="spin"></span> Gönderiliyor…';gn.textContent='';gn.className='note';
+        var gtm=setTimeout(function(){gfinish(false)},15000);
+        if(f.querySelector('[name=_honey]').value){gfinish(true);return}
+        fetch('https://docs.google.com/forms/d/e/1FAIpQLSd9oumZiRSc_UpsuiwWQgFterbmrV7lChd7hazH-yJl_4T2Hg/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()})
+          .then(function(){gfinish(true)}).catch(function(){gfinish(false)});
+        return;
+      }
       var n=f.querySelector('.note'),btn=f.querySelector('button[type=submit]'),label=btn.innerHTML;
       var subject=f.dataset.subject,lines=[],data={_subject:'AndroMedia · '+subject,_template:'table',_captcha:'false',Form:subject};
       new FormData(f).forEach(function(v,k){if(k==='_honey')return;lines.push(k+': '+v);data[k]=v});
@@ -7486,7 +7692,7 @@ var DRIVE_API_KEY = (function(){try{return parent!==window&&parent.DRIVE_API_KEY
       'Sohbet: AndroMedia':'Chat: AndroMedia','andromedia.pr@gmail.com · çevrimiçi':'andromedia.pr@gmail.com · online','AndroMedia diyor ki:':'AndroMedia says:',
       'Formu doldurun, talebiniz doğrudan ekibimize ulaşsın. Ya da bize kendiniz yazın:':'Fill in the form and your request goes straight to our team. Or write to us yourself:',
       'E-posta':'Email','Ad Soyad':'Full name','Etkinlik Adı':'Event name','Etkinlik Tarihi':'Event date','Gala ve Tören':'Gala & Ceremony','Diğer':'Other','Etkinlik Türü':'Event type',
-      'Etkinliğiniz hakkında detaylar…':'Details about your event…','Talebi Gönder':'Send request','Gönderiliyor…':'Sending…',
+      'Etkinliğiniz hakkında detaylar…':'Details about your event…','Etkinlik Mekanı':'Event Venue','Okul / Kurum (varsa)':'School / Institution (if any)','Telefon (varsa)':'Phone (if any)','Hizmetlerimiz *':'Our Services *','Yararlanmak istediğiniz hizmetler — birden fazla seçebilirsiniz':'Services you would like to use — you can select more than one','Kameramanlık İmkanları':'Cameraman Facilities','Çekim ekibine sağlayabileceğiniz imkanlar':'Facilities you can provide to the shooting crew','Web Sitesi':'Website','Yeni site mi, mevcut siteyi yenileme mi?':'New site, or a redesign of the existing one?','Site durumu *':'Site status *','Paket *':'Package *','Yeni bir web sitesi yaptırmak istiyoruz.':'We want a brand-new website.','Mevcut sitemizi yenilemek istiyoruz.':'We want to renew our existing website.','Başlangıç Paketi':'Starter Package','Standart Paket':'Standard Package','Premium Paket':'Premium Package','Teslimat dosyaları için tercih edilen paylaşım yöntemi veya depolama alanı (Örneğin: Google Drive)':'Preferred sharing method or storage for deliverables (e.g. Google Drive)','İnternet bağlantısı':'Internet connection','Çekim ekibine tahsis edilecek bir oda':'A room allocated to the shooting crew','Ekip için yemek ve su sağlanması':'Food and water provided for the crew','Talebi Gönder':'Send request','Gönderiliyor…':'Sending…',
       'Mesajınız iletildi ✓ Teşekkür ederiz.':'Your message was sent ✓ Thank you.',
       'Mesaj taslağınız hazır':'Your message draft is ready','Otomatik gönderim şu an yapılamadı':'Automatic sending isn’t possible right now',
       ' (sayfa bilgisayardan dosya olarak açıldığı için; site internette yayına alınınca otomatik gönderilir)':' (the page was opened as a file on your computer; it will send automatically once the site is online)',
@@ -9111,6 +9317,24 @@ html[data-theme="koyu"] .field .err{color:#FF8FA3}
 html[data-theme="koyu"] .note.bad{color:#FF8FA3}
 .consent{margin:.2rem 0 0;font-size:.78rem;color:var(--muted);grid-column:1/-1}
 .consent a{color:inherit;text-decoration:underline}
+/* birleşik talep formu: seçim grupları (Google Form alanlarıyla aynı) */
+.choice-block{display:grid;gap:.6rem;padding:1rem;border-radius:14px;background:var(--field);box-shadow:inset 0 1px 3px rgba(var(--sh-rgb),.14),inset 0 0 0 1px rgba(var(--a-rgb),.18);transition:box-shadow .25s}
+.choice-block:not([hidden]){animation:noteIn .5s var(--ease)}
+.choice-block .cb-head{font:700 .62rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);display:grid;gap:.15rem}
+.choice-block .cb-head small{font:600 .72rem var(--f-ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+.choice-block .opts{display:flex;flex-wrap:wrap;gap:.5rem}
+.choice-block .opt{position:relative;display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;font:600 .88rem var(--f-ui);color:var(--ink);background:rgba(var(--a-rgb),.07);box-shadow:inset 0 0 0 1px rgba(var(--a-rgb),.28);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .3s}
+.choice-block .opt:hover{transform:translateY(-1px)}
+.choice-block .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.choice-block .opt:has(input:checked){background:var(--gel-teal);color:#fff;font-weight:800;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px -8px rgba(var(--a-rgb),.7)}
+.choice-block .opt:has(input:focus-visible){box-shadow:0 0 0 2px var(--field),0 0 0 4px var(--accent)}
+.choice-block .opt:has(input:checked)::after{content:"✓";font-weight:800}
+.choice-block.bad{animation:fShake .35s;box-shadow:inset 0 0 0 2px #EF2953,0 0 0 3px rgba(239,41,83,.22)}
+.choice-block .err{display:block;color:#D0103A;font-size:.8rem;font-weight:700;line-height:1.3}
+html[data-theme="koyu"] .choice-block .err{color:#FF8FA3}
+.choice-sub{display:grid;gap:.45rem}
+.choice-sub+.choice-sub{margin-top:.35rem}
+.choice-sub .cs-label{font:700 .6rem var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 @media (min-width:561px){.crew-tiers .tier-b .crew,.crew-tiers .tier-d .crew{grid-template-columns:repeat(var(--n),minmax(0,15rem))!important;justify-content:center}}
 @media (max-width:560px){.crew-tiers .tier-b .crew,.crew-tiers .tier-d .crew{grid-template-columns:repeat(2,minmax(0,1fr))!important}
