@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="ny">
 <head>
 <meta charset="utf-8">
 <style id="amGalCss">
@@ -1396,11 +1396,592 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
 
 @media (max-width:560px){.crew-tiers .tier-p .member:nth-child(3){grid-column:1/-1;width:calc(50% - .35rem);justify-self:center}}
 </style>
+<style id="nyTemaCss">
+/* ===================================================================
+   AndroMedia · Yılbaşı teması (klasik site)
+   Gece laciverti, şampanya altını, çam yeşili ve kızılcık kırmızısı.
+   Tüm seçiciler html.ny ile kapsüllenir; mevcut düzen ve işlev korunur.
+   =================================================================== */
+html.ny{
+  --ny-hat:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQzQxNjMyIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNFNTJCNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCMDEwMkMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTI0IDkyQzMwIDU4IDQ2IDMwIDcwIDI2QzkyIDIyIDEwOCAzOCAxMTAgNjZMOTkgNzBDOTUgNTQgODkgNDggODIgNDhDODggNjAgOTQgNzYgOTYgOTJaIiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik04MiA0OEM3NCA0NCA2NiA0NiA2MCA1NEM3MCA0OCA4MCA1MiA4NSA2MloiIGZpbGw9IiM4RTBDMjQiLz4KPGNpcmNsZSBjeD0iMTA1IiBjeT0iNzMiIHI9IjEzIiBmaWxsPSIjRkZGREY4IiBzdHJva2U9IiNEOENGQzAiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMTkgODZRNjAgNzIgMTAxIDg2UTExMSA5MCAxMDkgMTAxUTEwNyAxMTEgOTYgMTA5UTYwIDk4IDI0IDEwOVExMyAxMTEgMTEgMTAxUTkgOTAgMTkgODZaIiBmaWxsPSIjRkZGREY4IiBzdHJva2U9IiNEOENGQzAiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K");
+  --ny-navy:#081226;--ny-navy2:#12264A;--ny-navy3:#1D355F;
+  --ny-gold:#E7B64A;--ny-gold2:#FFE6A3;--ny-gold3:#B9822A;--ny-ink-night:#F6F0E2;--ny-mute-night:#B9C4D8;
+  --ny-pine:#0B6B55;--ny-pine2:#0E3E33;--ny-berry:#BE1B3E;--ny-berry2:#8C0F2A;
+  --ny-hill:#F6F1E4;--ny-hill2:#ECE4CF;
+  --bg:#F6F1E4;--bg2:#EDE5D0;--line:rgba(11,107,85,.22);
+  --accent:#0B6B55;--a2:#2E9C82;--sky:#E7B64A;--coral:#BE1B3E;--coral2:#D93A57;--pink:#F1B6C2;
+  --card:rgba(255,252,244,.8);--card-solid:#FFFAEE;--field:#FFFBF0;--panel:rgba(255,250,238,.97);
+  --a-rgb:11,107,85;--b-rgb:231,182,74;--v-rgb:190,27,62;--s-rgb:231,182,74;--sh-rgb:24,16,4;--d-rgb:255,255,255;--k-rgb:246,241,228;
+  --chrome-txt:linear-gradient(180deg,#4A3208 0%,#A97722 34%,#FFF3CC 49%,#D9A43C 55%,#5E3F0D 100%);
+  --coral-txt:linear-gradient(180deg,#7C0D25 0%,#C2183D 40%,#FFE3E8 51%,#D93A57 58%,#6E0B20 100%);
+  --metal:linear-gradient(180deg,#FFFDF5 0%,#F1EAD7 40%,#DCD1B3 52%,#F6F0E0 100%);
+  --gel-teal:linear-gradient(180deg,#A6E3CF 0%,#2E9C82 45%,#0B6B55 55%,#3DB394 100%);
+  --gel-coral:linear-gradient(180deg,#FFB3C2 0%,#D93A57 45%,#BE1B3E 55%,#E4546F 100%);
+  --holo:conic-gradient(from 210deg,#E7B64A,#FFF6DC,#BE1B3E,#F7EBCB,#0B6B55,#FFE6A3,#FFF1C9,#E7B64A);
+  --lcd-bg:#121A30;--lcd-ink:#FFD978;--lcd-dim:rgba(255,217,120,.35);
+  --win-bar:linear-gradient(135deg,#0B6B55 0%,#2E9C82 45%,#E7B64A 100%);
+  --blue:#2E9C82;--violet:#BE1B3E;--star:#E7B64A;--hl:#D93A57;--surface:rgba(255,252,244,.86);--bd:#D8CBA8;
+}
+html.ny[data-theme="koyu"]{
+  --bg:#050B18;--bg2:#0A1426;--ink:#F6F0E2;--muted:#AEB9CC;--line:rgba(231,182,74,.2);
+  --accent:#F2C566;--coral:#FF6E8A;--coral2:#FF8FA3;--pink:#FFB3C2;
+  --a-rgb:231,182,74;--s-rgb:231,182,74;--b-rgb:11,107,85;--v-rgb:190,27,62;--sh-rgb:0,0,0;--d-rgb:10,15,28;--k-rgb:5,11,24;
+  --card:rgba(13,22,40,.82);--card-solid:#0B1426;--field:#0B1426;--panel:rgba(9,16,32,.97);--surface:rgba(13,22,40,.86);--surface-solid:#0B1426;
+  --chrome-txt:linear-gradient(180deg,#FFF7DF 0%,#FFE08A 38%,#D9A43C 50%,#FFEFC2 60%,#E7B64A 100%);
+  --coral-txt:linear-gradient(180deg,#FFE3E8 0%,#FF8FA3 40%,#FF5C7C 50%,#FFD3DB 60%,#E4546F 100%);
+  --metal:linear-gradient(180deg,#2A3248 0%,#171E32 45%,#0D1322 55%,#1D2740 100%);
+  --chrome:linear-gradient(180deg,#1E2538 0%,#131828 48%,#0B0F1C 52%,#192036 100%);--bd:#2E3A55;--bd2:#0B6B55;
+  --holo:conic-gradient(from 210deg,#E7B64A,#FFF6DC,#FF6E8A,#F7EBCB,#3DB394,#FFE6A3,#FFF1C9,#E7B64A);
+  --ny-hill:#FFE6A3;--ny-hill2:#FFF3C9;
+  color-scheme:dark;
+}
+html.ny:not([data-theme="koyu"]){background:
+  radial-gradient(60rem 40rem at 95% -5%,rgba(231,182,74,.3),transparent 65%),
+  radial-gradient(50rem 38rem at -10% 40%,rgba(190,27,62,.12),transparent 65%),
+  radial-gradient(60rem 40rem at 110% 85%,rgba(11,107,85,.18),transparent 65%),#F6F1E4 fixed}
+html.ny[data-theme="koyu"]{background:
+  radial-gradient(60rem 40rem at 95% -5%,rgba(231,182,74,.16),transparent 65%),
+  radial-gradient(50rem 38rem at -10% 40%,rgba(190,27,62,.2),transparent 65%),
+  radial-gradient(60rem 40rem at 110% 85%,rgba(11,107,85,.24),transparent 65%),#050B18 fixed}
+
+/* ---------- kar taneleri (tuval, içeriğin üzerinde ama tıklamayı engellemez) ---------- */
+html.ny canvas.ny-snow{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;opacity:.9}
+html.os-on canvas.ny-snow{display:none}
+
+/* ---------- üst menü: gece laciverti cam kapsül ---------- */
+html.ny .top,html.ny[data-theme="koyu"] .top{
+  background:linear-gradient(180deg,rgba(16,32,62,.9),rgba(6,14,32,.92));color:#F6F0E2;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(231,182,74,.3),0 16px 34px -18px rgba(3,8,22,.8);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);backdrop-filter:blur(16px) saturate(1.35)}
+html.ny .top .brand{color:#FFF6E0}
+html.ny .top .brand i{color:#F2C566}
+html.ny .top .brand-mark{background:linear-gradient(180deg,#FFF0BE,#E7B64A 45%,#B9822A 55%,#F6D77A)}
+html.ny .top .nav a{color:#EFE8D8}
+html.ny .top .nav a:hover,html.ny .top .nav a.on{background:rgba(231,182,74,.16);color:#FFE6A3}
+html.ny .top .nav a.cta{color:#fff;background:linear-gradient(180deg,#FF8FA3 0%,#D93A57 45%,#BE1B3E 55%,#E4546F 100%);box-shadow:inset 0 0 0 1px rgba(255,220,225,.35),0 8px 18px -10px rgba(190,27,62,.9)}
+html.ny .top .search-btn{background:rgba(255,255,255,.09);color:#E9E2D3;box-shadow:inset 0 1px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(231,182,74,.26)}
+html.ny .top .search-btn kbd{background:rgba(231,182,74,.18);color:#FFE6A3}
+html.ny .top .icon-btn{background:linear-gradient(180deg,#2A3E66,#14203C 52%,#1E2E52);color:#FFE9B0;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(231,182,74,.32),0 6px 14px -8px rgba(0,0,0,.7)}
+html.ny .top .icon-btn:hover{color:#FFF6D8}
+html.ny .top .lang-btn{color:#FFE6A3}
+html.ny .top .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.55),inset 0 -3px 6px rgba(0,0,0,.45),0 0 0 2px rgba(231,182,74,.55),0 0 16px rgba(231,182,74,.45)}
+html.ny .top .burger span{background:#FFE6A3}
+
+/* ---------- kahraman bölümü: yılbaşı gecesi ---------- */
+html.ny .hero{
+  isolation:isolate;color:var(--ny-ink-night);
+  padding-top:clamp(7.6rem,14vh,9.5rem);padding-bottom:clamp(7.5rem,13vh,10.5rem);
+  background:
+    radial-gradient(46rem 30rem at 82% 18%,rgba(231,182,74,.26),transparent 66%),
+    radial-gradient(38rem 28rem at 6% 84%,rgba(190,27,62,.24),transparent 68%),
+    radial-gradient(40rem 24rem at 50% 108%,rgba(11,107,85,.36),transparent 70%),
+    linear-gradient(180deg,#050D1E 0%,#0A1834 38%,#12264A 72%,#1B3260 100%)}
+html.ny .hero .wrap{position:relative;z-index:3}
+html.ny .hero>.star{fill:url(#nyGold);opacity:.9;filter:drop-shadow(0 0 10px rgba(255,224,138,.65))}
+html.ny .hero>.star.t2{fill:url(#nyBerry);filter:drop-shadow(0 0 10px rgba(255,122,147,.55))}
+html.ny .hero h1{color:#FFF8EA;text-shadow:0 2px 26px rgba(3,8,24,.55)}
+html.ny .hero h1 .chrome{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%),linear-gradient(180deg,#FFF7DF 0%,#FFE08A 36%,#D9A43C 50%,#FFEFC2 62%,#E7B64A 100%);text-shadow:none}
+html.ny .hero h1 .chrome.coral{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%),linear-gradient(180deg,#FFE9EE 0%,#FF9DB0 38%,#E4546F 50%,#FFD3DB 62%,#D93A57 100%)}
+html.ny .hero .lead{color:#D5DDEE}
+html.ny .hero .sticker{box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 10px 24px -10px rgba(0,0,0,.7),0 0 22px -6px rgba(231,182,74,.6)}
+html.ny .hero .hero-cta{margin-bottom:1.7rem}
+html.ny .hero .btn:not(.primary){background:linear-gradient(180deg,#FFF9EA 0%,#F2E6C6 46%,#DCC896 54%,#F8EED3 100%);color:#2A1A02;box-shadow:inset 0 0 0 1px rgba(120,84,20,.35),0 12px 26px -14px rgba(0,0,0,.8)}
+html.ny .hero .btn:not(.primary)::before{opacity:.7}
+html.ny .hero .btn.primary{background:linear-gradient(180deg,#FFB3C2 0%,#E4546F 42%,#BE1B3E 56%,#D93A57 100%);box-shadow:inset 0 0 0 1px rgba(255,220,225,.4),0 14px 30px -12px rgba(190,27,62,.95),0 0 26px -8px rgba(255,122,147,.55)}
+html.ny .hero .cdp-wrap{position:relative}
+html.ny .hero .cdp{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(120,84,20,.2),0 46px 80px -34px rgba(0,0,0,.85),0 0 0 8px rgba(231,182,74,.1),0 0 90px -22px rgba(231,182,74,.45)}
+html.ny[data-theme="koyu"] .hero .cdp{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(231,182,74,.36),0 46px 80px -34px #000,0 0 0 8px rgba(231,182,74,.08),0 0 90px -22px rgba(231,182,74,.32)}
+html.ny .hero .cd-big{box-shadow:0 26px 40px -22px rgba(0,0,0,.7),0 0 0 6px rgba(255,246,222,.55),0 0 0 7px rgba(231,182,74,.4),0 0 34px -6px rgba(231,182,74,.55)}
+html.ny .hero .cdp .prog{background:rgba(120,84,20,.22)}
+html.ny .hero .cdp .prog i{background:linear-gradient(90deg,#B9822A,#E7B64A,#FFE6A3);box-shadow:0 0 10px rgba(231,182,74,.6)}
+html.ny .hero .cdp .song-search .btn.primary{background:linear-gradient(180deg,#A6E3CF 0%,#2E9C82 45%,#0B6B55 55%,#3DB394 100%);box-shadow:inset 0 0 0 1px rgba(4,80,78,.35),0 10px 22px -12px rgba(11,107,85,.9)}}
+
+/* ---------- kahraman ekstra süsler: hediye kutuları, şeker çubukları, süs topu ---------- */
+html.ny .ny-hero-gifts{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+html.ny .ny-hero-gifts .gift{position:absolute;width:clamp(2.4rem,3.2vw,3.6rem);height:clamp(2.4rem,3.2vw,3.6rem);background:linear-gradient(135deg,#FF6B6B,#D93A57 55%,#BE1B3E);border-radius:6px;box-shadow:0 4px 12px rgba(190,27,62,.5),inset 0 1px 0 rgba(255,255,255,.3);animation:nyFloat 6s ease-in-out infinite}
+html.ny .ny-hero-gifts .gift::before{content:"";position:absolute;left:50%;top:0;translate:-50% 0;width:.35rem;height:100%;background:linear-gradient(180deg,#FFE6A3,#F2C566);box-shadow:0 0 4px rgba(255,214,110,.6)}
+html.ny .ny-hero-gifts .gift::after{content:"";position:absolute;left:0;top:50%;translate:0 -50%;width:100%;height:.35rem;background:linear-gradient(90deg,#FFE6A3,#F2C566);box-shadow:0 0 4px rgba(255,214,110,.6)}
+html.ny .ny-hero-gifts .gift.g2{background:linear-gradient(135deg,#FFD3DB,#E4546F 55%,#D93A57);box-shadow:0 4px 12px rgba(228,84,111,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+html.ny .ny-hero-gifts .gift.g3{background:linear-gradient(135deg,#B6F0DE,#2E9C82 55%,#0B6B55);box-shadow:0 4px 12px rgba(11,107,85,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+html.ny .ny-hero-gifts .candy{position:absolute;width:clamp(1.8rem,2.4vw,2.6rem);height:clamp(1.8rem,2.4vw,2.6rem);background:repeating-linear-gradient(45deg,#fff 0 4px,transparent 4px 8px);border-radius:50% 50% 50% 0/50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 12px rgba(0,0,0,.2);animation:nyFloat 5s ease-in-out infinite reverse}
+html.ny .ny-hero-gifts .candy::before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;width:60%;height:60%;background:repeating-linear-gradient(45deg,#D93A57 0 3px,transparent 3px 6px);border-radius:50%}
+html.ny .ny-hero-gifts .bauble{position:absolute;width:clamp(1.6rem,2.2vw,2.2rem);height:clamp(1.6rem,2.2vw,2.2rem);border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff 0 10%,transparent 30%),radial-gradient(circle at 70% 70%,#BE1B3E,#D93A57);box-shadow:0 4px 12px rgba(190,27,62,.4),inset 0 1px 0 rgba(255,255,255,.4);animation:nyFloat 7s ease-in-out infinite}
+html.ny .ny-hero-gifts .bauble.b2{background:radial-gradient(circle at 30% 30%,#fff 0 10%,transparent 30%),radial-gradient(circle at 70% 70%,#E7B64A,#B9822A);box-shadow:0 4px 12px rgba(231,182,74,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+html.ny .ny-hero-gifts .bauble.b3{background:radial-gradient(circle at 30% 30%,#fff 0 10%,transparent 30%),radial-gradient(circle at 70% 70%,#2E9C82,#0B6B55);box-shadow:0 4px 12px rgba(11,107,85,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+@keyframes nyFloat{0%,100%{transform:translateY(0) rotate(0deg)}25%{transform:translateY(-12px) rotate(3deg)}50%{transform:translateY(0) rotate(0deg)}75%{transform:translateY(8px) rotate(-2deg)}}
+
+/* yıldız dokusu + kuzey ışığı hissi */
+html.ny .ny-hero-sky{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(circle at 6% 22%,rgba(255,255,255,.95) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 14% 46%,rgba(255,230,163,.9) 0 1.1px,transparent 1.8px),
+    radial-gradient(circle at 23% 16%,rgba(255,255,255,.8) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 31% 58%,rgba(255,255,255,.7) 0 1.4px,transparent 2px),
+    radial-gradient(circle at 39% 28%,rgba(255,230,163,.85) 0 1.2px,transparent 1.9px),
+    radial-gradient(circle at 47% 74%,rgba(255,255,255,.75) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 55% 20%,rgba(255,255,255,.9) 0 1.5px,transparent 2.1px),
+    radial-gradient(circle at 63% 52%,rgba(255,255,255,.7) 0 1.1px,transparent 1.8px),
+    radial-gradient(circle at 71% 30%,rgba(255,230,163,.9) 0 1.3px,transparent 2px),
+    radial-gradient(circle at 79% 68%,rgba(255,255,255,.8) 0 1.2px,transparent 1.9px),
+    radial-gradient(circle at 87% 38%,rgba(255,255,255,.85) 0 1.5px,transparent 2.2px),
+    radial-gradient(circle at 94% 80%,rgba(255,230,163,.8) 0 1.1px,transparent 1.8px),
+    radial-gradient(circle at 3% 72%,rgba(255,255,255,.7) 0 1px,transparent 1.7px),
+    radial-gradient(circle at 42% 9%,rgba(255,255,255,.8) 0 1px,transparent 1.6px),
+    radial-gradient(circle at 68% 88%,rgba(255,255,255,.65) 0 1px,transparent 1.6px);
+  animation:nyTwinkle 5.5s ease-in-out infinite}
+html.ny .ny-hero-sky::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(26rem 14rem at 70% 30%,rgba(143,227,203,.16),transparent 70%),
+    radial-gradient(22rem 12rem at 22% 24%,rgba(231,182,74,.14),transparent 70%);
+  filter:blur(4px);animation:nyAurora 9s ease-in-out infinite alternate}
+@keyframes nyTwinkle{0%,100%{opacity:.95}50%{opacity:.55}}
+@keyframes nyAurora{0%{transform:translate3d(-2%,0,0) scaleY(1)}100%{transform:translate3d(3%,2%,0) scaleY(1.15)}}
+
+/* ---------- /* ---------- etkinlik kartları (panel/cass): tema duyarlı ---------- */
+html.ny .cass{
+  background:linear-gradient(160deg,var(--ny-pine) 0%,var(--ny-pine2) 70%) !important;
+  box-shadow:0 26px 50px -30px rgba(3,8,22,.7),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html.ny .panel:nth-child(even) .cass{
+  background:linear-gradient(160deg,var(--ny-berry) 0%,var(--ny-berry2) 75%) !important;
+}
+html.ny .panel:nth-child(3) .cass{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--a2) 70%) !important;
+}
+html.ny .c-label{
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(246,241,228,.9) 100%) !important;
+  color:var(--ny-navy) !important;
+}
+html.ny .c-label .side{
+  background:var(--ny-berry) !important;
+  color:#FFF6E0 !important;
+}
+html.ny .c-label b{
+  color:var(--ny-navy) !important;
+}
+html.ny .c-label small{
+  color:var(--ny-pine) !important;
+}
+html.ny .c-win{
+  background:rgba(255,252,244,.92) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 0 0 1px rgba(231,182,74,.3) !important;
+}
+html.ny .c-win i{
+  background:radial-gradient(circle,var(--ny-ink-night) 0 26%,var(--ny-gold) 28% 40%,var(--ny-gold3) 42% 100%) !important;
+}
+html.ny .panel p{
+  color:var(--muted) !important;
+}
+html.ny .panel li{
+  color:var(--ink) !important;
+}
+html.ny .panel li::before{
+  color:var(--coral) !important;
+}
+html.ny[data-theme="koyu"] .cass{
+  background:linear-gradient(160deg,var(--ny-navy3) 0%,var(--ny-navy) 70%) !important;
+}
+html.ny[data-theme="koyu"] .panel:nth-child(even) .cass{
+  background:linear-gradient(160deg,var(--violet) 0%,var(--ny-berry2) 75%) !important;
+}
+html.ny[data-theme="koyu"] .panel:nth-child(3) .cass{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--a2) 70%) !important;
+}
+html.ny[data-theme="koyu"] .c-label{
+  background:linear-gradient(180deg,rgba(10,15,28,.98) 0%,rgba(5,11,24,.95) 100%) !important;
+  color:var(--ny-ink-night) !important;
+}
+html.ny[data-theme="koyu"] .c-label .side{
+  background:var(--coral) !important;
+  color:#FFF6E0 !important;
+}
+html.ny[data-theme="koyu"] .c-label b{
+  color:var(--ny-ink-night) !important;
+}
+html.ny[data-theme="koyu"] .c-label small{
+  color:var(--a2) !important;
+}
+html.ny[data-theme="koyu"] .c-win{
+  background:rgba(10,15,28,.95) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(231,182,74,.4) !important;
+}
+html.ny[data-theme="koyu"] .c-win i{
+  background:radial-gradient(circle,var(--ny-ink-night) 0 26%,var(--coral) 28% 40%,var(--coral2) 42% 100%) !important;
+}
+html.ny[data-theme="koyu"] .panel p{
+  color:var(--muted) !important;
+}
+html.ny[data-theme="koyu"] .panel li{
+  color:var(--ink) !important;
+}
+html.ny[data-theme="koyu"] .panel li::before{
+  color:var(--coral2) !important;
+}
+
+/* ---------- logo şapkaları: kıvrık uçlu, kürk bantlı Noel Baba şapkası ---------- */
+html.ny .brand{position:relative}
+html.ny .brand-hat{position:absolute;left:-.15rem;top:-1.02rem;width:2.25rem;height:2.25rem;z-index:4;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(3,8,22,.45)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.2s ease-in-out infinite}
+html.ny .os-orb::before{content:"";position:absolute;left:50%;top:-1.02rem;width:2.2rem;height:2.2rem;margin-left:-1.1rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(3,8,22,.45)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.6s ease-in-out infinite reverse}
+html.ny .pl-logo{position:relative;display:inline-block}
+html.ny .pl-logo::before{content:"";position:absolute;left:-.52rem;top:-1.42rem;width:1.95rem;height:1.95rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(3,8,22,.45)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;rotate:-7deg;animation:nyHatSway 4.4s ease-in-out infinite}
+@keyframes nyHatSway{0%,100%{transform:rotate(-3.5deg) translateY(0)}50%{transform:rotate(3.5deg) translateY(-1.5px)}}
+@media (max-width:40rem){
+  html.ny .brand-hat{left:-.05rem;top:-.72rem;width:1.7rem;height:1.7rem}
+  html.ny .os-orb::before{top:-.78rem;width:1.8rem;height:1.8rem;margin-left:-.9rem}
+  html.ny .pl-logo::before{left:-.42rem;top:-1.3rem;width:1.75rem;height:1.75rem}
+}
+
+/* ---------- yılbaşı müziği: Last Christmas (yalnız klasik belge) ---------- */
+html.ny .ny-mus{position:fixed;left:calc(1.2rem + env(safe-area-inset-left,0px));bottom:calc(5.4rem + env(safe-area-inset-bottom,0px));z-index:46;
+  display:inline-flex;align-items:center;gap:.55rem;height:2.75rem;padding:.3rem .9rem .3rem .36rem;border-radius:999px;border:1px solid rgba(231,182,74,.55);cursor:pointer;color:#FFF6E0;
+  background:linear-gradient(180deg,rgba(22,42,80,.95) 0%,rgba(9,18,42,.96) 55%,rgba(6,14,32,.96) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(231,182,74,.14),0 14px 30px -14px rgba(3,8,22,.85),0 0 24px -12px rgba(231,182,74,.6);
+  -webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  font-family:var(--f-ui,'Manrope',sans-serif);text-align:left;-webkit-tap-highlight-color:transparent;
+  transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .3s}
+html.ny .ny-mus:hover{transform:translateY(-2px);border-color:rgba(255,230,163,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 18px 34px -14px rgba(3,8,22,.9),0 0 30px -10px rgba(231,182,74,.75)}
+html.ny .ny-mus:active{transform:scale(.97)}
+html.ny .ny-mus:focus-visible{outline:2px solid #FFE6A3;outline-offset:3px}
+html.ny .ny-mus-ic{flex:none;display:grid;place-items:center;width:2.05rem;height:2.05rem;border-radius:50%;color:#2A1602;
+  background:linear-gradient(180deg,#FFF3C9 0%,#F2C566 30%,#D99A2B 52%,#B9822A 60%,#FFE08A 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(90,50,4,.35),0 4px 10px -4px rgba(0,0,0,.7),0 0 14px -4px rgba(231,182,74,.7)}
+html.ny .ny-mus-ic svg{width:1.05rem;height:1.05rem}
+html.ny .ny-mus:not(.is-on) .ny-mus-ic{filter:saturate(.4) brightness(.84);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 4px rgba(0,0,0,.35),0 4px 10px -4px rgba(0,0,0,.7)}
+html.ny .ny-mus-meta{display:flex;flex-direction:column;gap:.16rem;line-height:1;min-width:0}
+html.ny .ny-mus-meta b{font:800 .72rem/1 var(--f-ui,'Manrope',sans-serif);letter-spacing:-.01em;color:#FFF6E0;white-space:nowrap}
+html.ny .ny-mus-meta small{display:block;font:700 .55rem/1 var(--f-mono,'Space Mono',monospace);letter-spacing:.14em;text-transform:uppercase;color:#FFE6A3;white-space:nowrap}
+html.ny .ny-mus:not(.is-on) .ny-mus-meta small{color:#A9B6CE}
+html.ny .ny-mus-off{display:none}
+html.ny .ny-mus:not(.is-on) .ny-mus-on{display:none}
+html.ny .ny-mus:not(.is-on) .ny-mus-off{display:inline}
+html.ny .ny-mus-eq{flex:none;display:inline-flex;align-items:flex-end;gap:2px;height:.85rem;margin-left:.1rem}
+html.ny .ny-mus-eq i{display:block;width:2px;height:100%;border-radius:2px;background:linear-gradient(180deg,#FFF0BE,#E7B64A 55%,#D93A57);transform-origin:50% 100%;transform:scaleY(.3);opacity:.5}
+html.ny .ny-mus.is-on .ny-mus-eq i{opacity:1;animation:nyEq .9s ease-in-out infinite alternate}
+html.ny .ny-mus.is-on .ny-mus-eq i:nth-child(2){animation-duration:.7s;animation-delay:-.25s}
+html.ny .ny-mus.is-on .ny-mus-eq i:nth-child(3){animation-duration:1.05s;animation-delay:-.5s}
+@keyframes nyEq{0%{transform:scaleY(.28)}100%{transform:scaleY(1)}}
+html.ny .ny-mus::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + .6rem);z-index:2;padding:.3rem .7rem;border:1px solid var(--line);border-radius:999px;background:rgba(var(--d-rgb),.94);color:var(--ink);
+  font:600 .76rem/1.25 var(--f-ui,'Manrope',sans-serif);letter-spacing:.02em;white-space:nowrap;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1);box-shadow:0 10px 24px -12px rgba(0,0,0,.7)}
+html.ny .ny-mus:hover::after,html.ny .ny-mus:focus-visible::after{opacity:1;transform:none}
+html.lite .ny-mus{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#16294E,#0A1630)}
+@media (max-width:40rem){
+  html.ny .ny-mus{left:calc(.75rem + env(safe-area-inset-left,0px));bottom:calc(var(--mt-h,4.1rem) + .7rem + env(safe-area-inset-bottom,0px));height:2.5rem;gap:.45rem;padding:.25rem .72rem .25rem .3rem}
+  html.ny .ny-mus-ic{width:1.85rem;height:1.85rem}
+  html.ny .ny-mus-ic svg{width:.95rem;height:.95rem}
+  html.ny .ny-mus-meta b{font-size:.66rem}
+  html.ny .ny-mus-meta small{font-size:.5rem;letter-spacing:.12em}
+  html.ny .ny-mus-eq{height:.75rem}
+  html.ny .ny-mus::after{display:none}
+}
+/* ---------- kahraman süslemeleri: ışık dizisi, ağaç süsleri, aynalı küre, kar tepeleri ---------- */
+html.ny .ny-hero-lights{position:absolute;left:0;right:0;top:0;height:clamp(5.6rem,9.6vw,8.8rem);z-index:2;pointer-events:none;overflow:hidden}
+html.ny .ny-hero-lights .ny-wire{position:absolute;inset:0;width:100%;height:100%}
+html.ny .ny-bulb{position:absolute;left:var(--x);top:var(--y);width:clamp(.6rem,1.15vw,.86rem);height:clamp(.85rem,1.55vw,1.16rem);margin:calc(clamp(.85rem,1.55vw,1.16rem) * -.42) 0 0 calc(clamp(.6rem,1.15vw,.86rem) * -.5);border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 34% 26%,#fff 0 12%,var(--c1) 44%,var(--c2) 100%);
+  box-shadow:0 0 10px 1px var(--c3),0 0 24px 4px var(--c3);animation:nyBulb 2.8s ease-in-out infinite;animation-delay:var(--dl,0s)}
+html.ny .ny-bulb::before{content:"";position:absolute;left:50%;top:-.28rem;width:58%;height:.36rem;margin-left:-29%;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,#46587a,#18233c)}
+html.ny .ny-bulb.g{--c1:#FFF0BE;--c2:#E7B64A;--c3:rgba(255,214,110,.75)}
+html.ny .ny-bulb.b{--c1:#FFC6D2;--c2:#D93A57;--c3:rgba(255,110,138,.7)}
+html.ny .ny-bulb.p{--c1:#B6F0DE;--c2:#2E9C82;--c3:rgba(110,230,190,.65)}
+html.ny .ny-bulb.i{--c1:#FFFFFF;--c2:#CFE2FF;--c3:rgba(210,230,255,.8)}
+@keyframes nyBulb{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.6;filter:brightness(.8)}}
+
+/* aynalı küre */
+html.ny .ny-disco{position:absolute;top:0;right:clamp(.9rem,4.6vw,4.4rem);z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:50% 0;animation:nySway 7s ease-in-out infinite}
+html.ny .ny-disco i{display:block;width:2px;height:clamp(1.7rem,4.2vw,3.8rem);background:linear-gradient(180deg,rgba(255,233,168,.08),rgba(255,233,168,.85))}
+html.ny .ny-disco b{position:relative;display:block;width:clamp(2.7rem,4.6vw,4.6rem);aspect-ratio:1;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 26%,rgba(255,255,255,.96),rgba(255,255,255,0) 36%),
+    repeating-conic-gradient(from 0deg,rgba(255,255,255,.6) 0 9deg,rgba(150,175,230,.28) 9deg 18deg),
+    repeating-linear-gradient(0deg,rgba(8,16,40,.42) 0 5px,rgba(255,255,255,.14) 5px 10px),
+    radial-gradient(circle at 50% 50%,#EDF3FF 0%,#A7BEE6 42%,#3E5A92 76%,#1A2B52 100%);
+  box-shadow:inset -6px -8px 14px rgba(4,10,26,.6),inset 4px 4px 10px rgba(255,255,255,.5),0 10px 24px -8px rgba(0,0,0,.75),0 0 30px rgba(231,182,74,.4)}
+html.ny .ny-disco b::before{content:"";position:absolute;left:50%;top:-.34rem;width:30%;height:.5rem;margin-left:-15%;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#FFF0C2,#C9932F)}
+html.ny .ny-disco b::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 64deg,rgba(255,240,190,.8) 80deg,transparent 96deg,transparent 246deg,rgba(255,255,255,.55) 260deg,transparent 274deg);mix-blend-mode:screen;animation:nySpin 4.5s linear infinite}
+@keyframes nySpin{to{rotate:360deg}}
+@keyframes nySway{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
+
+/* tavandan sarkan cam süsler */
+html.ny .ny-hang{position:absolute;top:0;left:var(--x);z-index:2;display:flex;flex-direction:column;align-items:center;pointer-events:none;transform-origin:50% 0;animation:nySway var(--t,6.4s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+html.ny .ny-hang i{display:block;width:1.5px;height:var(--h,3.2rem);background:linear-gradient(180deg,rgba(255,233,168,.06),rgba(255,233,168,.78))}
+html.ny .ny-hang b{position:relative;display:block;width:var(--s,2.6rem);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.92),rgba(255,255,255,0) 32%),radial-gradient(circle at 52% 66%,var(--c2,#7D0F25),var(--c,#D11C40) 72%);
+  box-shadow:inset -4px -6px 10px rgba(0,0,0,.4),inset 3px 3px 6px rgba(255,255,255,.28),0 8px 18px -6px rgba(0,0,0,.65),0 0 20px -4px var(--c,#D11C40)}
+html.ny .ny-hang b::before{content:"";position:absolute;left:50%;top:-.4rem;width:46%;height:.5rem;margin-left:-23%;border-radius:3px 3px 1px 1px;background:linear-gradient(180deg,#FFF0C2,#E7B64A 52%,#A97722);box-shadow:0 2px 4px rgba(0,0,0,.35)}
+html.ny .ny-hang b::after{content:"";position:absolute;left:24%;top:14%;width:22%;height:34%;border-radius:50%;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,0));rotate:-24deg}
+html.ny .ny-h1{--x:3.4%;--h:clamp(2.6rem,5.4vw,5rem);--s:clamp(1.7rem,3vw,2.5rem);--c:#C2183D;--c2:#6E0B20;--t:6.2s;--dl:-1.2s}
+html.ny .ny-h2{--x:10.5%;--h:clamp(4.6rem,8vw,7.6rem);--s:clamp(1.3rem,2.2vw,1.9rem);--c:#E7B64A;--c2:#8A5B12;--t:7.4s;--dl:-3s}
+html.ny .ny-h3{--x:95.6%;--h:clamp(3.4rem,6.4vw,5.8rem);--s:clamp(1.5rem,2.6vw,2.2rem);--c:#2E9C82;--c2:#0B4A3C;--t:6.8s;--dl:-2.2s}
+html.ny .ny-h4{--x:88.5%;--h:clamp(5.4rem,9vw,8.2rem);--s:clamp(1.4rem,2.4vw,2rem);--c:#FFF0BE;--c2:#B9822A;--t:8s;--dl:-.6s}
+
+/* kar tepeleri: kahraman bölümünü sayfaya bağlar */
+html.ny .ny-hills{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(4.2rem,9vw,8.4rem);z-index:1;pointer-events:none}
+
+/* ---------- geri sayım bileşeni ---------- */
+html.ny .ny-cd{position:relative;width:min(31rem,100%);margin:0 0 .3rem;padding:.9rem 1rem .95rem;border-radius:22px;overflow:hidden;color:#F6EFDF;
+  background:linear-gradient(158deg,rgba(19,38,74,.86),rgba(7,15,34,.92));border:1px solid rgba(231,182,74,.42);
+  box-shadow:0 24px 48px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16),0 0 44px -20px rgba(231,182,74,.45);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:nyRise .85s cubic-bezier(.16,1,.3,1) .35s both}
+html.ny .ny-cd::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(18rem 8rem at 100% 0,rgba(231,182,74,.22),transparent 70%),radial-gradient(14rem 8rem at 0 100%,rgba(190,27,62,.24),transparent 70%)}
+html.ny .ny-cd::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#E7B64A 30%,#FFF2C6 50%,#E7B64A 70%,transparent);opacity:.85;pointer-events:none}
+html.ny .ny-cd>*{position:relative}
+html.ny .ny-cd-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.6rem}
+html.ny .ny-cd-k{display:inline-flex;align-items:center;gap:.42rem;font:700 .66rem/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#FFE6A3}
+html.ny .ny-cd-k .ny-spark{width:.86rem;height:.86rem;color:#F2C566;animation:nyTwinkle 2.4s ease-in-out infinite}
+html.ny .ny-cd-year{padding:.24rem .58rem;border-radius:999px;background:linear-gradient(180deg,#FFE9A8,#E7B64A 52%,#B9822A);color:#231703;font:700 .68rem/1 var(--f-mono);letter-spacing:.12em;box-shadow:0 4px 10px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.65)}
+html.ny .ny-cd-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+html.ny .ny-cd-u{display:flex;flex-direction:column;align-items:center;gap:.18rem;padding:.5rem .15rem .42rem;border-radius:12px;background:linear-gradient(180deg,#0B1630,#060D1F);box-shadow:inset 0 2px 6px rgba(0,0,0,.72),inset 0 0 0 1px rgba(231,182,74,.28),0 6px 12px -8px #000}
+html.ny .ny-cd-u b{font:700 clamp(1.4rem,2.7vw,1.95rem)/1 var(--f-mono);letter-spacing:.02em;color:#FFD978;text-shadow:0 0 14px rgba(255,217,120,.55);font-variant-numeric:tabular-nums}
+html.ny .ny-cd-u small{font-weight:700;font-size:.7rem !important;line-height:1;font-family:var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#CDBD92}
+html.ny .ny-cd-msg{display:none;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.28rem .1rem .18rem}
+html.ny .ny-cd-msg .ny-spark{width:1.45rem;height:1.45rem;color:#FFE08A;filter:drop-shadow(0 0 8px rgba(255,214,110,.8));animation:nyTwinkle 1.6s ease-in-out infinite}
+html.ny .ny-cd-msg b{font:800 1.3rem/1.05 var(--f-disp);letter-spacing:-.01em;color:#FFE9A8;text-shadow:0 0 18px rgba(231,182,74,.5)}
+html.ny .ny-msg-2{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;font:600 .8rem/1.3 var(--f-mono);color:#E8D9B8;letter-spacing:.03em}
+html.ny .ny-msg-2 .ny-year{color:#FFD978;font-weight:700}
+html.ny .ny-cd.ny-zero{border-color:rgba(255,230,163,.75);animation:nyZeroGlow 2.6s ease-in-out infinite}
+html.ny .ny-cd.ny-zero .ny-cd-time,html.ny .ny-cd.ny-zero .ny-cd-year{display:none}
+html.ny .ny-cd.ny-zero .ny-cd-msg{display:flex}
+@keyframes nyZeroGlow{0%,100%{box-shadow:0 24px 48px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16),0 0 44px -18px rgba(231,182,74,.55)}50%{box-shadow:0 24px 48px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.22),0 0 70px -10px rgba(255,214,110,.75)}}
+@keyframes nyRise{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:none}}
+/* ---------- kayan şeritler: çam yeşili + kızılcık kırmızısı, altın yazı ---------- */
+html.ny .tape,html.ny[data-theme="koyu"] .tape{background:linear-gradient(100deg,#062F27,#0B6B55 46%,#1E8A6E 74%,#C9932F 100%);box-shadow:0 16px 30px -18px rgba(3,36,29,.9)}
+html.ny .tape.b,html.ny[data-theme="koyu"] .tape.b{background:linear-gradient(100deg,#5E0A1C,#BE1B3E 48%,#D93A57 76%,#E7B64A 100%);box-shadow:0 16px 30px -18px rgba(110,11,32,.8)}
+html.ny .tape span{color:#FFF4DC;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+html.ny .tape.b span{color:#FFF6E6}
+
+/* ---------- alt bilgi: yılbaşı gecesi sahnesi ---------- */
+html.ny footer{position:relative;isolation:isolate;overflow:hidden;margin-top:4rem;padding:4.5rem 0 8.5rem;color:#EFE7D5;border-top:1px solid rgba(231,182,74,.42);
+  background:linear-gradient(180deg,#071126 0%,#0B1C3A 52%,#060D1E 100%)}
+html.ny footer::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  radial-gradient(34rem 18rem at 84% 6%,rgba(231,182,74,.22),transparent 70%),
+  radial-gradient(30rem 18rem at 8% 30%,rgba(190,27,62,.24),transparent 72%),
+  radial-gradient(32rem 20rem at 50% 112%,rgba(11,107,85,.42),transparent 72%)}
+html.ny footer::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.7;background-image:
+  radial-gradient(circle at 9% 18%,#FFF 0 1.1px,transparent 1.7px),radial-gradient(circle at 22% 42%,#FFE6A3 0 1px,transparent 1.6px),
+  radial-gradient(circle at 34% 12%,#FFF 0 1.2px,transparent 1.8px),radial-gradient(circle at 48% 30%,#FFF 0 1px,transparent 1.6px),
+  radial-gradient(circle at 61% 10%,#FFE6A3 0 1.3px,transparent 1.9px),radial-gradient(circle at 72% 36%,#FFF 0 1.1px,transparent 1.7px),
+  radial-gradient(circle at 86% 16%,#FFF 0 1.2px,transparent 1.8px),radial-gradient(circle at 94% 44%,#FFE6A3 0 1px,transparent 1.6px)}
+html.ny footer>.wrap{position:relative;z-index:2}
+html.ny footer .brand{color:#FFF6E0}
+html.ny footer .brand i{color:#F2C566}
+html.ny footer .brand-mark{background:linear-gradient(180deg,#FFF0BE,#E7B64A 45%,#B9822A 55%,#F6D77A)}
+html.ny footer .ft-nav a,html.ny footer .ft-nav button{color:#EDE5D3}
+html.ny footer .ft-nav a:hover,html.ny footer .ft-nav button:hover{color:#FFD978}
+html.ny footer .ft-big{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.85) 50%,transparent 60%),linear-gradient(180deg,#FFF7DF 0%,#FFE08A 36%,#D99A2B 52%,#FFEFC2 64%,#E7B64A 100%);opacity:.94}
+html.ny footer .ft-contact b{color:#C9B98F}
+html.ny footer .ft-contact a,html.ny footer .ft-legal a,html.ny footer .ft-legal button{color:#EFE7D5}
+html.ny footer .ft-contact a:hover,html.ny footer .ft-legal a:hover,html.ny footer .ft-legal button:hover{color:#FFD978}
+html.ny footer .ft-bot{color:#A9B6CE}
+html.ny footer .counter{color:#C9B98F}
+html.ny footer .counter output i{box-shadow:inset 0 0 0 1px rgba(231,182,74,.35),0 0 10px -2px rgba(255,217,120,.45);text-shadow:0 0 8px rgba(255,217,120,.6)}
+
+/* alt bilgi süs sahnesi (zemin karlı tepeler, çamlar, hediyeler, süsler) */
+html.ny .ny-ft-deco{position:absolute;left:0;right:0;bottom:-1px;height:clamp(7rem,15vw,12.5rem);z-index:0;pointer-events:none;overflow:hidden;opacity:.96}
+html.ny .ny-ft-deco svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+html.ny .ny-ft-greet{display:grid;justify-items:center;gap:.35rem;text-align:center;margin:0 0 2.2rem;animation:nyRise .9s cubic-bezier(.16,1,.3,1) both}
+html.ny .ny-ft-tag{display:inline-flex;align-items:center;gap:.5rem;padding:.42rem .95rem;border-radius:999px;border:1px solid rgba(231,182,74,.5);background:rgba(231,182,74,.12);color:#FFE6A3;font:700 .66rem/1 var(--f-mono);letter-spacing:.2em;text-transform:uppercase}
+html.ny .ny-ft-tag svg{width:.8rem;height:.8rem;color:#F2C566;animation:nyTwinkle 2.4s ease-in-out infinite}
+html.ny .ny-ft-wish{margin:.3rem 0 0;font:800 clamp(1.7rem,4vw,2.9rem)/1.05 var(--f-disp);letter-spacing:-.03em;background:linear-gradient(180deg,#FFFAEA 0%,#FFE08A 46%,#E7B64A 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(231,182,74,.28))}
+html.ny .ny-ft-sub{color:#C7D0E2;font-size:clamp(.9rem,1.4vw,1.02rem);max-width:34rem}
+
+/* ---------- mobil uyum ---------- */
+@media (max-width:62rem){
+  html.ny .ny-h2,html.ny .ny-h4{display:none}
+  html.ny .ny-disco{right:1rem}
+}
+@media (max-width:48rem){
+  html.ny .hero{padding-top:7rem;padding-bottom:7.5rem}
+  html.ny .ny-hero-lights{height:5.4rem}
+  html.ny .ny-disco i{height:4.2rem}
+  html.ny .ny-disco b{width:2.7rem}
+  html.ny .ny-h1{--h:2.2rem;--s:1.5rem;--x:2%}
+  html.ny .ny-h3{--h:3rem;--s:1.45rem;--x:94%}
+  html.ny .ny-cd{padding:.8rem .75rem .8rem;border-radius:18px}
+  html.ny .ny-cd-time{gap:.35rem}
+  html.ny .ny-cd-u{padding:.42rem .1rem .36rem;border-radius:10px}
+  html.ny .ny-cd-u b{font-size:clamp(1.25rem,6.2vw,1.7rem)}
+  html.ny .ny-cd-u small{font-size:.5rem;letter-spacing:.14em}
+  html.ny footer{padding:3.6rem 0 7.6rem}
+}
+@media (max-width:26rem){
+  html.ny .ny-h1{display:none}
+  html.ny .ny-disco{right:.6rem}
+  html.ny .ny-cd-k{letter-spacing:.12em}
+}
+
+/* ---------- takım kartları: şapka kişinin değil, kartın üst kenarında ---------- */
+html.ny .tcard .tc-top{position:static}
+html.ny .tcard .tc-top::before{content:"";position:absolute;left:50%;top:-1.35rem;width:2.6rem;height:2.6rem;margin-left:-1.3rem;z-index:6;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(3,8,22,.42)) drop-shadow(0 1px 1px rgba(3,8,22,.3));
+  transform-origin:50% 88%;animation:nyHatSway 4.8s ease-in-out infinite}
+html.ny .tcard:nth-child(even) .tc-top::before{animation-direction:reverse;animation-duration:5.4s}
+html.ny .tcard:hover .tc-top::before{filter:drop-shadow(0 8px 10px rgba(3,8,22,.5)) drop-shadow(0 0 12px rgba(255,224,138,.45))}
+
+/* ---------- erişilebilirlik / performans ---------- */
+@media (prefers-reduced-motion:reduce){
+  html.ny .ny-cd,html.ny .ny-ft-greet{animation:none}
+  html.ny .ny-hero-sky,html.ny .ny-hero-sky::after,html.ny .ny-bulb,html.ny .ny-disco,html.ny .ny-disco b::after,html.ny .ny-hang,html.ny .ny-ft-tag svg,html.ny .ny-cd-k .ny-spark,html.ny .ny-cd-msg .ny-spark,html.ny .ny-cd.ny-zero{animation:none}
+  html.ny .ny-disco,html.ny .ny-hang{transform:none}
+  html.ny .brand-hat,html.ny .os-orb::before,html.ny .pl-logo::before,html.ny .tcard .tc-top::before,html.ny .ny-mus-eq i{animation:none}
+}
+html.lite .ny-hero-sky,html.lite .ny-hero-sky::after{animation:none}
+html.lite .ny-disco b,html.lite .ny-disco b::after,html.lite .ny-bulb,html.lite .ny-hang b{box-shadow:none}
+html.lite .ny-cd{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lite .brand-hat,html.lite .os-orb::before,html.lite .pl-logo::before,html.lite .tcard .tc-top::before,html.lite .ny-mus-eq i{animation:none}
+html.lite .ny-mus-eq i{transform:scaleY(.7)}
+html.ny.am-off .ny-hero-sky,html.ny.am-off .ny-hero-sky::after,html.ny.am-off .ny-bulb,html.ny.am-off .ny-disco,html.ny.am-off .ny-disco b::after,html.ny.am-off .ny-hang,html.ny.am-off .brand-hat,html.ny.am-off .os-orb::before,html.ny.am-off .pl-logo::before,html.ny.am-off .tcard .tc-top::before,html.ny.am-off .ny-mus-eq i{animation-play-state:paused}
+
+/* ---------- mobil: takım kartı şapkası ---------- */
+@media (max-width:40rem){
+  html.ny .tcard .tc-top::before{top:-1.15rem;width:2.2rem;height:2.2rem;margin-left:-1.1rem}
+}
+/* ---------- düzeltmeler: şapka yerleşimi ve kesilen yazılar ---------- */
+/* üst menü: şapka logoyu kapatmasın, tepesine otursun */
+html.ny .top .brand-hat,html.ny footer .brand-hat{scale:-1 1}
+html.ny .top .brand-hat{left:-.5rem;top:calc(50% - 1.95rem);width:1.7rem;height:1.7rem;rotate:-16deg}
+html.ny .top .os-orb::before{top:-.85rem;width:1.7rem;height:1.7rem;margin-left:-1.3rem;rotate:-16deg}
+html.ny footer .brand-hat{left:-.5rem;top:calc(50% - 1.95rem);width:1.8rem;height:1.8rem;rotate:-16deg}
+/* AndroCD: şapkaya yer aç, yazı görünsün */
+html.ny .cdp .cdp-top{padding-top:.75rem}
+html.ny .cdp .pl-logo::before{left:-.75rem;top:-1.05rem;width:1.6rem;height:1.6rem;rotate:-18deg}
+html.ny:not([data-theme="koyu"]) .cdp .pl-logo{color:#2A1A10}
+/* takım kartları: şapka kartın kenarında kesilmesin */
+html.ny .member.tcard{overflow:visible}
+html.ny .member.tcard.reveal.in{clip-path:inset(-3rem -1rem -4rem round 26px)}
+html.ny .tcard .tc-top::before{top:-1.9rem;rotate:-6deg}
+html.ny .crew-tiers .crew{padding-top:1rem}
+/* müzik düğmesi geri sayımı kapatmasın: asistan düğmesinin yanına */
+@media (min-width:40.01rem){html.ny .ny-mus{left:calc(5.4rem + env(safe-area-inset-left,0px));bottom:calc(1.35rem + env(safe-area-inset-bottom,0px))}}
+/* başlıklarda g, y, ; gibi harflerin altı kesilmesin */
+html.ny .words .w{padding-bottom:.22em;margin-bottom:-.22em}
+html.ny .hero h1 .chrome{padding-bottom:.16em;margin-bottom:-.16em}
+@media (max-width:40rem){
+  html.ny .top .brand-hat{left:-.4rem;top:calc(50% - 1.55rem);width:1.35rem;height:1.35rem}
+  html.ny .top .os-orb::before{top:-.6rem;width:1.4rem;height:1.4rem;margin-left:-1.1rem}
+  html.ny footer .brand-hat{left:-.4rem;top:calc(50% - 1.6rem);width:1.4rem;height:1.4rem}
+  html.ny .cdp .pl-logo::before{left:-.65rem;top:-.95rem;width:1.45rem;height:1.45rem}
+  html.ny .tcard .tc-top::before{top:-1.6rem}
+}
+html.ny .brand .brand-hat{left:-.12rem;top:calc(50% - 2.14rem);width:1.95rem;height:1.95rem;rotate:10deg;animation:none;filter:drop-shadow(0 2px 2px rgba(3,8,22,.45))}
+html.ny .top .os-orb::before{left:50%;top:-1.12rem;width:2rem;height:2rem;margin-left:-1.15rem;rotate:10deg;scale:-1 1;animation:none;filter:drop-shadow(0 2px 2px rgba(3,8,22,.45))}
+@media (max-width:40rem){
+  html.ny .brand .brand-hat{left:-.1rem;top:calc(50% - 1.75rem);width:1.6rem;height:1.6rem}
+  html.ny .top .os-orb::before{top:-.88rem;width:1.7rem;height:1.7rem;margin-left:-1rem}
+}
+/* ---------- açılış ekranı: gece yarısı + altın ışıltı ---------- */
+html.ny .intro .lx-half{background:#071126}
+html.ny .intro.out .lx-half{background:#071126}
+html.ny .intro .lx-scene{color:#F6EFDF}
+html.ny .intro .lx-sky{background:
+  radial-gradient(42rem 28rem at 50% 40%,rgba(231,182,74,.28),transparent 70%),
+  radial-gradient(30rem 20rem at 88% 8%,rgba(190,27,62,.32),transparent 70%),
+  radial-gradient(30rem 22rem at 8% 92%,rgba(11,107,85,.4),transparent 70%)}
+html.ny .intro .lx-sky::after{background:repeating-linear-gradient(180deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px)}
+html.ny .intro .lx-grid{background:
+  linear-gradient(rgba(231,182,74,.34) 1.5px,transparent 1.5px) 0 0/100% 46px,
+  linear-gradient(90deg,rgba(46,156,130,.38) 1.5px,transparent 1.5px) 0 0/46px 100%}
+html.ny .intro .lx-film{background:#081226;box-shadow:0 14px 30px -14px rgba(0,0,0,.85),0 0 0 1px rgba(231,182,74,.22)}
+html.ny .intro .lx-film::before,html.ny .intro .lx-film::after{background:repeating-linear-gradient(90deg,#E7B64A 0 .7rem,transparent .7rem 1.4rem);opacity:.7}
+html.ny .intro .lx-track b{background:linear-gradient(140deg,#0B6B55,#2E9C82 55%,#E7B64A)}
+html.ny .intro .lx-track b:nth-child(3n+2){background:linear-gradient(140deg,#8C0F2A,#D93A57 60%,#FF9DB0)}
+html.ny .intro .lx-track b:nth-child(3n){background:linear-gradient(140deg,#13264A,#0B6B55 60%,#E7B64A)}
+html.ny .intro .lx-track em{color:#FFF4DC;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+html.ny .intro .lx-bubs span{background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),rgba(255,230,163,.4) 40%,rgba(231,182,74,.38) 72%,rgba(190,27,62,.42));box-shadow:inset 0 0 0 1px rgba(255,240,200,.65),0 0 14px -4px rgba(231,182,74,.6)}
+html.ny .intro .lx-star{fill:#E7B64A;filter:drop-shadow(0 0 6px rgba(231,182,74,.65))}
+html.ny .intro .lx-star.s2{fill:#2E9C82}
+html.ny .intro .lx-star.s3{fill:#FF8FA3}
+html.ny .intro .lx-star.s4{fill:#FFE08A}
+html.ny .intro .lx-case{background:linear-gradient(135deg,rgba(255,246,222,.85),rgba(255,246,222,.28));box-shadow:inset 0 0 0 1px rgba(255,240,200,.9),0 20px 40px -20px rgba(0,0,0,.7),0 0 30px -10px rgba(231,182,74,.5)}
+html.ny .intro .lx-case span{background:rgba(11,107,85,.55)}
+html.ny .intro .lx-disc{background:
+  radial-gradient(circle,transparent 0 30%,rgba(255,255,255,.35) 30.5%,transparent 32%,transparent 62%,rgba(255,255,255,.25) 62.5%,transparent 64%),
+  conic-gradient(from 210deg,#E7B64A,#FFF6DC,#D93A57,#FFFDF5,#1E8A6E,#FFE6A3,#F6E3A8,#E7B64A);
+  box-shadow:0 22px 40px -18px rgba(0,0,0,.7),0 0 0 4px rgba(255,246,222,.65),0 0 34px -4px rgba(231,182,74,.55)}
+html.ny .intro .lx-label{background:#FFF8E8;box-shadow:inset 0 0 0 2px rgba(11,107,85,.35)}
+html.ny .intro .lx-label span{background:linear-gradient(160deg,#0B6B55,#E7B64A 55%,#BE1B3E)}
+html.ny .intro .lx-laser{background:linear-gradient(180deg,transparent,#FFE08A 60%,#fff);box-shadow:0 0 12px #FFE08A,0 0 26px rgba(231,182,74,.7)}
+html.ny .intro .lx-name{color:#FFF6E0;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+html.ny .intro .lx-name .m{background-image:linear-gradient(180deg,#FFE9EE 0%,#FF9DB0 38%,#E4546F 50%,#FFD3DB 60%,#FF7A93 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+html.ny .intro .lx-lcd{background:#0E1830;color:#FFD978;box-shadow:inset 0 2px 8px rgba(0,0,0,.7),0 0 0 3px rgba(231,182,74,.28),0 0 24px -8px rgba(231,182,74,.5)}
+html.ny .intro .lx-msg::after{color:#FFE08A}
+html.ny .intro .lx-pct b{text-shadow:0 0 10px rgba(255,217,120,.75)}
+html.ny .intro .lx-bar{background:rgba(255,217,120,.16)}
+html.ny .intro .lx-bar i{background:linear-gradient(90deg,#0B6B55,#E7B64A,#FFE9A8,#D93A57);box-shadow:0 0 10px rgba(231,182,74,.65)}
+html.ny .intro .lx-skip{background:rgba(231,182,74,.16);color:#FFE6A3;box-shadow:inset 0 0 0 1px rgba(231,182,74,.4);position:absolute;z-index:5}
+html.ny .intro .lx-skip:hover{color:#FFF6D8;background:rgba(231,182,74,.26)}
+html.ny .intro .lx-slit{background:linear-gradient(90deg,transparent,#E7B64A,#FFF6DC,#D93A57,#E7B64A,transparent);box-shadow:0 0 18px 4px rgba(255,240,200,.85),0 0 44px rgba(231,182,74,.75)}
+
+/* açılış süs katmanı: ışık dizisi, sarkan süsler, köşe çamları, yılbaşı etiketi */
+html.ny .ny-intro{position:absolute;inset:0;z-index:1;pointer-events:none}
+html.ny .ny-intro .ny-hero-lights{position:absolute;left:0;right:0;top:0;height:clamp(4.6rem,8.4vw,7.6rem);z-index:3;pointer-events:none;overflow:hidden}
+html.ny .ny-intro .ny-hang{z-index:3}
+html.ny .ny-intro .ny-h1{--x:4%;--h:clamp(2.4rem,7vw,5.6rem);--s:clamp(1.4rem,2.8vw,2.3rem)}
+html.ny .ny-intro .ny-h3{--x:95%;--h:clamp(3rem,8vw,6.4rem);--s:clamp(1.4rem,2.6vw,2.1rem)}
+html.ny .ny-intro .ny-h2,html.ny .ny-intro .ny-h4{display:none}
+html.ny .ny-intro-pines{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(4.6rem,15vh,9.5rem);z-index:1;opacity:.95}
+html.ny .ny-intro-tag{position:absolute;left:1.4rem;bottom:1.5rem;z-index:5;display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;border:1px solid rgba(231,182,74,.5);background:rgba(8,18,38,.72);color:#FFE6A3;font:700 .66rem/1 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;box-shadow:0 10px 24px -12px rgba(0,0,0,.8),0 0 22px -8px rgba(231,182,74,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.ny .ny-intro-tag svg{width:.8rem;height:.8rem;color:#F2C566;animation:nyTwinkle 2.2s ease-in-out infinite}
+html.ny .ny-intro-tag b{font:700 .66rem/1 var(--f-mono);color:#FFD978}
+@media (max-width:40rem){
+  html.ny .ny-intro-tag{left:.8rem;bottom:.8rem;font-size:.56rem;letter-spacing:.12em;padding:.42rem .7rem}
+  html.ny .ny-intro .lx-skip{right:.8rem;bottom:.8rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html.ny .ny-intro-tag svg,html.ny .ny-intro .ny-bulb,html.ny .ny-intro .ny-hang{animation:none}
+}
+</style>
 </head>
 <body>
 <div class="intro" role="presentation">
   <div class="lx-half t"></div><div class="lx-half b"></div>
   <div class="lx-scene">
+    <div class="ny-intro" aria-hidden="true">
+      <div class="ny-hero-lights">
+        <svg class="ny-wire" viewBox="0 0 1440 130" preserveAspectRatio="none" fill="none"><path d="M-10 20 C 120 24 240 96 360 86 C 470 78 590 28 720 34 C 850 40 960 98 1080 90 C 1200 82 1320 30 1450 22" stroke="rgba(255,233,168,.55)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <i class="ny-bulb g" style="--x:5.70%;--y:25.04%;--dl:-0.15s"></i>
+        <i class="ny-bulb b" style="--x:12.41%;--y:44.81%;--dl:-0.42s"></i>
+        <i class="ny-bulb p" style="--x:18.99%;--y:62.39%;--dl:-0.69s"></i>
+        <i class="ny-bulb i" style="--x:30.62%;--y:57.18%;--dl:-0.96s"></i>
+        <i class="ny-bulb g" style="--x:36.98%;--y:42.12%;--dl:-1.23s"></i>
+        <i class="ny-bulb b" style="--x:43.62%;--y:29.23%;--dl:-1.5s"></i>
+        <i class="ny-bulb p" style="--x:56.29%;--y:35.13%;--dl:-1.77s"></i>
+        <i class="ny-bulb i" style="--x:62.76%;--y:51.73%;--dl:-2.04s"></i>
+        <i class="ny-bulb g" style="--x:69.09%;--y:66.14%;--dl:-2.31s"></i>
+        <i class="ny-bulb b" style="--x:81.01%;--y:59.89%;--dl:-2.58s"></i>
+        <i class="ny-bulb p" style="--x:87.59%;--y:43.08%;--dl:-2.85s"></i>
+        <i class="ny-bulb i" style="--x:94.30%;--y:26.27%;--dl:-0.32s"></i>
+      </div>
+      <div class="ny-hang ny-h1"><i></i><b></b></div>
+      <div class="ny-hang ny-h3"><i></i><b></b></div>
+      <svg class="ny-intro-pines" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="nyIp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12806A"/><stop offset="1" stop-color="#052E27"/></linearGradient>
+          <linearGradient id="nyIs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF2FB"/><stop offset="1" stop-color="#8FA8CC"/></linearGradient>
+        </defs>
+        <path d="M0 118 C 200 92 400 112 640 122 C 880 132 1080 100 1440 116 L1440 160 L0 160Z" fill="url(#nyIs)" opacity=".5"/>
+        <g fill="url(#nyIp)">
+          <path d="M104 34 L64 100 L144 100Z"/><path d="M104 62 L52 124 L156 124Z"/><path d="M104 92 L40 154 L168 154Z"/>
+          <path d="M188 68 L158 110 L218 110Z"/><path d="M188 88 L148 130 L228 130Z"/><path d="M188 108 L138 150 L238 150Z"/>
+          <path d="M1310 48 L1270 108 L1350 108Z"/><path d="M1310 74 L1260 132 L1360 132Z"/><path d="M1310 102 L1250 156 L1370 156Z"/>
+          <path d="M1392 88 L1364 126 L1420 126Z"/><path d="M1392 106 L1354 146 L1430 146Z"/><path d="M1392 126 L1344 158 L1440 158Z"/>
+          <path d="M704 104 L678 138 L730 138Z"/><path d="M704 120 L670 152 L738 152Z"/>
+        </g>
+        <g fill="#F2F6FD" opacity=".88">
+          <path d="M104 34 L92 54 L104 48 L116 54Z"/><path d="M104 62 L90 82 L104 76 L118 82Z"/>
+          <path d="M188 68 L178 84 L188 79 L198 84Z"/><path d="M1310 48 L1298 68 L1310 62 L1322 68Z"/><path d="M1310 74 L1296 94 L1310 88 L1324 94Z"/>
+          <path d="M1392 88 L1382 102 L1392 98 L1402 102Z"/><path d="M704 104 L696 116 L704 112 L712 116Z"/>
+        </g>
+        <path d="M0 136 C 220 122 440 138 720 144 C 980 150 1220 128 1440 140 L1440 160 L0 160Z" fill="#F2F6FD" opacity=".72"/>
+      </svg>
+      <span class="ny-intro-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>Yılbaşı özel <b class="ny-year">2027</b></span>
+    </div>
     <div class="lx-sky"></div>
     <div class="lx-grid" aria-hidden="true"></div>
     <div class="lx-film"><div class="lx-track"><b><em>MUN</em></b><b><em>ÇALIŞTAY</em></b><b><em>KONSER</em></b><b><em>ZİRVE</em></b><b><em>GALA</em></b><b><em>AFTERMOVIE</em></b><b><em>REELS</em></b><b><em>STORY</em></b><b><em>MUN</em></b><b><em>ÇALIŞTAY</em></b><b><em>KONSER</em></b><b><em>ZİRVE</em></b><b><em>GALA</em></b><b><em>AFTERMOVIE</em></b><b><em>REELS</em></b><b><em>STORY</em></b></div></div>
@@ -1428,12 +2009,14 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
   <defs>
     <linearGradient id="gChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".42" stop-color="#9FD3D8"/><stop offset=".5" stop-color="#067D7A"/><stop offset=".58" stop-color="#E8F8F7"/><stop offset="1" stop-color="#83CBEB"/></linearGradient>
     <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3E8"/><stop offset=".45" stop-color="#FC7189"/><stop offset=".52" stop-color="#EF2953"/><stop offset=".6" stop-color="#FFD3DB"/><stop offset="1" stop-color="#F54C6D"/></linearGradient>
+    <linearGradient id="nyGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7DF"/><stop offset=".42" stop-color="#FFE08A"/><stop offset=".52" stop-color="#D9A43C"/><stop offset=".62" stop-color="#FFEFC2"/><stop offset="1" stop-color="#E7B64A"/></linearGradient>
+    <linearGradient id="nyBerry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3E8"/><stop offset=".45" stop-color="#FF8FA3"/><stop offset=".52" stop-color="#D93A57"/><stop offset=".6" stop-color="#FFD3DB"/><stop offset="1" stop-color="#BE1B3E"/></linearGradient>
     <symbol id="st4" viewBox="0 0 100 100"><path d="M50 0C53 35 65 47 100 50 65 53 53 65 50 100 47 65 35 53 0 50 35 47 47 35 50 0Z"/></symbol>
   </defs>
 </svg>
 
 <header class="top" id="top">
-  <a class="brand" href="#hero" aria-label="AndroMedia ana sayfa"><span class="brand-mark" aria-hidden="true"></span>Andro<i>Media</i></a>
+  <a class="brand" href="#hero" aria-label="AndroMedia ana sayfa"><span class="brand-mark" aria-hidden="true"></span><span class="brand-hat" aria-hidden="true"></span>Andro<i>Media</i></a>
   <button class="search-btn" type="button" aria-label="Sitede ara" aria-haspopup="dialog" aria-controls="sx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="s-txt">Ara</span><kbd aria-hidden="true">/</kbd></button>
   <nav class="nav" id="nav" aria-label="Ana menü">
     <a href="#etkinlikler">Etkinlikler</a>
@@ -1451,6 +2034,41 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
 <main>
 <!-- AÇILIŞ -->
 <section class="hero" id="hero" aria-labelledby="heroTitle">
+  <div class="ny-hero-sky" aria-hidden="true"></div>
+  <div class="ny-hero-lights" aria-hidden="true">
+    <svg class="ny-wire" viewBox="0 0 1440 130" preserveAspectRatio="none" fill="none"><path d="M-10 20 C 120 24 240 96 360 86 C 470 78 590 28 720 34 C 850 40 960 98 1080 90 C 1200 82 1320 30 1450 22" stroke="rgba(255,233,168,.55)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+    <i class="ny-bulb g" style="--x:5.70%;--y:25.04%;--dl:-0.15s"></i>
+    <i class="ny-bulb b" style="--x:12.41%;--y:44.81%;--dl:-0.42s"></i>
+    <i class="ny-bulb p" style="--x:18.99%;--y:62.39%;--dl:-0.69s"></i>
+    <i class="ny-bulb i" style="--x:30.62%;--y:57.18%;--dl:-0.96s"></i>
+    <i class="ny-bulb g" style="--x:36.98%;--y:42.12%;--dl:-1.23s"></i>
+    <i class="ny-bulb b" style="--x:43.62%;--y:29.23%;--dl:-1.5s"></i>
+    <i class="ny-bulb p" style="--x:56.29%;--y:35.13%;--dl:-1.77s"></i>
+    <i class="ny-bulb i" style="--x:62.76%;--y:51.73%;--dl:-2.04s"></i>
+    <i class="ny-bulb g" style="--x:69.09%;--y:66.14%;--dl:-2.31s"></i>
+    <i class="ny-bulb b" style="--x:81.01%;--y:59.89%;--dl:-2.58s"></i>
+    <i class="ny-bulb p" style="--x:87.59%;--y:43.08%;--dl:-2.85s"></i>
+    <i class="ny-bulb i" style="--x:94.30%;--y:26.27%;--dl:-0.32s"></i>
+  </div>
+  <div class="ny-disco" aria-hidden="true"><i></i><b></b></div>
+  <div class="ny-hang ny-h1" aria-hidden="true"><i></i><b></b></div>
+  <div class="ny-hang ny-h2" aria-hidden="true"><i></i><b></b></div>
+  <div class="ny-hang ny-h3" aria-hidden="true"><i></i><b></b></div>
+  <div class="ny-hang ny-h4" aria-hidden="true"><i></i><b></b></div>
+  <div class="ny-hero-gifts" aria-hidden="true">
+    <div class="gift" style="left:8%;top:18%;animation-delay:-0.5s"></div>
+    <div class="gift g2" style="left:92%;top:22%;animation-delay:-1.2s"></div>
+    <div class="gift g3" style="left:15%;top:68%;animation-delay:-2.1s"></div>
+    <div class="gift" style="left:85%;top:72%;animation-delay:-3.3s"></div>
+    <div class="candy" style="left:5%;top:42%;animation-delay:-0.8s"></div>
+    <div class="candy" style="left:95%;top:38%;animation-delay:-1.7s"></div>
+    <div class="bauble" style="left:12%;top:35%;animation-delay:-0.3s"></div>
+    <div class="bauble b2" style="left:88%;top:55%;animation-delay:-2.5s"></div>
+    <div class="bauble b3" style="left:20%;top:82%;animation-delay:-1.1s"></div>
+    <div class="bauble" style="left:80%;top:80%;animation-delay:-3.7s"></div>
+    <div class="bauble b2" style="left:35%;top:12%;animation-delay:-2.9s"></div>
+    <div class="bauble b3" style="left:65%;top:15%;animation-delay:-4.2s"></div>
+  </div>
   <svg class="star" style="--s:3.4rem;left:6%;top:16%" fill="url(#gChrome)"><use href="#st4"/></svg>
   <svg class="star t2" style="--s:2rem;left:46%;top:12%" fill="url(#gCoral)"><use href="#st4"/></svg>
   <svg class="star" style="--s:2.4rem;right:5%;bottom:12%" fill="url(#gChrome)"><use href="#st4"/></svg>
@@ -1462,6 +2080,23 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
       <div class="hero-cta reveal" style="--d:.24s">
         <a class="btn primary" href="#iletisim">Bizi etkinliğe çağır <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn" href="#hizmetler">Hizmetlerimizi gör</a>
+      </div>
+      <div class="ny-cd" data-ny-cd role="timer" aria-label="Yeni yıla geri sayım">
+        <div class="ny-cd-head">
+          <span class="ny-cd-k"><svg class="ny-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>Yılbaşı özel</span>
+          <span class="ny-cd-year"><span class="ny-year">2027</span></span>
+        </div>
+        <div class="ny-cd-time">
+          <span class="ny-cd-u"><b data-u="d">000</b><small>gün</small></span>
+          <span class="ny-cd-u"><b data-u="h">00</b><small>saat</small></span>
+          <span class="ny-cd-u"><b data-u="m">00</b><small>dk</small></span>
+          <span class="ny-cd-u"><b data-u="s">00</b><small>sn</small></span>
+        </div>
+        <div class="ny-cd-msg">
+          <svg class="ny-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>
+          <b>Mutlu Yıllar!</b>
+          <span class="ny-msg-2"><span class="ny-year">2027</span> · <span>Yeni yılın kutlu olsun!</span></span>
+        </div>
       </div>
     </div>
 
@@ -1488,6 +2123,11 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
       </div>
     </div>
   </div>
+  <svg class="ny-hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 92 C 180 46 330 70 520 92 C 720 116 900 64 1100 74 C 1260 82 1360 70 1440 54 L1440 140 L0 140Z" fill="var(--ny-hill)"/>
+    <path d="M0 116 C 220 86 420 108 660 116 C 900 124 1120 96 1440 108 L1440 140 L0 140Z" fill="var(--ny-hill2)" opacity=".9"/>
+    <rect y="134" width="1440" height="6" fill="var(--ny-hill)"/>
+  </svg>
 </section>
 
 <div class="tapes" aria-hidden="true">
@@ -1906,9 +2546,82 @@ html.os-on body>*:not(.os-frame):not(.os-go){visibility:hidden}
 </main>
 
 <footer>
+  <div class="ny-ft-deco" aria-hidden="true">
+<svg viewBox="0 0 1440 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="nyFp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18876B"/><stop offset=".55" stop-color="#0B6B55"/><stop offset="1" stop-color="#063A30"/></linearGradient>
+    <linearGradient id="nyFp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9C82"/><stop offset="1" stop-color="#083A31"/></linearGradient>
+    <linearGradient id="nyFg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".45" stop-color="#E7B64A"/><stop offset="1" stop-color="#A06E1E"/></linearGradient>
+    <linearGradient id="nyFg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3C2"/><stop offset=".5" stop-color="#D93A57"/><stop offset="1" stop-color="#8C0F2A"/></linearGradient>
+    <linearGradient id="nyFg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DB394"/><stop offset="1" stop-color="#0B5A47"/></linearGradient>
+    <linearGradient id="nyFsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FD"/><stop offset="1" stop-color="#BACAE2"/></linearGradient>
+    <radialGradient id="nyForn" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#FFE6A3"/><stop offset=".55" stop-color="#E7B64A"/><stop offset="1" stop-color="#9A6518"/></radialGradient>
+    <radialGradient id="nyForn2" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#FFC6D2"/><stop offset=".55" stop-color="#D93A57"/><stop offset="1" stop-color="#7D0F25"/></radialGradient>
+    <radialGradient id="nyFglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE6A3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="236" cy="74" r="62" fill="url(#nyFglow)" opacity=".7"/>
+  <circle cx="1196" cy="86" r="52" fill="url(#nyFglow)" opacity=".55"/>
+  <g fill="#FFE08A">
+    <path d="M360 58l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".9"/>
+    <path d="M612 42l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" opacity=".75"/>
+    <path d="M932 52l2.6 8 8 2.6-8 2.6-2.6 8-2.6-8-8-2.6 8-2.6z" opacity=".8"/>
+    <circle cx="480" cy="86" r="2" opacity=".8"/><circle cx="540" cy="66" r="1.6" opacity=".7"/><circle cx="700" cy="78" r="1.8" opacity=".75"/><circle cx="836" cy="66" r="1.6" opacity=".7"/><circle cx="1040" cy="80" r="2" opacity=".8"/><circle cx="1090" cy="52" r="1.5" opacity=".65"/><circle cx="1320" cy="60" r="1.8" opacity=".7"/><circle cx="170" cy="48" r="1.6" opacity=".65"/>
+  </g>
+  <path d="M0 132 C 220 92 420 122 660 132 C 900 142 1120 100 1440 118 L1440 210 L0 210Z" fill="#8FA6C9" opacity=".32"/>
+  <path d="M0 158 C 180 134 360 148 560 160 C 800 174 1020 134 1240 148 C 1330 153 1400 162 1440 168 L1440 210 L0 210Z" fill="url(#nyFsnow)" opacity=".96"/>
+  <g>
+    <rect x="146" y="168" width="8" height="24" rx="2" fill="#3A2A1A"/>
+    <path d="M150 58 L112 112 L188 112Z" fill="url(#nyFp)"/><path d="M150 86 L102 142 L198 142Z" fill="url(#nyFp)"/><path d="M150 116 L92 176 L208 176Z" fill="url(#nyFp)"/>
+    <path d="M150 58 L136 76 L150 70 L164 76Z" fill="#F6EFE0" opacity=".85"/><path d="M150 86 L130 110 L150 102 L170 110Z" fill="#F6EFE0" opacity=".8"/>
+    <rect x="228" y="178" width="6" height="18" rx="2" fill="#3A2A1A"/>
+    <path d="M231 92 L201 134 L261 134Z" fill="url(#nyFp2)"/><path d="M231 116 L193 162 L269 162Z" fill="url(#nyFp2)"/><path d="M231 142 L187 184 L275 184Z" fill="url(#nyFp2)"/>
+    <path d="M231 92 L219 107 L231 102 L243 107Z" fill="#F6EFE0" opacity=".8"/>
+  </g>
+  <g>
+    <rect x="1234" y="174" width="7" height="22" rx="2" fill="#3A2A1A"/>
+    <path d="M1238 76 L1204 122 L1272 122Z" fill="url(#nyFp2)"/><path d="M1238 100 L1196 154 L1280 154Z" fill="url(#nyFp2)"/><path d="M1238 130 L1188 184 L1288 184Z" fill="url(#nyFp2)"/>
+    <path d="M1238 76 L1226 92 L1238 86 L1250 92Z" fill="#F6EFE0" opacity=".82"/>
+    <rect x="1336" y="184" width="6" height="16" rx="2" fill="#3A2A1A"/>
+    <path d="M1339 118 L1313 154 L1365 154Z" fill="url(#nyFp)"/><path d="M1339 140 L1305 178 L1373 178Z" fill="url(#nyFp)"/>
+  </g>
+  <g>
+    <rect x="428" y="160" width="56" height="44" rx="4" fill="url(#nyFg1)"/>
+    <rect x="452" y="160" width="9" height="44" fill="#BE1B3E"/><rect x="428" y="177" width="56" height="8" fill="#BE1B3E"/>
+    <path d="M456 160 C 440 140 426 148 438 158 C 446 164 452 162 456 160Z" fill="#E7B64A"/><path d="M456 160 C 472 140 486 148 474 158 C 466 164 460 162 456 160Z" fill="#F2C566"/>
+    <rect x="492" y="174" width="40" height="32" rx="4" fill="url(#nyFg2)"/>
+    <rect x="508" y="174" width="8" height="32" fill="#FFE08A"/><rect x="492" y="188" width="40" height="6" fill="#FFE08A"/>
+    <path d="M512 174 C 500 158 490 164 499 172 C 505 176 509 175 512 174Z" fill="#FFB3C2"/><path d="M512 174 C 524 158 534 164 525 172 C 519 176 515 175 512 174Z" fill="#FF8FA3"/>
+    <rect x="474" y="144" width="32" height="26" rx="3" fill="url(#nyFg3)"/>
+    <rect x="486" y="144" width="7" height="26" fill="#FFE08A"/><rect x="474" y="155" width="32" height="6" fill="#FFE08A"/>
+  </g>
+  <g>
+    <rect x="1006" y="170" width="48" height="36" rx="4" fill="url(#nyFg2)"/>
+    <rect x="1026" y="170" width="8" height="36" fill="#FFE08A"/><rect x="1006" y="185" width="48" height="7" fill="#FFE08A"/>
+    <path d="M1030 170 C 1018 154 1008 160 1017 168 C 1023 172 1027 171 1030 170Z" fill="#FFB3C2"/><path d="M1030 170 C 1042 154 1052 160 1043 168 C 1037 172 1033 171 1030 170Z" fill="#FF8FA3"/>
+    <rect x="1052" y="180" width="34" height="26" rx="3" fill="url(#nyFg1)"/>
+    <rect x="1065" y="180" width="7" height="26" fill="#0B6B55"/><rect x="1052" y="191" width="34" height="5" fill="#0B6B55"/>
+  </g>
+  <g>
+    <line x1="650" y1="162" x2="650" y2="170" stroke="#E7B64A" stroke-width="2"/><rect x="644" y="156" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="650" cy="184" r="15" fill="url(#nyForn)"/><ellipse cx="644" cy="177" rx="4.5" ry="3" fill="#fff" opacity=".65" transform="rotate(-28 644 177)"/>
+    <line x1="688" y1="168" x2="688" y2="174" stroke="#E7B64A" stroke-width="2"/><rect x="682" y="162" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="688" cy="186" r="12" fill="url(#nyForn2)"/><ellipse cx="683" cy="180" rx="3.6" ry="2.4" fill="#fff" opacity=".65" transform="rotate(-28 683 180)"/>
+    <line x1="886" y1="166" x2="886" y2="174" stroke="#E7B64A" stroke-width="2"/><rect x="880" y="160" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="886" cy="187" r="13" fill="url(#nyForn)"/>
+    <line x1="790" y1="178" x2="790" y2="184" stroke="#E7B64A" stroke-width="2"/><rect x="784" y="172" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="790" cy="194" r="10" fill="url(#nyForn2)"/>
+  </g>
+  <path d="M0 192 C 260 176 520 190 780 198 C 1020 204 1240 186 1440 194 L1440 210 L0 210Z" fill="#F2EAD8" opacity=".9"/>
+</svg>
+  </div>
   <div class="wrap">
+    <div class="ny-ft-greet">
+      <span class="ny-ft-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>Yılbaşı özel</span>
+      <p class="ny-ft-wish">Yeni yılınız kutlu olsun!</p>
+      <p class="ny-ft-sub">Yeni yıl, yeni anılar — kaydı bizde.</p>
+    </div>
     <div class="ft">
-      <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true"></span>Andro<i>Media</i></a>
+      <a class="brand" href="#hero"><span class="brand-mark" aria-hidden="true"></span><span class="brand-hat" aria-hidden="true"></span>Andro<i>Media</i></a>
       <nav class="ft-nav" aria-label="Alt menü"><a href="#etkinlikler">Etkinlikler</a><a href="#hizmetler">Hizmetler</a><a href="#galeri">Galeri</a><a href="#iletisim">İletişim</a><a href="#basvur">Ekibe Katıl</a><button type="button" data-complaint>Şikayet / Öneri</button><a href="https://www.instagram.com/andromedia.official" target="_blank" rel="noopener">Instagram</a><a href="https://wa.me/905469541105" target="_blank" rel="noopener">WhatsApp</a></nav>
     </div>
     <div class="ft-big" aria-hidden="true" id="ftBig">AndroMedia</div>
@@ -2756,7 +3469,7 @@ var ALBUMLER = [
       'Şarkı ya da sanatçı ara…':'Search a song or artist…','Şarkı ara':'Search songs','AndroMedia profili':'AndroMedia profile','Albüm filtresi':'Album filter','Alt menü':'Footer menu','Yukarı çık':'Back to top',
       'Androzeka medya asistanını aç':'Open Androzeka media assistant','Androzeka’ya sor':'Ask Androzeka','Hizmet, etkinlik, albüm, soru ara…':'Search services, events, albums, questions…',
       'Aramayı kapat':'Close search','Arama sonuçları':'Search results','İletişim seçeneklerini aç':'Open contact options','İletişim seçenekleri':'Contact options','Şikayet ve öneri kutusu':'Feedback box','Kutuyu kapat':'Close box',
-      'Dil: English':'Language: English','Dil: Türkçe':'Language: Turkish'
+      'Yılbaşı özel':'New Year special','Yeni yıla geri sayım':'Countdown to the New Year','gün':'days','saat':'hrs','dk':'min','sn':'sec','Mutlu Yıllar!':'Happy New Year!','Yeni yılın kutlu olsun!':'Wishing you a happy new year!','Yeni yılınız kutlu olsun!':'Wishing you a happy new year!','Yeni yıl, yeni anılar — kaydı bizde.':'A new year, new memories — the footage is ours.','Çalıyor':'Playing','Duraklatıldı':'Paused','Last Christmas çalıyor · durdurmak için tıkla':'Last Christmas is playing · click to pause','Last Christmas duraklatıldı · çalmak için tıkla':'Last Christmas is paused · click to play','Yılbaşı müziğini duraklat':'Pause New Year music','Yılbaşı müziğini çal':'Play New Year music','Dil: English':'Language: English','Dil: Türkçe':'Language: Turkish'
     };
     var RX=[
       [/^EKİP KARTI · (\d+)$/,'TEAM CARD · $1'],[/^PARÇA (\d+)$/,'TRACK $1'],[/^KARE (\d+A)$/,'FRAME $1'],
@@ -4501,7 +5214,7 @@ html[data-theme="koyu"] .choice-block .opt.pkg-card::before{background:linear-gr
 })();
 </script>
 <script type="text/plain" id="osSrc"><!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" class="ny-os">
 <head>
 <meta charset="utf-8">
 <style id="amGalCss">
@@ -6554,6 +7267,498 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
 
 @media (max-width:560px){.crew-tiers .tier-p .member:nth-child(3){grid-column:1/-1;width:calc(50% - .35rem);justify-self:center}}
 </style>
+<style id="nyTemaOs">
+/* ===================================================================
+   AndroMedia OS · Yılbaşı teması
+   Gece laciverti duvar kâğıtları, altın pencere çerçeveleri, ışık dizisi,
+   çamlar, hediyeler, kartopu ve geri sayım. Tüm seçiciler html.ny-os.
+   =================================================================== */
+html.ny-os{
+  --ny-hat:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJyIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjQzQxNjMyIi8+PHN0b3Agb2Zmc2V0PSIuNTUiIHN0b3AtY29sb3I9IiNFNTJCNDUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCMDEwMkMiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHBhdGggZD0iTTI0IDkyQzMwIDU4IDQ2IDMwIDcwIDI2QzkyIDIyIDEwOCAzOCAxMTAgNjZMOTkgNzBDOTUgNTQgODkgNDggODIgNDhDODggNjAgOTQgNzYgOTYgOTJaIiBmaWxsPSJ1cmwoI3IpIi8+CjxwYXRoIGQ9Ik04MiA0OEM3NCA0NCA2NiA0NiA2MCA1NEM3MCA0OCA4MCA1MiA4NSA2MloiIGZpbGw9IiM4RTBDMjQiLz4KPGNpcmNsZSBjeD0iMTA1IiBjeT0iNzMiIHI9IjEzIiBmaWxsPSIjRkZGREY4IiBzdHJva2U9IiNEOENGQzAiIHN0cm9rZS13aWR0aD0iMiIvPgo8cGF0aCBkPSJNMTkgODZRNjAgNzIgMTAxIDg2UTExMSA5MCAxMDkgMTAxUTEwNyAxMTEgOTYgMTA5UTYwIDk4IDI0IDEwOVExMyAxMTEgMTEgMTAxUTkgOTAgMTkgODZaIiBmaWxsPSIjRkZGREY4IiBzdHJva2U9IiNEOENGQzAiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K");
+  --bg:#F6F1E4;--line:rgba(11,107,85,.22);--accent:#0B6B55;--coral:#BE1B3E;--coral2:#D93A57;
+  --a-rgb:11,107,85;--b-rgb:231,182,74;--v-rgb:190,27,62;--s-rgb:231,182,74;--sh-rgb:24,16,4;--d-rgb:255,255,255;--k-rgb:246,241,228;
+  --card:rgba(255,252,244,.82);--card-solid:#FFFAEE;--field:#FFFBF0;--panel:rgba(255,250,238,.97);
+  --chrome-txt:linear-gradient(180deg,#4A3208 0%,#A97722 34%,#FFF3CC 49%,#D9A43C 55%,#5E3F0D 100%);
+  --coral-txt:linear-gradient(180deg,#7C0D25 0%,#C2183D 40%,#FFE3E8 51%,#D93A57 58%,#6E0B20 100%);
+  --metal:linear-gradient(180deg,#FFFDF5 0%,#F1EAD7 40%,#DCD1B3 52%,#F6F0E0 100%);
+  --holo:conic-gradient(from 210deg,#E7B64A,#FFF6DC,#BE1B3E,#F7EBCB,#0B6B55,#FFE6A3,#FFF1C9,#E7B64A);
+  --holo2:linear-gradient(115deg,#FFE6A3 0%,#FFF9E6 18%,#FF9DB0 34%,#FFF3D0 50%,#9FE0CB 66%,#FFD978 82%,#FFE6A3 100%);
+  --bar-gel:linear-gradient(180deg,#FFF0BE 0%,#E7B64A 34%,#B9822A 52%,#D9A43C 78%,#FFE08A 100%);
+  --bar-gel2:linear-gradient(180deg,#FFD0D9 0%,#E4546F 36%,#BE1B3E 52%,#D93A57 78%,#FF9DB0 100%);
+  --gel-teal:linear-gradient(180deg,#A6E3CF 0%,#2E9C82 45%,#0B6B55 55%,#3DB394 100%);
+  --gel-coral:linear-gradient(180deg,#FFB3C2 0%,#D93A57 45%,#BE1B3E 55%,#E4546F 100%);
+  --aqua-btn:var(--gel-teal);--lime-btn:var(--gel-coral);
+  --lcd-bg:#101A32;--lcd-ink:#FFD978;--lcd-dim:rgba(255,217,120,.38);
+  --win-bg:rgba(255,250,238,.82);--win-edge:#FFF6DC;--win-line:rgba(92,62,14,.55);
+  --bevel:inset 2px 2px 0 rgba(255,252,240,.95),inset -2px -2px 0 rgba(110,78,20,.26);
+  --dent:inset 2px 2px 0 rgba(92,62,14,.26),inset -2px -2px 0 rgba(255,250,232,.95);
+  --pop:4px 4px 0 rgba(11,107,85,.9),8px 8px 0 rgba(190,27,62,.6);
+  --bd:#D8CBA8;--bd2:#0B6B55;--bd3:#BE1B3E;
+}
+html.ny-os[data-theme="koyu"]{
+  --bg:#050B18;--ink:#F6F0E2;--muted:#AEB9CC;--line:rgba(231,182,74,.2);--accent:#F2C566;--coral:#FF6E8A;--coral2:#FF8FA3;
+  --a-rgb:231,182,74;--s-rgb:231,182,74;--v-rgb:190,27,62;--b-rgb:11,107,85;--sh-rgb:0,0,0;--d-rgb:10,15,28;--k-rgb:5,11,24;
+  --card:rgba(13,22,40,.82);--card-solid:#0B1426;--field:#0B1426;--panel:rgba(9,16,32,.97);
+  --win-bg:rgba(10,18,36,.84);--win-edge:rgba(231,182,74,.55);--win-line:rgba(231,182,74,.32);
+  --bevel:inset 2px 2px 0 rgba(255,224,138,.25),inset -2px -2px 0 rgba(0,0,0,.65);
+  --dent:inset 2px 2px 0 rgba(0,0,0,.7),inset -2px -2px 0 rgba(231,182,74,.16);
+  --pop:4px 4px 0 rgba(11,107,85,.95),8px 8px 0 rgba(190,27,62,.7);
+  --chrome-txt:linear-gradient(180deg,#FFF7DF 0%,#FFE08A 38%,#D9A43C 50%,#FFEFC2 60%,#E7B64A 100%);
+  --coral-txt:linear-gradient(180deg,#FFE3E8 0%,#FF8FA3 40%,#FF5C7C 50%,#FFD3DB 60%,#E4546F 100%);
+  --metal:linear-gradient(180deg,#2A3248 0%,#171E32 45%,#0D1322 55%,#1D2740 100%);
+  --bd:#2E3A55;--bd2:#0B6B55;
+  color-scheme:dark;
+}
+
+/* gece göğü: yıldızlar + altın/çam ışıltısı */
+html.ny-os,html.ny-os[data-theme="koyu"]{background:
+  radial-gradient(42rem 30rem at 85% 6%,rgba(231,182,74,.24),transparent 70%),
+  radial-gradient(46rem 34rem at 6% 30%,rgba(190,27,62,.22),transparent 70%),
+  radial-gradient(40rem 30rem at 70% 74%,rgba(11,107,85,.44),transparent 70%),
+  linear-gradient(165deg,#040A18 0%,#0A1732 36%,#12264A 62%,#0A162E 100%) fixed;background-attachment:fixed}
+html.ny-os body::before{background-image:
+  radial-gradient(circle at 24px 28px,rgba(255,255,255,.85) 0 1.5px,transparent 2px),
+  radial-gradient(circle at 94px 76px,rgba(255,230,163,.8) 0 1.3px,transparent 1.8px),
+  radial-gradient(circle at 58px 114px,rgba(255,255,255,.5) 0 1px,transparent 1.5px),
+  radial-gradient(circle at 134px 22px,rgba(255,214,110,.75) 0 1.2px,transparent 1.7px),
+  radial-gradient(circle at 14px 88px,rgba(159,224,203,.55) 0 1px,transparent 1.5px),
+  radial-gradient(circle at 76px 48px,rgba(255,255,255,.6) 0 1px,transparent 1.5px);
+  background-size:150px 150px;-webkit-mask:none;mask:none;opacity:.9;animation:nyOsDrift 70s linear infinite}
+@keyframes nyOsDrift{to{background-position:150px 300px}}
+html.ny-os body::after{background-image:
+  linear-gradient(rgba(231,182,74,.3) 2px,transparent 2px),
+  linear-gradient(90deg,rgba(46,156,130,.32) 2px,transparent 2px)}
+html.ny-os[data-theme="koyu"] body::after{background-image:
+  linear-gradient(rgba(231,182,74,.26) 2px,transparent 2px),
+  linear-gradient(90deg,rgba(190,27,62,.34) 2px,transparent 2px)}
+html.ny-os ::selection{background:#E7B64A;color:#1A1204}
+html.ny-os ::-webkit-scrollbar-thumb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.65),inset 0 -4px 0 rgba(90,56,8,.35)}
+
+/* ---------- masaüstü duvarı ---------- */
+html.ny-os .desk{background:transparent}
+html.ny-os .wall{z-index:0}
+html.ny-os .wall>.deco,html.ny-os .wall>.star{display:none}
+html.ny-os .ny-osart{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+html.ny-os .ny-osart .ny-art{position:absolute;inset:0;width:100%;height:100%;display:none}
+html.ny-os .ny-osart .ny-art-holo{display:block}
+html.ny-os[data-wall="sunset"] .ny-osart .ny-art-holo,html.ny-os[data-wall="aero"] .ny-osart .ny-art-holo{display:none}
+html.ny-os[data-wall="sunset"] .ny-osart .ny-art-sunset{display:block}
+html.ny-os[data-wall="aero"] .ny-osart .ny-art-aero{display:block}
+html.ny-os[data-wall="sunset"] .desk,html.ny-os[data-theme="koyu"][data-wall="sunset"] .desk{background:linear-gradient(180deg,#1A0A2A 0%,#3D1036 26%,#7A1F3A 48%,#BE463E 68%,#E58F48 84%,#F6C76A 100%)}
+html.ny-os[data-wall="aero"] .desk,html.ny-os[data-theme="koyu"][data-wall="aero"] .desk{background:linear-gradient(180deg,#0A2433 0%,#103B4A 32%,#15594F 62%,#2E8B76 84%,#BFE9DF 100%)}
+/* gün batımı duvarında ay: eski güneş maskesinin yerine altın dolunay */
+html.ny-os[data-wall="sunset"] .wall::before{z-index:1}
+html.ny-os[data-wall="sunset"] .wall::before{content:"";position:absolute;left:68%;top:22%;width:min(24rem,40vw);aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:.96;
+  background:
+    radial-gradient(circle at 36% 30%,rgba(255,252,235,.95),rgba(255,252,235,0) 52%),
+    radial-gradient(circle at 62% 62%,rgba(196,120,42,.34) 0 7%,transparent 8%),
+    radial-gradient(circle at 42% 70%,rgba(196,120,42,.3) 0 4.5%,transparent 5.5%),
+    radial-gradient(circle at 28% 48%,rgba(196,120,42,.26) 0 5.5%,transparent 6.5%),
+    linear-gradient(180deg,#FFF6D4 0%,#FFE08A 44%,#F2B24A 76%,#E0912F 100%);
+  -webkit-mask:none;mask:none;filter:drop-shadow(0 0 50px rgba(255,220,140,.55)) drop-shadow(0 0 120px rgba(231,140,74,.4))}
+html.ny-os .wall-logo{z-index:1}
+html.ny-os .wl-mark{filter:drop-shadow(2px 2px 0 rgba(255,248,225,.7)) drop-shadow(4px 4px 0 rgba(190,27,62,.65))}
+html.ny-os .wall .ft-big{margin:0!important;padding:0 0 .4rem!important;width:100%;background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%),linear-gradient(180deg,#FFF9E6 0%,#FFE08A 38%,#E0A63C 52%,#FFEFC2 64%,#E7B64A 100%);opacity:.96}
+html.ny-os .wl-sub,html.ny-os[data-theme="koyu"] .wl-sub{color:#FFE6A3;background:rgba(8,18,38,.62);box-shadow:var(--bevel),0 0 0 1px rgba(231,182,74,.45),0 8px 20px -10px rgba(0,0,0,.7);text-shadow:0 1px 0 rgba(0,0,0,.45)}
+
+/* duvar logosunun altındaki kompakt geri sayım */
+html.ny-os .ny-wl-cd{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem .7rem;margin-top:.55rem;padding:.42rem .85rem;border-radius:999px;
+  background:linear-gradient(180deg,rgba(14,28,56,.86),rgba(6,14,32,.9));border:1px solid rgba(231,182,74,.55);color:#F6EFDF;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 24px -12px rgba(0,0,0,.85),0 0 26px -10px rgba(231,182,74,.55);
+  font:400 .68rem/1 var(--f-px);letter-spacing:.06em;text-transform:uppercase;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+html.ny-os .ny-wl-cd .ny-wl-k{display:inline-flex;align-items:center;gap:.4rem;color:#FFE6A3;white-space:nowrap}
+html.ny-os .ny-wl-cd .ny-spark{width:.8rem;height:.8rem;color:#F2C566;fill:currentColor;animation:nyTwinkle 2.4s ease-in-out infinite}
+html.ny-os .ny-wl-cd .ny-wl-yr{display:inline-flex;align-items:center;padding:.14rem .42rem;border-radius:999px;background:linear-gradient(180deg,#FFE9A8,#E7B64A 52%,#B9822A);color:#231703;font:400 .66rem/1 var(--f-px);letter-spacing:.08em}
+html.ny-os .ny-wl-cd .ny-wl-t{display:inline-flex;align-items:baseline;gap:.22rem;white-space:nowrap}
+html.ny-os .ny-wl-cd .ny-wl-t b{font:400 1.12rem/1 var(--f-lcd);color:#FFD978;text-shadow:0 0 10px rgba(255,217,120,.55);letter-spacing:.02em}
+html.ny-os .ny-wl-cd .ny-wl-t small{font-weight:400;font-size:.68rem !important;line-height:1;font-family:var(--f-px);color:#C9B98F;margin-right:.15rem}
+html.ny-os .ny-wl-cd .ny-wl-t i{font-style:normal;color:rgba(255,217,120,.45);margin:0 .1rem}
+html.ny-os .ny-wl-cd .ny-wl-z{display:none;align-items:center;gap:.4rem;color:#E8D9B8;white-space:nowrap}
+html.ny-os .ny-wl-cd .ny-wl-z b{font:400 .86rem/1 var(--f-disp);color:#FFE9A8;letter-spacing:.02em}
+html.ny-os .ny-wl-cd .ny-wl-z .ny-year{color:#FFD978;font:400 1rem/1 var(--f-lcd)}
+html.ny-os .ny-wl-cd.ny-zero{border-color:rgba(255,230,163,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 34px -8px rgba(255,214,110,.8)}
+html.ny-os .ny-wl-cd.ny-zero .ny-wl-yr,html.ny-os .ny-wl-cd.ny-zero .ny-wl-k,html.ny-os .ny-wl-cd.ny-zero .ny-wl-t{display:none}
+html.ny-os .ny-wl-cd.ny-zero .ny-wl-z{display:inline-flex}
+
+/* duvar kâğıdı önizlemeleri (tema paneli) */
+html.ny-os .w-holo{background:radial-gradient(circle at 78% 22%,#FFE6A3 0 7%,transparent 8%),radial-gradient(circle at 20% 40%,rgba(255,140,120,.55),transparent 42%),radial-gradient(circle at 70% 80%,rgba(46,156,130,.6),transparent 46%),linear-gradient(180deg,#050C1C,#10264C 55%,#1B3A6A)}
+html.ny-os .w-sunset{background:radial-gradient(circle at 68% 32%,#FFF3C4 0 11%,#F6C76A 12% 15%,transparent 16%),linear-gradient(180deg,#24102E,#7A1F3A 48%,#D97A3C 78%,#F6C76A)}
+html.ny-os .w-aero{background:radial-gradient(circle at 22% 74%,#EAF7F2 0 9%,transparent 10%),radial-gradient(circle at 70% 60%,#0C4A3B 0 14%,transparent 15%),linear-gradient(180deg,#0A2433,#15594F 70%,#BFE9DF)}
+
+/* masaüstü simgeleri: koyu duvar üzerinde okunaklı etiketler */
+html.ny-os .dicon{color:#FFF4DC}
+html.ny-os .di-l{color:#FFF6E0;text-shadow:0 1px 2px rgba(3,8,22,.95),0 0 8px rgba(3,8,22,.85)}
+html.ny-os .dicon:hover{background:rgba(231,182,74,.2);border-color:rgba(231,182,74,.55)}
+html.ny-os .dicon:focus-visible{outline:0;background:rgba(231,182,74,.3);border:1px dotted #FFE08A}
+html.ny-os .dicon:focus-visible .di-l,html.ny-os .dicon:active .di-l{background:#0B6B55;color:#fff;text-shadow:none}
+html.ny-os .di-ic{filter:drop-shadow(0 4px 4px rgba(3,8,22,.5)) drop-shadow(0 0 10px rgba(231,182,74,.25))}
+html.ny-os .sticky{z-index:2;box-shadow:var(--bevel),0 0 0 3px var(--win-edge),0 0 0 4px var(--win-line),var(--pop),0 24px 40px -20px rgba(3,8,22,.7)!important}
+/* ===== AndroMedia OS · yılbaşı pencere, görev çubuğu, başlat menüsü, açılış ===== */
+html.ny-os .win{background:linear-gradient(180deg,#FFFBF1,#FBF4E4);border-color:rgba(231,182,74,.5);box-shadow:var(--bevel),0 0 0 3px rgba(255,246,220,.92),0 0 0 4px rgba(231,182,74,.75),0 0 0 5px rgba(11,107,85,.45),0 30px 60px -24px rgba(3,8,22,.75)}
+html.ny-os[data-theme="koyu"] .win{background:linear-gradient(180deg,#101F3C,#081226);border-color:rgba(231,182,74,.42);box-shadow:var(--bevel),0 0 0 3px rgba(10,16,34,.96),0 0 0 4px rgba(231,182,74,.55),0 0 0 5px rgba(11,107,85,.45),0 30px 60px -20px #000}
+html.ny-os .win.active{box-shadow:var(--bevel),0 0 0 3px #FFF3D0,0 0 0 4px rgba(231,182,74,.85),4px 4px 0 rgba(11,107,85,.9),8px 8px 0 rgba(190,27,62,.75),0 40px 70px -22px rgba(3,8,22,.8)}
+html.ny-os[data-theme="koyu"] .win.active{box-shadow:var(--bevel),0 0 0 3px rgba(255,230,163,.9),0 0 0 4px rgba(231,182,74,.7),4px 4px 0 rgba(11,107,85,.95),8px 8px 0 rgba(190,27,62,.8),0 40px 70px -20px #000,0 0 46px -14px rgba(231,182,74,.55)}
+html.ny-os .wbar{background:linear-gradient(180deg,#1B2E54,#0E1B38 52%,#0A1430 53%,#142446);color:#FFE6A3;text-shadow:0 1px 0 rgba(0,0,0,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 -1px 0 rgba(0,0,0,.45)}
+html.ny-os .win.active .wbar{background:linear-gradient(180deg,#FFF3C9 0%,#F2C566 26%,#D99A2B 48%,#A76F1C 54%,#E7B64A 78%,#FFE9A8 100%);color:#221502;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+html.ny-os .win.active:nth-of-type(even) .wbar{background:linear-gradient(180deg,#FFC6D2 0%,#E4546F 30%,#BE1B3E 50%,#8C0F2A 56%,#D93A57 80%,#FFB3C2 100%);color:#2A030B;text-shadow:0 1px 0 rgba(255,255,255,.35)}
+html.ny-os .win.active .wbar::after{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.04))}
+html.ny-os .wmenu{background:rgba(7,15,34,.62);color:#E7D9B4;border-bottom-color:rgba(231,182,74,.32)}
+html.ny-os[data-theme="koyu"] .wmenu{background:rgba(4,9,22,.72);color:#E7D9B4}
+html.ny-os .wstat{background:rgba(7,15,34,.5);color:#D8CBA6;border-top-color:rgba(231,182,74,.3)}
+html.ny-os[data-theme="koyu"] .wstat{background:rgba(3,7,20,.65)}
+html.ny-os .wstat span{box-shadow:inset 1px 1px 0 rgba(0,0,0,.45),inset -1px -1px 0 rgba(231,182,74,.22)}
+html.ny-os .wstat span:first-child,html.ny-os[data-theme="koyu"] .wstat span:first-child{color:#FFD978}
+html.ny-os .wbtns button{color:#FFE9B8;text-shadow:0 1px 0 rgba(0,0,0,.55);border-color:rgba(255,230,163,.55);background:linear-gradient(180deg,rgba(255,230,163,.4),rgba(255,230,163,.08) 50%,rgba(0,0,0,.2) 51%,rgba(255,230,163,.18))}
+html.ny-os .win:not(.active) .wbtns button{color:#D8CBA6;text-shadow:none;border-color:rgba(231,182,74,.45)}
+html.ny-os .wbtns button[data-w="close"]{background:linear-gradient(180deg,#FFB7C4,#D93A57 52%,#A3122F 53%,#E4546F);border-color:#FFF3D0;color:#fff}
+html.ny-os .win.active:nth-of-type(even) .wbtns button[data-w="close"]{background:linear-gradient(180deg,#B6F0DE,#0B6B55 52%,#074A3B 53%,#2E9C82);border-color:#FFF3D0;color:#fff}
+html.ny-os .win.active .wbtns button:not([data-w="close"]){color:#2A1602;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+html.ny-os .win.active:nth-of-type(even) .wbtns button:not([data-w="close"]){color:#FFF6DC;text-shadow:0 1px 0 rgba(60,4,16,.55)}
+
+/* ---------- OS genel kart/panel: yılbaşı teması ---------- */
+html.ny-os .win,html.ny-os .panel,html.ny-os .tcard{
+  border:1px solid rgba(231,182,74,.4);
+  background-image:
+    radial-gradient(8rem 5rem at 90% 10%,rgba(231,182,74,.16),transparent 70%),
+    radial-gradient(6rem 4rem at 10% 90%,rgba(190,27,62,.14),transparent 70%),
+    var(--holo);
+}
+html.ny-os .win:hover,html.ny-os .panel:hover,html.ny-os .tcard:hover{
+  border-color:rgba(231,182,74,.7);
+  box-shadow:var(--bevel),0 0 0 3px rgba(255,246,220,.9),0 0 0 4px rgba(231,182,74,.8),0 0 0 5px rgba(11,107,85,.5),0 36px 60px -22px rgba(3,8,22,.85),0 0 40px -10px rgba(231,182,74,.4);
+}
+html.ny-os .wbar,html.ny-os .panel .cass,html.ny-os .tcard .tc-top{
+  background:linear-gradient(135deg,rgba(11,107,85,.9) 0%,rgba(6,22,18,.85) 55%,rgba(190,27,62,.75) 100%);
+  border:1px solid rgba(231,182,74,.45);
+}
+html.ny-os .win.active .wbar,html.ny-os .panel:hover .cass,html.ny-os .tcard:hover .tc-top{
+  background:linear-gradient(135deg,#0B6B55 0%,#2E9C82 45%,#E7B64A 100%);
+  border-color:#E7B64A;
+}
+html.ny-os .tcard .tc-pic{
+  border:2px solid rgba(231,182,74,.55);
+}
+html.ny-os .tcard:hover .tc-pic{
+  border-color:#E7B64A;
+  box-shadow:0 0 0 4px rgba(231,182,74,.25),inset 0 0 0 4px rgba(255,214,110,.15);
+}
+html.ny-os .tcard .role{
+  background:linear-gradient(180deg,#0B6B55 0%,#1E8A6E 45%,#E7B64A 100%);
+  color:#FFF6DC;border:1px solid rgba(231,182,74,.55);
+}
+html.ny-os .panel li::before,html.ny-os .tcard .role::before{color:#F2C566}
+html.ny-os .tcard .tc-foot .bar{
+  background:linear-gradient(90deg,#E7B64A,#D93A57,#2E9C82);
+  height:4px;border-radius:2px;
+}
+
+/* ---------- OS logo şapkaları: logoların üstünde kıvrık Noel Baba şapkası ---------- */
+html.ny-os .os-orb::before{content:"";position:absolute;left:50%;top:-1.05rem;width:2rem;height:2rem;margin-left:-1rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(3,8,22,.5)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.8s ease-in-out infinite reverse;top:-.9rem;width:1.9rem;height:1.9rem;margin-left:-1.1rem;rotate:10deg;scale:-1 1;animation:none}
+html.ny-os .pl-logo{position:relative;display:inline-block}
+html.ny-os .pl-logo::before{content:"";position:absolute;left:-.5rem;top:-1.38rem;width:1.9rem;height:1.9rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 4px 4px rgba(3,8,22,.45)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;rotate:-7deg;animation:nyHatSway 4.4s ease-in-out infinite}
+html.ny-os .bios-logo{position:relative}
+html.ny-os .bios-logo::before{content:"";position:absolute;left:50%;top:-.92rem;width:2.15rem;height:2.15rem;margin-left:-1.075rem;z-index:2;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 3px 3px rgba(3,8,22,.5)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.6s ease-in-out infinite}
+html.ny-os .sp-logo{--ny-sp:clamp(3.6rem,8vw,5.4rem);position:relative}
+html.ny-os .sp-logo::before{content:"";position:absolute;left:calc(var(--ny-sp) * .5);top:calc(var(--ny-sp) * -.28);width:calc(var(--ny-sp) * .72);height:calc(var(--ny-sp) * .72);translate:-50% 0;z-index:2;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 5px 5px rgba(3,8,22,.5)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.6s ease-in-out infinite}
+html.ny-os .wall-logo::before{content:"";position:absolute;left:50%;top:-1.65rem;width:3.6rem;height:3.6rem;margin-left:-1.8rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(3,8,22,.5)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 5s ease-in-out infinite reverse}
+html.ny-os .start::before{content:"";position:absolute;left:.62rem;top:-.92rem;width:1.95rem;height:1.95rem;z-index:3;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(3,8,22,.55)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.5s ease-in-out infinite}
+@keyframes nyHatSway{0%,100%{transform:rotate(-3.5deg) translateY(0)}50%{transform:rotate(3.5deg) translateY(-1.5px)}}
+
+ html.ny-os .win.hero .wbody{background:radial-gradient(30rem 18rem at 92% 0,rgba(231,182,74,.16),transparent 70%),radial-gradient(26rem 16rem at 0 100%,rgba(190,27,62,.14),transparent 72%)}
+html.ny-os .welcome{gap:.95rem;padding-bottom:.7rem}
+html.ny-os .welcome .hero-cta{margin:0}
+html.ny-os .welcome h1 .chrome{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%),linear-gradient(180deg,#7A5410 0%,#D99A2B 32%,#FFF8E4 50%,#E7B64A 64%,#9A6A1C 100%);text-shadow:none}
+html.ny-os .welcome h1 .chrome.coral{background-image:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.8) 50%,transparent 60%),linear-gradient(180deg,#8C0F2A 0%,#D93A57 32%,#FFF0F3 50%,#E4546F 64%,#A3122F 100%)}
+html.ny-os .welcome .sticker{background:#0B1B3A;color:#FFE6A3;box-shadow:inset 0 0 0 1px rgba(231,182,74,.45)}
+
+/* ---------- hoş geldin penceresindeki geri sayım ---------- */
+html.ny-os .ny-ocd{position:relative;width:min(30rem,100%);margin:.15rem 0 .35rem;padding:.85rem .95rem .9rem;border-radius:20px;overflow:hidden;color:#F6EFDF;
+  background:linear-gradient(158deg,#15294F,#091430 62%,#070F24);border:1px solid rgba(231,182,74,.55);
+  box-shadow:0 22px 44px -26px rgba(3,8,22,.9),inset 0 1px 0 rgba(255,255,255,.16),0 0 40px -18px rgba(231,182,74,.5)}
+html.ny-os .ny-ocd::before{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(16rem 7rem at 100% 0,rgba(231,182,74,.24),transparent 70%),
+  radial-gradient(14rem 7rem at 0 100%,rgba(190,27,62,.26),transparent 72%)}
+html.ny-os .ny-ocd::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#E7B64A 30%,#FFF2C6 50%,#E7B64A 70%,transparent);pointer-events:none}
+html.ny-os .ny-ocd>*{position:relative}
+html.ny-os .ny-ocd .ny-cd-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.55rem}
+html.ny-os .ny-ocd .ny-cd-k{display:inline-flex;align-items:center;gap:.42rem;font:400 .7rem/1 var(--f-px);letter-spacing:.18em;text-transform:uppercase;color:#FFE6A3}
+html.ny-os .ny-ocd .ny-spark{width:.9rem;height:.9rem;color:#F2C566;fill:currentColor;animation:nyTwinkle 2.4s ease-in-out infinite}
+html.ny-os .ny-ocd .ny-cd-year{padding:.24rem .58rem;border-radius:999px;background:linear-gradient(180deg,#FFE9A8,#E7B64A 52%,#B9822A);color:#231703;font:400 .7rem/1 var(--f-px);letter-spacing:.1em;box-shadow:0 4px 10px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.65)}
+html.ny-os .ny-ocd .ny-cd-time{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+html.ny-os .ny-ocd .ny-cd-u{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:.5rem .15rem .44rem;border-radius:11px;background:linear-gradient(180deg,#0A1733,#050D20);box-shadow:inset 0 2px 6px rgba(0,0,0,.75),inset 0 0 0 1px rgba(231,182,74,.3),0 6px 12px -8px #000}
+html.ny-os .ny-ocd .ny-cd-u b{font:400 clamp(1.3rem,2.6vw,1.8rem)/1 var(--f-lcd);letter-spacing:.03em;color:#FFD978;text-shadow:0 0 14px rgba(255,217,120,.6)}
+html.ny-os .ny-ocd .ny-cd-u small{font-weight:400;font-size:.7rem !important;line-height:1;font-family:var(--f-px);letter-spacing:.2em;text-transform:uppercase;color:#CDBD92}
+html.ny-os .ny-ocd .ny-cd-msg{display:none;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.24rem .1rem .16rem}
+html.ny-os .ny-ocd .ny-cd-msg .ny-spark{width:1.5rem;height:1.5rem;filter:drop-shadow(0 0 8px rgba(255,214,110,.8));animation:nyTwinkle 1.6s ease-in-out infinite}
+html.ny-os .ny-ocd .ny-cd-msg b{font:400 1.35rem/1.05 var(--f-disp);letter-spacing:.01em;color:#FFE9A8;text-shadow:0 0 18px rgba(231,182,74,.55)}
+html.ny-os .ny-ocd .ny-msg-2{display:inline-flex;align-items:center;flex-wrap:wrap;gap:.35rem;font:400 .74rem/1.3 var(--f-px);color:#E8D9B8;letter-spacing:.05em}
+html.ny-os .ny-ocd .ny-msg-2 .ny-year{color:#FFD978;font:400 .9rem/1 var(--f-lcd)}
+html.ny-os .ny-ocd.ny-zero{border-color:rgba(255,230,163,.85);box-shadow:0 22px 44px -26px rgba(3,8,22,.9),inset 0 1px 0 rgba(255,255,255,.22),0 0 60px -12px rgba(255,214,110,.75)}
+html.ny-os .ny-ocd.ny-zero .ny-cd-time,html.ny-os .ny-ocd.ny-zero .ny-cd-year{display:none}
+html.ny-os .ny-ocd.ny-zero .ny-cd-msg{display:flex}
+@keyframes nyTwinkle{0%,100%{opacity:1;transform:scale(1) rotate(0deg)}50%{opacity:.45;transform:scale(.8) rotate(24deg)}}
+
+/* ---------- AndroCD widget ---------- */
+html.ny-os .cdw{background:linear-gradient(180deg,rgba(17,34,66,.9),rgba(7,15,34,.86));border-color:rgba(231,182,74,.55);
+  box-shadow:var(--bevel),0 0 0 3px rgba(255,246,220,.9),0 0 0 4px rgba(231,182,74,.75),4px 4px 0 rgba(11,107,85,.85),8px 8px 0 rgba(190,27,62,.7),0 30px 50px -24px rgba(3,8,22,.8)}
+html.ny-os[data-theme="koyu"] .cdw{background:linear-gradient(180deg,rgba(15,28,56,.9),rgba(5,11,26,.86))}
+html.ny-os .cdw-grip{color:#FFE6A3;text-shadow:0 1px 0 rgba(0,0,0,.5)}
+html.ny-os[data-theme="koyu"] .cdw-grip{color:#FFE6A3}
+html.ny-os .cdw-grip i{background:#E7B64A}
+html.ny-os .cdw-grip i:nth-of-type(2){background:#D93A57}
+html.ny-os .cdw-grip i:nth-of-type(3){background:#2E9C82}
+html.ny-os .cdw .cdp{color:#F6EFDF}
+html.ny-os .cdw .note-bub{background:#FFF8E6;color:#2A1B04;box-shadow:var(--bevel),0 0 0 1px rgba(231,182,74,.6),0 8px 18px -10px rgba(0,0,0,.7)}
+html.ny-os .cdw .song-search{background:rgba(255,250,238,.9)}
+html.ny-os .cdw .song-search input{color:#16203A}
+
+/* ---------- görev çubuğu ---------- */
+html.ny-os .taskbar{background:linear-gradient(180deg,#1E3560 0%,#12264A 10%,#0B1B3A 48%,#07132A 56%,#0A1832 100%);border-top:2px solid #E7B64A;box-shadow:0 -8px 26px -10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,236,180,.35)}
+html.ny-os[data-theme="koyu"] .taskbar{background:linear-gradient(180deg,#162849 0%,#0C1A36 10%,#071226 48%,#040B1A 56%,#071228 100%);border-top-color:rgba(231,182,74,.75)}
+html.ny-os .start{background:linear-gradient(180deg,#FFC6D2 0%,#E4546F 34%,#C2183D 52%,#8C0F2A 78%,#D93A57 100%);color:#FFF6DC;text-shadow:1px 1px 0 rgba(70,8,22,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset -2px 0 0 rgba(70,8,22,.4),2px 0 8px rgba(0,0,0,.35)}
+html.ny-os .start .st-logo{background:#FFF3D0}
+html.ny-os .task{color:#FFF4DC;background:linear-gradient(180deg,rgba(255,230,163,.3),rgba(255,230,163,.06) 50%,rgba(0,0,0,.18) 51%,rgba(255,230,163,.14));border-color:rgba(231,182,74,.55);box-shadow:0 1px 0 rgba(0,0,0,.35)}
+html.ny-os .task:hover{filter:brightness(1.12)}
+html.ny-os .task[aria-pressed="true"]{background:linear-gradient(180deg,rgba(255,230,163,.5),rgba(217,154,43,.3));border-color:#FFE9A8;box-shadow:inset 0 2px 4px rgba(0,0,0,.45),0 0 12px -2px rgba(231,182,74,.55);color:#FFF9E8}
+html.ny-os .tray{background:rgba(4,10,24,.55);box-shadow:inset 1px 1px 2px rgba(0,0,0,.55),inset -1px -1px 0 rgba(255,230,163,.22);border:1px solid rgba(231,182,74,.35)}
+html.ny-os .tray .icon-btn,html.ny-os .tray .search-btn{color:#FFE9B8}
+html.ny-os .tray .search-btn{background:rgba(255,255,255,.1)!important;box-shadow:inset 0 0 0 1px rgba(231,182,74,.35)!important}
+html.ny-os .tray .icon-btn:hover,html.ny-os .tray .search-btn:hover{background:rgba(231,182,74,.25);color:#FFF9E8}
+html.ny-os .tclock{color:#FFD978;text-shadow:0 0 8px rgba(255,217,120,.6)}
+
+/* ---------- başlat menüsü ---------- */
+html.ny-os .startmenu{border-color:rgba(231,182,74,.6)!important;box-shadow:var(--bevel),6px -6px 0 rgba(190,27,62,.75),0 0 0 1px rgba(231,182,74,.4),0 -20px 50px -20px rgba(0,0,0,.75)!important}
+html.ny-os .sm-head{background:linear-gradient(180deg,#FFF3C9 0%,#F2C566 28%,#D99A2B 50%,#A76F1C 56%,#E7B64A 84%,#FFE9A8 100%);color:#221502;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+html.ny-os .sm-av{border-color:#FFF6DC;box-shadow:0 2px 6px rgba(0,0,0,.35),0 0 14px -4px rgba(231,182,74,.8)}
+html.ny-os .sm-av::after{background:#0B6B55}
+html.ny-os .sm-list{background:#FFFAEE}
+html.ny-os[data-theme="koyu"] .sm-list{background:#0B1426}
+html.ny-os .sm-side{background:#FFF4DE;background-image:linear-gradient(180deg,rgba(231,182,74,.28),rgba(190,27,62,.08) 55%,rgba(11,107,85,.14));border-left-color:rgba(231,182,74,.45)}
+html.ny-os[data-theme="koyu"] .sm-side{background:#08101F;background-image:linear-gradient(180deg,rgba(231,182,74,.14),rgba(190,27,62,.1) 55%,rgba(11,107,85,.16));border-left-color:rgba(231,182,74,.35)}
+html.ny-os .sm-w{display:flex;align-items:center;gap:.6rem;width:100%;padding:.42rem .6rem;border:0;border-radius:6px;background:none;box-shadow:none;color:var(--ink);font:700 .86rem/1.1 var(--f-ui);text-align:left;text-shadow:none;letter-spacing:0;text-transform:none;cursor:pointer}
+html.ny-os .sm-w:hover,html.ny-os .sm-w:focus-visible{background:linear-gradient(180deg,#F6D77A,#D99A2B 55%,#B9822A);color:#221502;outline:0}
+html.ny-os .sm-ic{display:block}
+html.ny-os .sm-ic svg{display:block}
+html.ny-os .startmenu a:hover,html.ny-os .startmenu a:focus-visible{background:linear-gradient(180deg,#F6D77A,#D99A2B 55%,#B9822A)!important;color:#221502!important}
+html.ny-os .sm-side a.cta{background:linear-gradient(180deg,#FFB3C2,#D93A57 50%,#BE1B3E)!important;color:#FFF6DC!important}
+html.ny-os .sm-side>button:hover,html.ny-os .sm-side>button:focus-visible{background:linear-gradient(180deg,#F6D77A,#D99A2B 55%,#B9822A);color:#221502}
+html.ny-os .sm-foot{background:linear-gradient(180deg,#12264A,#0B1B3A);color:#FFE6A3}
+html.ny-os[data-theme="koyu"] .sm-foot{background:#060E1E}
+html.ny-os .sm-off{background:linear-gradient(180deg,#FFB3C2,#D93A57 50%,#C2183D);color:#FFF6DC;border-color:rgba(255,230,163,.7)}
+
+/* ---------- yüzen düğmeler ---------- */
+html.ny-os .to-top{background:linear-gradient(180deg,#FFF3C9,#E7B64A 52%,#B9822A);color:#221502;border:1px solid #FFF6DC;box-shadow:0 8px 18px -8px rgba(0,0,0,.7)}
+html.ny-os .ai-btn{background:linear-gradient(135deg,#0B6B55 0%,#1E8A6E 45%,#E7B64A 130%);color:#FFF6DC;box-shadow:0 14px 28px -12px rgba(5,26,22,.8),0 0 0 1px rgba(231,182,74,.55),0 0 22px -6px rgba(231,182,74,.55)}
+
+/* ---------- açılış parlaması: gece yarısı, ışık dizisi, çamlar, hediyeler ---------- */
+html.ny-os .boot.on-splash{background:
+  radial-gradient(46rem 30rem at 50% 34%,rgba(231,182,74,.28),transparent 68%),
+  radial-gradient(34rem 24rem at 86% 12%,rgba(190,27,62,.34),transparent 70%),
+  radial-gradient(36rem 26rem at 10% 86%,rgba(11,107,85,.45),transparent 72%),
+  linear-gradient(180deg,#040A18 0%,#091630 46%,#0C1E3E 74%,#071126 100%)}
+html.ny-os .on-splash .sp-name{color:#FFF6E0;text-shadow:2px 2px 0 #0B6B55,4px 4px 0 rgba(231,182,74,.75)}
+html.ny-os .on-splash .sp-name i{background-image:linear-gradient(180deg,#FFE3E8 0%,#FF9DB0 38%,#E4546F 50%,#FFD3DB 60%,#FF7A93 100%);filter:drop-shadow(2px 2px 0 #5A0F22)}
+html.ny-os .on-splash .sp-os{color:#FFE6A3}
+html.ny-os .on-splash .sp-os b{color:#FF8FA3}
+html.ny-os .on-splash .sp-os span{background-image:linear-gradient(180deg,#FFF7DF 0%,#FFE08A 38%,#D9A43C 50%,#FFEFC2 60%,#E7B64A 100%)}
+html.ny-os .on-splash .sp-mark{background:linear-gradient(180deg,#FFF3C9 0%,#F2C566 30%,#D99A2B 52%,#B9822A 60%,#FFE08A 100%);filter:drop-shadow(0 0 16px rgba(255,214,110,.75))}
+html.ny-os .on-splash .sp-bar{border-color:rgba(231,182,74,.65);background:#050C1C;box-shadow:inset 0 2px 6px rgba(0,0,0,.7),0 0 18px -4px rgba(231,182,74,.5)}
+html.ny-os .on-splash .sp-bar i{background:linear-gradient(180deg,#FFF3C9,#E7B64A 50%,#B9822A)}
+html.ny-os .on-splash .sp-bar i:nth-child(2){background:linear-gradient(180deg,#FFC6D2,#D93A57 50%,#8C0F2A)}
+html.ny-os .on-splash .sp-bar i:nth-child(3){background:linear-gradient(180deg,#B6F0DE,#2E9C82 50%,#0B6B55)}
+html.ny-os .on-splash .sp-copy{color:#FFE6A3;background:rgba(5,12,28,.82);border:1px solid rgba(231,182,74,.4);padding:.36rem .72rem;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+html.ny-os .on-splash .splash{position:absolute;z-index:1;background:none}
+
+/* ekran koruyucu ipucu metni biraz büyüt */
+html.ny-os .saver.on .sv-tip{font-size:.8rem}
+
+html.ny-os .ny-boot{display:none}
+html.ny-os .boot.on-splash .ny-boot{display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+html.ny-os .ny-boot::before{content:"";position:absolute;inset:0;background-image:
+  radial-gradient(circle at 12% 18%,#FFF 0 1.4px,transparent 2px),radial-gradient(circle at 28% 9%,#FFE6A3 0 1.2px,transparent 1.8px),
+  radial-gradient(circle at 44% 22%,#FFF 0 1.5px,transparent 2.1px),radial-gradient(circle at 62% 12%,#FFE6A3 0 1.3px,transparent 1.9px),
+  radial-gradient(circle at 76% 26%,#FFF 0 1.4px,transparent 2px),radial-gradient(circle at 90% 15%,#FFE6A3 0 1.2px,transparent 1.8px),
+  radial-gradient(circle at 8% 44%,#FFF 0 1.1px,transparent 1.7px),radial-gradient(circle at 36% 40%,#FFE6A3 0 1px,transparent 1.6px),
+  radial-gradient(circle at 68% 44%,#FFF 0 1.2px,transparent 1.8px),radial-gradient(circle at 95% 42%,#FFF 0 1.1px,transparent 1.7px);
+  background-size:100% 100%;animation:nyOsTwinkle 3.6s ease-in-out infinite}
+html.ny-os .ny-boot::after{content:"";position:absolute;left:-10%;right:-10%;top:-14%;height:64%;opacity:.55;pointer-events:none;
+  background:radial-gradient(38rem 12rem at 30% 40%,rgba(46,156,130,.55),transparent 70%),radial-gradient(34rem 12rem at 68% 52%,rgba(231,182,74,.45),transparent 70%),radial-gradient(30rem 10rem at 50% 30%,rgba(190,27,62,.4),transparent 70%);
+  filter:blur(14px);animation:nyOsAurora 9s ease-in-out infinite alternate}
+@keyframes nyOsTwinkle{0%,100%{opacity:.95}50%{opacity:.5}}
+@keyframes nyOsAurora{from{transform:translateX(-3%) skewY(-2deg)}to{transform:translateX(3%) skewY(2deg)}}
+html.ny-os .ny-boot-scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(9rem,30vh,17rem)}
+html.ny-os .ny-os-lights{position:absolute;left:0;right:0;top:1.4rem;height:3.2rem;z-index:2}
+html.ny-os .ny-os-lights .ny-wire{position:absolute;inset:0;width:100%;height:100%}
+html.ny-os .ny-os-bl{position:absolute;left:var(--x);top:var(--y);width:.72rem;height:.95rem;margin:-.4rem 0 0 -.36rem;border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 34% 26%,#fff 0 14%,var(--c1) 46%,var(--c2) 100%);box-shadow:0 0 10px 2px var(--c3),0 0 22px 5px var(--c3);animation:nyOsBulb 2.8s ease-in-out infinite;animation-delay:var(--dl,0s)}
+html.ny-os .ny-os-bl.g{--c1:#FFF0BE;--c2:#E7B64A;--c3:rgba(255,214,110,.75)}
+html.ny-os .ny-os-bl.b{--c1:#FFC6D2;--c2:#D93A57;--c3:rgba(255,110,138,.7)}
+html.ny-os .ny-os-bl.p{--c1:#B6F0DE;--c2:#2E9C82;--c3:rgba(110,230,190,.65)}
+html.ny-os .ny-os-bl.i{--c1:#FFFFFF;--c2:#CFE2FF;--c3:rgba(210,230,255,.8)}
+@keyframes nyOsBulb{0%,100%{opacity:1;filter:brightness(1)}50%{opacity:.55;filter:brightness(.82)}}
+html.ny-os .ny-os-hang{position:absolute;top:0;left:var(--x);z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:nyOsSway 7s ease-in-out infinite;animation-delay:var(--dl,0s)}
+html.ny-os .ny-os-hang i{display:block;width:2px;height:var(--h,4rem);background:linear-gradient(180deg,rgba(255,233,168,.1),rgba(255,233,168,.85))}
+html.ny-os .ny-os-hang b{display:block;width:var(--s,2rem);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.92),rgba(255,255,255,0) 34%),radial-gradient(circle at 52% 66%,var(--c2),var(--c) 74%);box-shadow:inset -4px -6px 10px rgba(0,0,0,.45),inset 3px 3px 6px rgba(255,255,255,.25),0 0 22px -4px var(--c)}
+@keyframes nyOsSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+html.ny-os .ny-boot-disco{position:absolute;top:0;right:clamp(1rem,6vw,5rem);z-index:2;display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:nyOsSway 8s ease-in-out infinite}
+html.ny-os .ny-boot-disco i{display:block;width:2px;height:clamp(1.6rem,5vw,3.4rem);background:linear-gradient(180deg,rgba(255,233,168,.1),rgba(255,233,168,.85))}
+html.ny-os .ny-boot-disco b{display:block;width:clamp(2.4rem,5vw,4rem);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.96),rgba(255,255,255,0) 36%),repeating-conic-gradient(from 0deg,rgba(255,255,255,.6) 0 9deg,rgba(150,175,230,.28) 9deg 18deg),repeating-linear-gradient(0deg,rgba(8,16,40,.42) 0 5px,rgba(255,255,255,.14) 5px 10px),radial-gradient(circle at 50% 50%,#EDF3FF 0%,#A7BEE6 42%,#3E5A92 76%,#1A2B52 100%);
+  box-shadow:inset -6px -8px 14px rgba(4,10,26,.6),inset 4px 4px 10px rgba(255,255,255,.5),0 10px 24px -8px rgba(0,0,0,.75),0 0 34px rgba(231,182,74,.5)}
+@media (max-width:760px){
+  html.ny-os .ny-ocd{padding:.75rem .7rem .8rem;border-radius:16px}
+  html.ny-os .ny-ocd .ny-cd-time{gap:.3rem}
+  html.ny-os .ny-ocd .ny-cd-u{padding:.42rem .1rem .36rem;border-radius:9px}
+  html.ny-os .ny-ocd .ny-cd-u b{font-size:clamp(1.2rem,6vw,1.65rem)}
+  html.ny-os .ny-ocd .ny-cd-u small{font-size:.5rem;letter-spacing:.12em}
+  html.ny-os .ny-wl-cd{gap:.3rem .5rem;padding:.42rem .7rem;max-width:100%}
+  html.ny-os .ny-os-hang{display:none}
+  html.ny-os .ny-boot-disco{right:1rem}
+}
+@media (max-width:30rem){
+  html.ny-os .ny-wl-cd .ny-wl-k{font-size:.56rem}
+  html.ny-os .ny-wl-cd .ny-wl-t{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html.ny-os .ny-os-bl,html.ny-os .ny-os-hang,html.ny-os .ny-boot-disco,html.ny-os .ny-ocd .ny-spark,html.ny-os .ny-wl-cd .ny-spark,html.ny-os .ny-boot::before,html.ny-os .ny-boot::after,html.ny-os .wl-mark,html.ny-os .ny-ocd.ny-zero{animation:none}
+  html.ny-os .ny-os-hang,html.ny-os .ny-boot-disco{transform:none}
+  html.ny-os .os-orb::before,html.ny-os .pl-logo::before,html.ny-os .bios-logo::before,html.ny-os .sp-logo::before,html.ny-os .wall-logo::before,html.ny-os .start::before,html.ny-os .tcard .tc-top::before,html.ny-os .ny-eq b{animation:none}
+}
+html.ny-os.lite .ny-os-bl,html.ny-os.lite .ny-os-hang,html.ny-os.lite .ny-boot-disco,html.ny-os.lite .ny-boot::before,html.ny-os.lite .ny-boot::after,html.ny-os.lite .ny-ocd .ny-spark{animation:none}
+html.ny-os.lite .ny-ocd{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.ny-os.lite .os-orb::before,html.ny-os.lite .pl-logo::before,html.ny-os.lite .bios-logo::before,html.ny-os.lite .sp-logo::before,html.ny-os.lite .wall-logo::before,html.ny-os.lite .start::before,html.ny-os.lite .tcard .tc-top::before,html.ny-os.lite .ny-eq b{animation:none}
+html.ny-os.lite .ny-eq b{transform:scaleY(.7)}
+html.ny-os .mstatus{background:linear-gradient(180deg,#1B3159,#0E2044 55%,#0A1830);box-shadow:0 2px 0 rgba(231,182,74,.85);color:#FFE6A3}
+html.ny-os[data-theme="koyu"] .mstatus{background:linear-gradient(180deg,#12233F,#070F22);color:#FFE6A3}
+html.ny-os canvas.ny-os-snow{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+
+/* ---------- OS etkinlik kartları (panel/cass): tema duyarlı ---------- */
+html.ny-os .cass{
+  background:linear-gradient(160deg,var(--ny-pine) 0%,var(--ny-pine2) 70%) !important;
+  box-shadow:0 26px 50px -30px rgba(3,8,22,.7),inset 0 1px 0 rgba(255,255,255,.12);
+}
+html.ny-os .panel:nth-child(even) .cass{
+  background:linear-gradient(160deg,var(--ny-berry) 0%,var(--ny-berry2) 75%) !important;
+}
+html.ny-os .panel:nth-child(3) .cass{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--a2) 70%) !important;
+}
+html.ny-os .c-label{
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 0%,rgba(246,241,228,.9) 100%) !important;
+  color:var(--ny-navy) !important;
+}
+html.ny-os .c-label .side{
+  background:var(--ny-berry) !important;
+  color:#FFF6E0 !important;
+}
+html.ny-os .c-label b{
+  color:var(--ny-navy) !important;
+}
+html.ny-os .c-label small{
+  color:var(--ny-pine) !important;
+}
+html.ny-os .c-win{
+  background:rgba(255,252,244,.92) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.5),inset 0 0 0 1px rgba(231,182,74,.3) !important;
+}
+html.ny-os .c-win i{
+  background:radial-gradient(circle,var(--ny-ink-night) 0 26%,var(--ny-gold) 28% 40%,var(--ny-gold3) 42% 100%) !important;
+}
+html.ny-os .panel p{
+  color:var(--muted) !important;
+}
+html.ny-os .panel li{
+  color:var(--ink) !important;
+}
+html.ny-os .panel li::before{
+  color:var(--coral) !important;
+}
+html.ny-os[data-theme="koyu"] .cass{
+  background:linear-gradient(160deg,var(--ny-navy3) 0%,var(--ny-navy) 70%) !important;
+}
+html.ny-os[data-theme="koyu"] .panel:nth-child(even) .cass{
+  background:linear-gradient(160deg,var(--violet) 0%,var(--ny-berry2) 75%) !important;
+}
+html.ny-os[data-theme="koyu"] .panel:nth-child(3) .cass{
+  background:linear-gradient(160deg,var(--blue) 0%,var(--a2) 70%) !important;
+}
+html.ny-os[data-theme="koyu"] .c-label{
+  background:linear-gradient(180deg,rgba(10,15,28,.98) 0%,rgba(5,11,24,.95) 100%) !important;
+  color:var(--ny-ink-night) !important;
+}
+html.ny-os[data-theme="koyu"] .c-label .side{
+  background:var(--coral) !important;
+  color:#FFF6E0 !important;
+}
+html.ny-os[data-theme="koyu"] .c-label b{
+  color:var(--ny-ink-night) !important;
+}
+html.ny-os[data-theme="koyu"] .c-label small{
+  color:var(--a2) !important;
+}
+html.ny-os[data-theme="koyu"] .c-win{
+  background:rgba(10,15,28,.95) !important;
+  box-shadow:inset 0 2px 6px rgba(0,0,0,.7),inset 0 0 0 1px rgba(231,182,74,.4) !important;
+}
+html.ny-os[data-theme="koyu"] .c-win i{
+  background:radial-gradient(circle,var(--ny-ink-night) 0 26%,var(--coral) 28% 40%,var(--coral2) 42% 100%) !important;
+}
+html.ny-os[data-theme="koyu"] .panel p{
+  color:var(--muted) !important;
+}
+html.ny-os[data-theme="koyu"] .panel li{
+  color:var(--ink) !important;
+}
+html.ny-os[data-theme="koyu"] .panel li::before{
+  color:var(--coral2) !important;
+}
+
+/* ---------- OS takım kartları: şapka kişide değil, kartın üst kenarında ---------- */
+html.ny-os .tcard .tc-top{position:static}
+html.ny-os .tcard .tc-top::before{content:"";position:absolute;left:50%;top:-1.35rem;width:2.6rem;height:2.6rem;margin-left:-1.3rem;z-index:6;pointer-events:none;
+  background:var(--ny-hat) center/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(3,8,22,.5)) drop-shadow(0 1px 1px rgba(3,8,22,.35));
+  transform-origin:50% 88%;animation:nyHatSway 4.8s ease-in-out infinite}
+html.ny-os .tcard:nth-child(even) .tc-top::before{animation-direction:reverse;animation-duration:5.4s}
+html.ny-os .tcard:hover .tc-top::before{filter:drop-shadow(0 8px 10px rgba(3,8,22,.55)) drop-shadow(0 0 12px rgba(255,224,138,.5))}
+
+/* ---------- OS tepsi: yılbaşı müziği düğmesi (dış belgedeki çalıyı yönetir) ---------- */
+html.ny-os .tray .ny-os-music{position:relative;overflow:visible!important}
+html.ny-os .ny-os-music .ny-eq{position:absolute;right:.1rem;bottom:.12rem;display:inline-flex;align-items:flex-end;gap:1px;height:.5rem;pointer-events:none}
+html.ny-os .ny-os-music .ny-eq b{display:block;width:1.5px;height:100%;border-radius:1px;background:linear-gradient(180deg,#FFF0BE,#E7B64A 60%,#D93A57);transform-origin:50% 100%;transform:scaleY(.32);opacity:.5}
+html.ny-os .ny-os-music:not(.is-on) svg{opacity:.5}
+html.ny-os .tray .ny-os-music.is-on{color:#FFE08A!important;box-shadow:inset 0 0 0 1px rgba(231,182,74,.55),0 0 10px -2px rgba(231,182,74,.65)!important}
+html.ny-os .ny-os-music.is-on .ny-eq b{opacity:1;animation:nyEq .8s ease-in-out infinite alternate}
+html.ny-os .ny-os-music.is-on .ny-eq b:nth-child(2){animation-duration:.62s;animation-delay:-.2s}
+html.ny-os .ny-os-music.is-on .ny-eq b:nth-child(3){animation-duration:.95s;animation-delay:-.4s}
+@keyframes nyEq{0%{transform:scaleY(.26)}100%{transform:scaleY(1)}}
+html.ny-os .ny-os-music::after{content:attr(data-tip);position:absolute;right:-.3rem;bottom:calc(100% + .55rem);z-index:80;padding:.34rem .68rem;border-radius:999px;border:1px solid rgba(231,182,74,.55);background:rgba(5,11,24,.97);color:#FFE9B8;
+  font:700 .68rem/1 var(--f-ui,'Manrope',sans-serif);letter-spacing:.02em;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(5px);transition:opacity .25s,transform .3s,visibility .25s;box-shadow:0 12px 26px -12px rgba(0,0,0,.85)}
+html.ny-os .ny-os-music:hover::after,html.ny-os .ny-os-music:focus-visible::after{opacity:1;visibility:visible;transform:none}
+
+/* mobil ölçüler */
+@media (max-width:760px){
+  html.ny-os .wall-logo::before{top:-1.25rem;width:2.7rem;height:2.7rem;margin-left:-1.35rem}
+  html.ny-os .ny-os-music::after{display:none}
+}
+@media (max-width:40rem){
+  html.ny-os .start::before{left:.5rem;top:-.82rem;width:1.75rem;height:1.75rem}
+  html.ny-os .tcard .tc-top::before{top:-1.15rem;width:2.2rem;height:2.2rem;margin-left:-1.1rem}
+  html.ny-os .os-orb::before{top:-.9rem;width:1.8rem;height:1.8rem;margin-left:-.9rem}
+  html.ny-os .pl-logo::before{left:-.42rem;top:-1.28rem;width:1.7rem;height:1.7rem}
+}
+</style>
 </head>
 <body>
 <div class="boot" id="boot" role="presentation">
@@ -6566,6 +7771,91 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
     <div class="sp-logo"><span class="sp-mark"></span><div class="sp-name" lang="en">Andro<i>Media</i></div><div class="sp-os"><b>OS</b><span>2000</span></div></div>
     <div class="sp-bar"><i></i><i></i><i></i></div>
     <div class="sp-copy" lang="en">© AndroMedia · event media team</div>
+  </div>
+  <div class="ny-boot" aria-hidden="true">
+    <div class="ny-os-lights">
+      <svg class="ny-wire" viewBox="0 0 1440 60" preserveAspectRatio="none" fill="none"><path d="M-10 8 C 200 56 420 40 720 20 C 1000 4 1220 52 1450 12" stroke="rgba(255,233,168,.55)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+      <i class="ny-os-bl g" style="--x:5.48%;--y:40.94%;--dl:-0.15s"></i>
+      <i class="ny-os-bl b" style="--x:13.68%;--y:60.64%;--dl:-0.42s"></i>
+      <i class="ny-os-bl p" style="--x:22.31%;--y:65.83%;--dl:-0.69s"></i>
+      <i class="ny-os-bl i" style="--x:31.55%;--y:60.01%;--dl:-0.96s"></i>
+      <i class="ny-os-bl g" style="--x:41.56%;--y:46.67%;--dl:-1.23s"></i>
+      <i class="ny-os-bl b" style="--x:57.94%;--y:27.71%;--dl:-1.5s"></i>
+      <i class="ny-os-bl p" style="--x:67.55%;--y:32.20%;--dl:-1.77s"></i>
+      <i class="ny-os-bl i" style="--x:76.65%;--y:41.67%;--dl:-2.04s"></i>
+      <i class="ny-os-bl g" style="--x:85.42%;--y:47.25%;--dl:-2.31s"></i>
+      <i class="ny-os-bl b" style="--x:94.01%;--y:40.07%;--dl:-2.58s"></i>
+    </div>
+    <div class="ny-os-hang" style="--x:7%;--h:4.4rem;--s:2rem;--c:#D93A57;--c2:#7D0F25;--dl:-1.2s"><i></i><b></b></div>
+    <div class="ny-os-hang" style="--x:93%;--h:5.8rem;--s:1.7rem;--c:#E7B64A;--c2:#8A5B12;--dl:-2.6s"><i></i><b></b></div>
+    <div class="ny-os-hang" style="--x:14%;--h:2.6rem;--s:1.3rem;--c:#2E9C82;--c2:#0B4A3C;--dl:-.4s"><i></i><b></b></div>
+    <div class="ny-boot-disco"><i></i><b></b></div>
+    <svg class="ny-boot-scene" viewBox="0 0 1440 280" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g transform="translate(0,70)">
+  <defs>
+    <linearGradient id="nyFp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18876B"/><stop offset=".55" stop-color="#0B6B55"/><stop offset="1" stop-color="#063A30"/></linearGradient>
+    <linearGradient id="nyFp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E9C82"/><stop offset="1" stop-color="#083A31"/></linearGradient>
+    <linearGradient id="nyFg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0BE"/><stop offset=".45" stop-color="#E7B64A"/><stop offset="1" stop-color="#A06E1E"/></linearGradient>
+    <linearGradient id="nyFg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3C2"/><stop offset=".5" stop-color="#D93A57"/><stop offset="1" stop-color="#8C0F2A"/></linearGradient>
+    <linearGradient id="nyFg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3DB394"/><stop offset="1" stop-color="#0B5A47"/></linearGradient>
+    <linearGradient id="nyFsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F7FD"/><stop offset="1" stop-color="#BACAE2"/></linearGradient>
+    <radialGradient id="nyForn" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#FFE6A3"/><stop offset=".55" stop-color="#E7B64A"/><stop offset="1" stop-color="#9A6518"/></radialGradient>
+    <radialGradient id="nyForn2" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#FFC6D2"/><stop offset=".55" stop-color="#D93A57"/><stop offset="1" stop-color="#7D0F25"/></radialGradient>
+    <radialGradient id="nyFglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6A3" stop-opacity=".85"/><stop offset="1" stop-color="#FFE6A3" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="236" cy="74" r="62" fill="url(#nyFglow)" opacity=".7"/>
+  <circle cx="1196" cy="86" r="52" fill="url(#nyFglow)" opacity=".55"/>
+  <g fill="#FFE08A">
+    <path d="M360 58l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".9"/>
+    <path d="M612 42l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4z" opacity=".75"/>
+    <path d="M932 52l2.6 8 8 2.6-8 2.6-2.6 8-2.6-8-8-2.6 8-2.6z" opacity=".8"/>
+    <circle cx="480" cy="86" r="2" opacity=".8"/><circle cx="540" cy="66" r="1.6" opacity=".7"/><circle cx="700" cy="78" r="1.8" opacity=".75"/><circle cx="836" cy="66" r="1.6" opacity=".7"/><circle cx="1040" cy="80" r="2" opacity=".8"/><circle cx="1090" cy="52" r="1.5" opacity=".65"/><circle cx="1320" cy="60" r="1.8" opacity=".7"/><circle cx="170" cy="48" r="1.6" opacity=".65"/>
+  </g>
+  <path d="M0 132 C 220 92 420 122 660 132 C 900 142 1120 100 1440 118 L1440 210 L0 210Z" fill="#8FA6C9" opacity=".32"/>
+  <path d="M0 158 C 180 134 360 148 560 160 C 800 174 1020 134 1240 148 C 1330 153 1400 162 1440 168 L1440 210 L0 210Z" fill="url(#nyFsnow)" opacity=".96"/>
+  <g>
+    <rect x="146" y="168" width="8" height="24" rx="2" fill="#3A2A1A"/>
+    <path d="M150 58 L112 112 L188 112Z" fill="url(#nyFp)"/><path d="M150 86 L102 142 L198 142Z" fill="url(#nyFp)"/><path d="M150 116 L92 176 L208 176Z" fill="url(#nyFp)"/>
+    <path d="M150 58 L136 76 L150 70 L164 76Z" fill="#F6EFE0" opacity=".85"/><path d="M150 86 L130 110 L150 102 L170 110Z" fill="#F6EFE0" opacity=".8"/>
+    <rect x="228" y="178" width="6" height="18" rx="2" fill="#3A2A1A"/>
+    <path d="M231 92 L201 134 L261 134Z" fill="url(#nyFp2)"/><path d="M231 116 L193 162 L269 162Z" fill="url(#nyFp2)"/><path d="M231 142 L187 184 L275 184Z" fill="url(#nyFp2)"/>
+    <path d="M231 92 L219 107 L231 102 L243 107Z" fill="#F6EFE0" opacity=".8"/>
+  </g>
+  <g>
+    <rect x="1234" y="174" width="7" height="22" rx="2" fill="#3A2A1A"/>
+    <path d="M1238 76 L1204 122 L1272 122Z" fill="url(#nyFp2)"/><path d="M1238 100 L1196 154 L1280 154Z" fill="url(#nyFp2)"/><path d="M1238 130 L1188 184 L1288 184Z" fill="url(#nyFp2)"/>
+    <path d="M1238 76 L1226 92 L1238 86 L1250 92Z" fill="#F6EFE0" opacity=".82"/>
+    <rect x="1336" y="184" width="6" height="16" rx="2" fill="#3A2A1A"/>
+    <path d="M1339 118 L1313 154 L1365 154Z" fill="url(#nyFp)"/><path d="M1339 140 L1305 178 L1373 178Z" fill="url(#nyFp)"/>
+  </g>
+  <g>
+    <rect x="428" y="160" width="56" height="44" rx="4" fill="url(#nyFg1)"/>
+    <rect x="452" y="160" width="9" height="44" fill="#BE1B3E"/><rect x="428" y="177" width="56" height="8" fill="#BE1B3E"/>
+    <path d="M456 160 C 440 140 426 148 438 158 C 446 164 452 162 456 160Z" fill="#E7B64A"/><path d="M456 160 C 472 140 486 148 474 158 C 466 164 460 162 456 160Z" fill="#F2C566"/>
+    <rect x="492" y="174" width="40" height="32" rx="4" fill="url(#nyFg2)"/>
+    <rect x="508" y="174" width="8" height="32" fill="#FFE08A"/><rect x="492" y="188" width="40" height="6" fill="#FFE08A"/>
+    <path d="M512 174 C 500 158 490 164 499 172 C 505 176 509 175 512 174Z" fill="#FFB3C2"/><path d="M512 174 C 524 158 534 164 525 172 C 519 176 515 175 512 174Z" fill="#FF8FA3"/>
+    <rect x="474" y="144" width="32" height="26" rx="3" fill="url(#nyFg3)"/>
+    <rect x="486" y="144" width="7" height="26" fill="#FFE08A"/><rect x="474" y="155" width="32" height="6" fill="#FFE08A"/>
+  </g>
+  <g>
+    <rect x="1006" y="170" width="48" height="36" rx="4" fill="url(#nyFg2)"/>
+    <rect x="1026" y="170" width="8" height="36" fill="#FFE08A"/><rect x="1006" y="185" width="48" height="7" fill="#FFE08A"/>
+    <path d="M1030 170 C 1018 154 1008 160 1017 168 C 1023 172 1027 171 1030 170Z" fill="#FFB3C2"/><path d="M1030 170 C 1042 154 1052 160 1043 168 C 1037 172 1033 171 1030 170Z" fill="#FF8FA3"/>
+    <rect x="1052" y="180" width="34" height="26" rx="3" fill="url(#nyFg1)"/>
+    <rect x="1065" y="180" width="7" height="26" fill="#0B6B55"/><rect x="1052" y="191" width="34" height="5" fill="#0B6B55"/>
+  </g>
+  <g>
+    <line x1="650" y1="162" x2="650" y2="170" stroke="#E7B64A" stroke-width="2"/><rect x="644" y="156" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="650" cy="184" r="15" fill="url(#nyForn)"/><ellipse cx="644" cy="177" rx="4.5" ry="3" fill="#fff" opacity=".65" transform="rotate(-28 644 177)"/>
+    <line x1="688" y1="168" x2="688" y2="174" stroke="#E7B64A" stroke-width="2"/><rect x="682" y="162" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="688" cy="186" r="12" fill="url(#nyForn2)"/><ellipse cx="683" cy="180" rx="3.6" ry="2.4" fill="#fff" opacity=".65" transform="rotate(-28 683 180)"/>
+    <line x1="886" y1="166" x2="886" y2="174" stroke="#E7B64A" stroke-width="2"/><rect x="880" y="160" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="886" cy="187" r="13" fill="url(#nyForn)"/>
+    <line x1="790" y1="178" x2="790" y2="184" stroke="#E7B64A" stroke-width="2"/><rect x="784" y="172" width="12" height="7" rx="1.5" fill="#E7B64A"/>
+    <circle cx="790" cy="194" r="10" fill="url(#nyForn2)"/>
+  </g>
+  <path d="M0 192 C 260 176 520 190 780 198 C 1020 204 1240 186 1440 194 L1440 210 L0 210Z" fill="#F2EAD8" opacity=".9"/>
+</g></svg>
   </div>
 </div>
 <div class="progress" aria-hidden="true"></div>
@@ -6594,13 +7884,138 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
 </defs></svg>
 <div class="desk" id="desk">
   <div class="wall" aria-hidden="true">
+    <div class="ny-osart" aria-hidden="true">
+      <svg class="ny-art ny-art-holo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="nyHsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#030818"/><stop offset=".42" stop-color="#0A1C40"/><stop offset=".78" stop-color="#173666"/><stop offset="1" stop-color="#0C2148"/></linearGradient>
+          <linearGradient id="nyHaur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2E9C82" stop-opacity="0"/><stop offset=".3" stop-color="#3DB394" stop-opacity=".85"/><stop offset=".62" stop-color="#E7B64A" stop-opacity=".65"/><stop offset=".85" stop-color="#BE1B3E" stop-opacity=".45"/><stop offset="1" stop-color="#BE1B3E" stop-opacity="0"/></linearGradient>
+          <radialGradient id="nyHmoon" cx=".38" cy=".32" r=".78"><stop offset="0" stop-color="#FFFBE8"/><stop offset=".5" stop-color="#FFE6A3"/><stop offset=".85" stop-color="#E7B64A"/><stop offset="1" stop-color="#B9822A"/></radialGradient>
+          <radialGradient id="nyHglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE08A" stop-opacity=".7"/><stop offset=".45" stop-color="#E7B64A" stop-opacity=".25"/><stop offset="1" stop-color="#E7B64A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="nyHhill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DFEAF9"/><stop offset="1" stop-color="#7F98C4"/></linearGradient>
+          <linearGradient id="nyHpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12305C"/><stop offset="1" stop-color="#050D20"/></linearGradient>
+          <filter id="nyHblur" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="24"/></filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#nyHsky)"/>
+        <g fill="#fff"><circle cx="90" cy="70" r="2.2"/><circle cx="230" cy="140" r="1.6"/><circle cx="360" cy="60" r="2"/><circle cx="470" cy="190" r="1.4"/><circle cx="610" cy="90" r="2.4"/><circle cx="740" cy="150" r="1.5"/><circle cx="850" cy="60" r="2"/><circle cx="1220" cy="110" r="2.2"/><circle cx="1340" cy="220" r="1.6"/><circle cx="1400" cy="80" r="1.8"/><circle cx="60" cy="280" r="1.5"/><circle cx="520" cy="300" r="1.3"/><circle cx="180" cy="210" r="1.2"/><circle cx="980" cy="300" r="1.5"/><circle cx="1290" cy="380" r="1.3"/></g>
+        <g fill="#FFE6A3"><circle cx="150" cy="120" r="1.8"/><circle cx="410" cy="140" r="1.6"/><circle cx="690" cy="50" r="2"/><circle cx="930" cy="120" r="1.7"/><circle cx="1130" cy="340" r="1.5"/><circle cx="1370" cy="300" r="1.9"/><circle cx="300" cy="260" r="1.4"/><circle cx="800" cy="240" r="1.4"/></g>
+        <g filter="url(#nyHblur)" opacity=".55">
+          <path d="M-60 250 C 260 120 520 330 860 210 C 1100 130 1320 240 1500 180 L1500 300 C 1280 330 1080 250 880 330 C 560 450 280 270 -60 390Z" fill="url(#nyHaur)"/>
+          <path d="M-60 370 C 260 280 560 450 900 320 C 1140 240 1340 330 1500 300 L1500 380 C 1300 400 1120 350 900 430 C 580 540 300 420 -60 480Z" fill="url(#nyHaur)" opacity=".6"/>
+        </g>
+        <circle cx="1036" cy="196" r="200" fill="url(#nyHglow)"/>
+        <circle cx="1036" cy="196" r="74" fill="url(#nyHmoon)"/>
+        <g fill="#D9AE5E" opacity=".32"><circle cx="1010" cy="172" r="13"/><circle cx="1058" cy="214" r="9"/><circle cx="1062" cy="170" r="6"/><circle cx="1018" cy="224" r="7"/></g>
+        <path d="M0 664 C 220 606 430 646 650 676 C 890 708 1110 624 1440 652 L1440 900 L0 900Z" fill="#102A54" opacity=".9"/>
+        <g fill="url(#nyHpine)">
+          <path d="M120 520 L74 640 L166 640Z"/><path d="M120 584 L60 720 L180 720Z"/><path d="M120 662 L48 790 L192 790Z"/>
+          <path d="M250 580 L212 680 L288 680Z"/><path d="M250 630 L198 744 L302 744Z"/><path d="M250 696 L188 806 L312 806Z"/>
+          <path d="M470 610 L438 690 L502 690Z"/><path d="M470 652 L426 750 L514 750Z"/><path d="M470 704 L418 800 L522 800Z"/>
+          <path d="M1160 560 L1122 660 L1198 660Z"/><path d="M1160 612 L1108 726 L1212 726Z"/><path d="M1160 678 L1098 796 L1222 796Z"/>
+          <path d="M1310 610 L1280 696 L1340 696Z"/><path d="M1310 658 L1268 756 L1352 756Z"/><path d="M1310 712 L1260 806 L1360 806Z"/>
+          <path d="M1386 650 L1358 724 L1414 724Z"/><path d="M1386 694 L1348 780 L1424 780Z"/><path d="M1386 742 L1340 820 L1432 820Z"/>
+        </g>
+        <g fill="#EAF2FC" opacity=".8">
+          <path d="M120 520 L104 552 L120 542 L136 552Z"/><path d="M120 584 L100 616 L120 608 L140 616Z"/><path d="M470 610 L456 634 L470 626 L484 634Z"/><path d="M1160 560 L1144 594 L1160 584 L1176 594Z"/><path d="M1160 612 L1138 648 L1160 638 L1182 648Z"/><path d="M1310 610 L1296 634 L1310 626 L1324 634Z"/>
+        </g>
+        <path d="M0 762 C 240 714 500 752 760 774 C 1020 796 1240 734 1440 758 L1440 900 L0 900Z" fill="url(#nyHhill)" opacity=".95"/>
+        <path d="M0 764 C 240 716 500 754 760 776 C 1020 798 1240 736 1440 760" fill="none" stroke="#FFF" stroke-width="4" opacity=".55"/>
+        <path d="M0 832 C 300 800 600 828 900 842 C 1140 852 1300 822 1440 834 L1440 900 L0 900Z" fill="#F1F6FE"/>
+        <g fill="#FFE08A"><path d="M560 130l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M1280 150l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/><path d="M80 180l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".75"/><path d="M900 100l2.6 8 8 2.6-8 2.6-2.6 8-2.6-8-8-2.6 8-2.6z" opacity=".8"/></g>
+        <g fill="#E7B64A" opacity=".55"><circle cx="340" cy="470" r="5"/><circle cx="1030" cy="520" r="4"/><circle cx="760" cy="430" r="3.5"/><circle cx="1380" cy="520" r="4.5"/><circle cx="640" cy="540" r="3"/></g>
+      </svg>
+
+      <svg class="ny-art ny-art-sunset" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="nySsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160A24"/><stop offset=".3" stop-color="#3E1236"/><stop offset=".55" stop-color="#8A2444"/><stop offset=".76" stop-color="#D0573F"/><stop offset=".92" stop-color="#F2A24E"/><stop offset="1" stop-color="#F7C772"/></linearGradient>
+          <linearGradient id="nyShill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A203F"/><stop offset="1" stop-color="#2A0D28"/></linearGradient>
+          <linearGradient id="nyShill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6C98A"/><stop offset="1" stop-color="#8C3A52"/></linearGradient>
+          <linearGradient id="nySpine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1238"/><stop offset="1" stop-color="#130718"/></linearGradient>
+          <radialGradient id="nySglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFE6A3" stop-opacity=".75"/><stop offset=".5" stop-color="#FFB35C" stop-opacity=".28"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient>
+          <linearGradient id="nyScloud" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9B7A" stop-opacity="0"/><stop offset=".5" stop-color="#FFC98A" stop-opacity=".75"/><stop offset="1" stop-color="#FF8A6A" stop-opacity="0"/></linearGradient>
+          <filter id="nySblur" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="18"/></filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#nySsky)"/>
+        <g fill="#FFE6C0"><circle cx="80" cy="60" r="2"/><circle cx="250" cy="110" r="1.6"/><circle cx="420" cy="50" r="2.2"/><circle cx="600" cy="150" r="1.4"/><circle cx="780" cy="70" r="1.8"/><circle cx="940" cy="130" r="1.5"/><circle cx="1140" cy="60" r="2.2"/><circle cx="1300" cy="140" r="1.7"/><circle cx="1400" cy="56" r="1.5"/><circle cx="160" cy="190" r="1.4"/><circle cx="520" cy="230" r="1.3"/><circle cx="1000" cy="210" r="1.4"/></g>
+        <circle cx="979" cy="198" r="330" fill="url(#nySglow)"/>
+        <g filter="url(#nySblur)" opacity=".8">
+          <ellipse cx="330" cy="230" rx="250" ry="24" fill="url(#nyScloud)"/>
+          <ellipse cx="1130" cy="170" rx="270" ry="20" fill="url(#nyScloud)"/>
+          <ellipse cx="640" cy="330" rx="300" ry="20" fill="url(#nyScloud)" opacity=".7"/>
+          <ellipse cx="180" cy="400" rx="220" ry="18" fill="url(#nyScloud)" opacity=".6"/>
+          <ellipse cx="1240" cy="390" rx="240" ry="18" fill="url(#nyScloud)" opacity=".6"/>
+        </g>
+        <path d="M0 610 C 240 560 460 600 700 630 C 920 656 1180 590 1440 616 L1440 900 L0 900Z" fill="url(#nyShill)" opacity=".92"/>
+        <g fill="url(#nySpine)">
+          <path d="M110 500 L66 610 L154 610Z"/><path d="M110 558 L52 690 L168 690Z"/><path d="M110 634 L40 776 L180 776Z"/>
+          <path d="M236 560 L200 650 L272 650Z"/><path d="M236 606 L186 714 L286 714Z"/><path d="M236 672 L176 780 L296 780Z"/>
+          <path d="M1280 548 L1242 644 L1318 644Z"/><path d="M1280 598 L1226 712 L1334 712Z"/><path d="M1280 666 L1214 780 L1346 780Z"/>
+          <path d="M1392 600 L1362 680 L1422 680Z"/><path d="M1392 646 L1348 742 L1436 742Z"/><path d="M1392 702 L1338 794 L1440 794Z"/>
+        </g>
+        <g fill="#FFD9A0" opacity=".7">
+          <path d="M110 500 L96 528 L110 520 L124 528Z"/><path d="M110 558 L92 588 L110 580 L128 588Z"/><path d="M1280 548 L1266 574 L1280 566 L1294 574Z"/><path d="M1280 598 L1260 630 L1280 622 L1300 630Z"/><path d="M236 560 L224 582 L236 575 L248 582Z"/><path d="M1392 600 L1380 622 L1392 615 L1404 622Z"/>
+        </g>
+        <path d="M0 724 C 260 676 520 716 780 740 C 1020 762 1240 706 1440 724 L1440 900 L0 900Z" fill="url(#nyShill2)" opacity=".9"/>
+        <path d="M0 726 C 260 678 520 718 780 742 C 1020 764 1240 708 1440 726" fill="none" stroke="#FFF3D6" stroke-width="4" opacity=".6"/>
+        <path d="M0 812 C 300 782 600 808 900 824 C 1140 836 1300 806 1440 818 L1440 900 L0 900Z" fill="#FBE3C0" opacity=".92"/>
+        <g fill="#FFE08A"><path d="M420 110l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M760 240l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/><path d="M120 100l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".75"/><path d="M1350 260l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/></g>
+        <g fill="none" stroke="#3A1238" stroke-width="3" stroke-linecap="round" opacity=".75"><path d="M690 160q10-10 20 0q10-10 20 0"/><path d="M760 130q8-8 16 0q8-8 16 0"/><path d="M660 190q7-7 14 0q7-7 14 0"/></g>
+        <g fill="#FFD978" opacity=".5"><circle cx="330" cy="500" r="5"/><circle cx="1040" cy="560" r="4"/><circle cx="1390" cy="480" r="4"/><circle cx="620" cy="600" r="3"/></g>
+      </svg>
+
+      <svg class="ny-art ny-art-aero" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="nyAsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05161F"/><stop offset=".38" stop-color="#0B303C"/><stop offset=".7" stop-color="#15594F"/><stop offset="1" stop-color="#2E8B76"/></linearGradient>
+          <linearGradient id="nyAaur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3DB394" stop-opacity="0"/><stop offset=".35" stop-color="#6EE6C4" stop-opacity=".8"/><stop offset=".65" stop-color="#E7B64A" stop-opacity=".6"/><stop offset="1" stop-color="#3DB394" stop-opacity="0"/></linearGradient>
+          <linearGradient id="nyApine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E8A6E"/><stop offset="1" stop-color="#063229"/></linearGradient>
+          <linearGradient id="nyApine2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E5A48"/><stop offset="1" stop-color="#04211B"/></linearGradient>
+          <linearGradient id="nyAhill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F8F3"/><stop offset="1" stop-color="#8FC9BC"/></linearGradient>
+          <filter id="nyAblur" x="-20%" y="-40%" width="140%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#nyAsky)"/>
+        <g fill="#fff"><circle cx="70" cy="80" r="2"/><circle cx="210" cy="60" r="1.6"/><circle cx="380" cy="130" r="2.2"/><circle cx="540" cy="70" r="1.5"/><circle cx="700" cy="140" r="1.8"/><circle cx="880" cy="60" r="2.2"/><circle cx="1040" cy="120" r="1.5"/><circle cx="1220" cy="76" r="2"/><circle cx="1360" cy="150" r="1.7"/><circle cx="140" cy="200" r="1.4"/><circle cx="460" cy="220" r="1.3"/><circle cx="960" cy="200" r="1.4"/><circle cx="1300" cy="240" r="1.3"/></g>
+        <g fill="#FFE6A3"><circle cx="280" cy="160" r="1.8"/><circle cx="620" cy="46" r="1.7"/><circle cx="800" cy="190" r="1.5"/><circle cx="1140" cy="200" r="1.8"/><circle cx="1420" cy="90" r="1.5"/><circle cx="60" cy="300" r="1.4"/></g>
+        <g filter="url(#nyAblur)" opacity=".6">
+          <path d="M-60 240 C 280 100 540 300 880 180 C 1120 100 1340 220 1500 160 L1500 280 C 1280 310 1080 230 880 310 C 560 430 280 260 -60 370Z" fill="url(#nyAaur)"/>
+          <path d="M-60 380 C 280 280 580 460 920 330 C 1160 250 1360 340 1500 310 L1500 390 C 1300 410 1120 360 920 440 C 600 550 300 440 -60 490Z" fill="url(#nyAaur)" opacity=".6"/>
+        </g>
+        <path d="M0 640 C 220 600 440 630 660 660 C 900 692 1140 620 1440 648 L1440 900 L0 900Z" fill="#0E4A40"/>
+        <g fill="url(#nyApine2)">
+          <path d="M120 470 L78 590 L162 590Z"/><path d="M120 530 L66 668 L174 668Z"/><path d="M120 608 L54 744 L186 744Z"/>
+          <path d="M300 520 L264 620 L336 620Z"/><path d="M300 568 L252 684 L348 684Z"/><path d="M300 634 L240 752 L360 752Z"/>
+          <path d="M520 560 L488 646 L552 646Z"/><path d="M520 600 L476 706 L564 706Z"/><path d="M520 660 L466 766 L574 766Z"/>
+          <path d="M1110 530 L1074 626 L1146 626Z"/><path d="M1110 578 L1062 692 L1158 692Z"/><path d="M1110 642 L1050 760 L1170 760Z"/>
+          <path d="M1280 570 L1248 652 L1312 652Z"/><path d="M1280 612 L1236 714 L1324 714Z"/><path d="M1280 670 L1226 772 L1334 772Z"/>
+          <path d="M1396 610 L1366 686 L1426 686Z"/><path d="M1396 650 L1352 746 L1440 746Z"/><path d="M1396 704 L1342 792 L1440 792Z"/>
+        </g>
+        <g fill="url(#nyApine)">
+          <path d="M208 590 L176 676 L240 676Z"/><path d="M208 632 L164 734 L252 734Z"/><path d="M208 690 L156 790 L260 790Z"/>
+          <path d="M980 590 L950 670 L1010 670Z"/><path d="M980 630 L940 726 L1020 726Z"/><path d="M980 684 L930 780 L1030 780Z"/>
+          <path d="M402 640 L376 704 L428 704Z"/><path d="M402 674 L366 752 L438 752Z"/><path d="M402 718 L358 796 L446 796Z"/>
+        </g>
+        <g fill="#EAF9F4" opacity=".82">
+          <path d="M120 470 L104 502 L120 492 L136 502Z"/><path d="M120 530 L100 562 L120 554 L140 562Z"/><path d="M300 520 L286 544 L300 536 L314 544Z"/><path d="M300 568 L280 598 L300 590 L320 598Z"/><path d="M520 560 L508 582 L520 575 L532 582Z"/><path d="M1110 530 L1096 554 L1110 546 L1124 554Z"/><path d="M1110 578 L1090 608 L1110 600 L1130 608Z"/><path d="M1280 570 L1266 594 L1280 586 L1294 594Z"/><path d="M208 590 L196 612 L208 604 L220 612Z"/><path d="M980 590 L968 612 L980 604 L992 612Z"/><path d="M402 640 L392 660 L402 654 L412 660Z"/><path d="M1396 610 L1384 630 L1396 624 L1408 630Z"/>
+        </g>
+        <path d="M0 748 C 260 702 520 738 780 760 C 1020 780 1240 720 1440 744 L1440 900 L0 900Z" fill="url(#nyAhill)" opacity=".95"/>
+        <path d="M0 750 C 260 704 520 740 780 762 C 1020 782 1240 722 1440 746" fill="none" stroke="#FFF" stroke-width="4" opacity=".65"/>
+        <path d="M0 826 C 300 796 600 822 900 838 C 1140 850 1300 820 1440 832 L1440 900 L0 900Z" fill="#F1FBF8"/>
+        <g fill="#FFE08A"><path d="M430 100l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M1240 120l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" opacity=".8"/><path d="M90 140l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" opacity=".75"/><path d="M900 90l2.6 8 8 2.6-8 2.6-2.6 8-2.6-8-8-2.6 8-2.6z" opacity=".8"/></g>
+        <g fill="#FFD978" opacity=".6"><circle cx="640" cy="560" r="5"/><circle cx="880" cy="630" r="4"/><circle cx="140" cy="600" r="4"/><circle cx="1330" cy="640" r="4"/><circle cx="740" cy="470" r="3"/></g>
+      </svg>
+    </div>
     <svg class="deco bf" style="--s:3.4rem;left:62%;top:14%;--dl:-1s" fill="url(#gCoral)"><use href="#bfly"/></svg>
     <svg class="deco bf b2" style="--s:2.4rem;left:86%;top:46%;--dl:-2.4s" fill="url(#gChrome)"><use href="#bfly"/></svg>
     <svg class="deco hr" style="--s:1.8rem;left:40%;top:8%" fill="url(#gCoral)"><use href="#hrt"/></svg>
     <svg class="deco fl" style="--s:2.6rem;left:74%;top:70%" fill="#fff"><use href="#dsy"/></svg>
     <svg class="star" style="--s:3rem;left:30%;top:30%" fill="url(#gChrome)"><use href="#st4"/></svg>
     <svg class="star t2" style="--s:2rem;left:92%;top:12%" fill="url(#gCoral)"><use href="#st4"/></svg>
-    <div class="wall-logo"><span class="wl-mark"></span><div class="ft-big" id="ftBig" lang="en">AndroMedia</div><p class="wl-sub">etkinlik medya ekibi · OS 2000</p></div>
+    <div class="wall-logo"><span class="wl-mark"></span><div class="ft-big" id="ftBig" lang="en">AndroMedia</div><p class="wl-sub">etkinlik medya ekibi · OS 2000</p>
+      <div class="ny-wl-cd" data-ny-cd role="timer" aria-label="Yeni yıla geri sayım">
+        <span class="ny-wl-k"><svg class="ny-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>Yılbaşı özel</span>
+        <span class="ny-wl-yr"><span class="ny-year">2027</span></span>
+        <span class="ny-wl-t"><b data-u="d">000</b><small>gün</small><i>·</i><b data-u="h">00</b><small>saat</small><i>·</i><b data-u="m">00</b><small>dk</small><i>·</i><b data-u="s">00</b><small>sn</small></span>
+        <span class="ny-wl-z"><b>Mutlu Yıllar!</b><span class="ny-year">2027</span></span>
+      </div>
+    </div>
   </div>
   <div class="mstatus" aria-hidden="true"><b class="clock">--:--</b><span>AndroNet</span><span class="m-bat"><i></i></span></div>
   <nav class="icons" aria-label="Masaüstü"><button class="dicon" type="button" data-open="hero"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="38" rx="5" fill="url(#iMetal)" stroke="#0E3A3A" stroke-width="2"/><rect x="11" y="13" width="42" height="27" rx="2" fill="url(#iScreen)"/><path d="M32 18c.6 6 2.4 7.8 8 8.4-5.6.6-7.4 2.4-8 8.4-.6-6-2.4-7.8-8-8.4 5.6-.6 7.4-2.4 8-8.4z" fill="#fff"/><path d="M22 46h20l3 8H19z" fill="url(#iMetal)" stroke="#0E3A3A" stroke-width="2"/><rect x="14" y="54" width="36" height="5" rx="2" fill="url(#iMetal)" stroke="#0E3A3A" stroke-width="2"/></svg></span><span class="di-l">Hoş geldin!</span></button><button class="dicon" type="button" data-widget><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="url(#iHolo)" stroke="#0E3A3A" stroke-width="2"/><path d="M32 5a27 27 0 0 1 23 13L32 32z" fill="#fff" opacity=".55"/><path d="M32 59A27 27 0 0 1 9 46l23-14z" fill="#FC7189" opacity=".35"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#0E3A3A" stroke-width="2"/><circle cx="32" cy="32" r="3.5" fill="#0E3A3A"/></svg></span><span class="di-l">AndroCD</span></button><button class="dicon" type="button" data-open="hakkimizda"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="12" width="54" height="40" rx="6" fill="#fff" stroke="#0E3A3A" stroke-width="2"/><rect x="5" y="12" width="54" height="11" rx="6" fill="url(#iCoral)"/><rect x="5" y="18" width="54" height="5" fill="url(#iCoral)"/><circle cx="21" cy="35" r="7" fill="url(#iTeal)"/><path d="M11 48c1.5-6 5.5-8 10-8s8.5 2 10 8" fill="url(#iTeal)"/><rect x="35" y="30" width="18" height="3.5" rx="1.7" fill="#83CBEB"/><rect x="35" y="37" width="14" height="3.5" rx="1.7" fill="#FC7189"/><rect x="35" y="44" width="16" height="3.5" rx="1.7" fill="#83CBEB"/></svg></span><span class="di-l">Biz kimiz?</span></button><button class="dicon" type="button" data-open="hizmetler"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M5 16a4 4 0 0 1 4-4h16l5 6h25a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="url(#iGold)" stroke="#8A5A00" stroke-width="2"/><path d="M5 24h54v26a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="url(#iGold2)" stroke="#8A5A00" stroke-width="2"/><path d="M32 28c.7 6 2.6 8 8.5 8.6-5.9.6-7.8 2.6-8.5 8.6-.7-6-2.6-8-8.5-8.6 5.9-.6 7.8-2.6 8.5-8.6z" fill="#EF2953" stroke="#fff" stroke-width="1.5"/></svg></span><span class="di-l">Hizmetler</span></button><button class="dicon" type="button" data-open="etkinlikler"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="13" width="56" height="38" rx="5" fill="url(#iCoral)" stroke="#5A0F22" stroke-width="2"/><rect x="10" y="18" width="44" height="16" rx="3" fill="#F7F4EC"/><rect x="18" y="23" width="28" height="7" rx="3.5" fill="#0E1414"/><circle cx="23" cy="26.5" r="2.4" fill="#fff"/><circle cx="41" cy="26.5" r="2.4" fill="#fff"/><path d="M16 51l4-9h24l4 9" fill="#B5163C" stroke="#5A0F22" stroke-width="2"/><rect x="12" y="19.5" width="16" height="2" fill="#46A5B3"/></svg></span><span class="di-l">Etkinlikler</span></button><button class="dicon" type="button" data-open="galeri"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="6" width="40" height="46" rx="2" fill="#fff" stroke="#0E3A3A" stroke-width="2" transform="rotate(10 34 29)"/><rect x="8" y="12" width="40" height="46" rx="2" fill="#fff" stroke="#0E3A3A" stroke-width="2" transform="rotate(-6 28 35)"/><g transform="rotate(-6 28 35)"><rect x="12" y="16" width="32" height="28" fill="url(#iScreen)"/><circle cx="35" cy="24" r="4" fill="#FFE34D"/><path d="M12 44l10-12 8 8 5-5 9 9z" fill="#067D7A"/></g></svg></span><span class="di-l">Galeri</span></button><button class="dicon" type="button" data-open="surec"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="4" y="22" width="56" height="34" rx="3" fill="#1A2424" stroke="#000" stroke-width="2"/><path d="M4 22l52-12 3 9-52 12z" fill="#fff" stroke="#000" stroke-width="2"/><path d="M12 19l6 9M24 16l6 9M36 13l6 9M48 10l6 9" stroke="#EF2953" stroke-width="5"/><rect x="10" y="30" width="44" height="20" rx="2" fill="url(#iScreen)"/><path d="M28 34v12l10-6z" fill="#fff"/></svg></span><span class="di-l">Süreç</span></button><button class="dicon" type="button" data-open="uyeler"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="22" cy="22" r="9" fill="url(#iTeal)" stroke="#0E3A3A" stroke-width="2"/><path d="M5 52c1-10 8-15 17-15s16 5 17 15z" fill="url(#iTeal)" stroke="#0E3A3A" stroke-width="2"/><circle cx="43" cy="24" r="8" fill="url(#iCoral)" stroke="#5A0F22" stroke-width="2"/><path d="M28 54c1-9 7-13 15-13s14 4 15 13z" fill="url(#iCoral)" stroke="#5A0F22" stroke-width="2"/></svg></span><span class="di-l">Ekip</span></button><button class="dicon" type="button" data-open="referanslar"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 8h28v18a14 14 0 0 1-28 0z" fill="#fff" stroke="#0E3A3A" stroke-width="2"/><path d="M13 18h5M23 18h5M14 29c3 3 9 3 12 0" stroke="#0E3A3A" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M30 24h28v18a14 14 0 0 1-28 0z" fill="url(#iCoral)" stroke="#5A0F22" stroke-width="2"/><path d="M37 34h5M47 34h5M38 48c3-3 9-3 12 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span class="di-l">İş birliklerimiz</span></button><button class="dicon" type="button" data-open="sss"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M12 6h32l10 10v42H12z" fill="#FFF7B8" stroke="#8A6A00" stroke-width="2"/><path d="M44 6v10h10" fill="#FFE34D" stroke="#8A6A00" stroke-width="2"/><path d="M18 26h28M18 34h28M18 42h20" stroke="#83CBEB" stroke-width="2"/><circle cx="46" cy="46" r="11" fill="url(#iCoral)" stroke="#fff" stroke-width="2"/><text x="46" y="51" font-size="14" text-anchor="middle" fill="#fff" font-family="Arial Black,Arial" font-weight="900">?</text></svg></span><span class="di-l">SSS</span></button><button class="dicon" type="button" data-open="iletisim"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="5" y="14" width="54" height="38" rx="5" fill="#fff" stroke="#0E3A3A" stroke-width="2"/><path d="M6 17l26 20 26-20" fill="none" stroke="#0E3A3A" stroke-width="2"/><path d="M6 50l19-17M58 50L39 33" stroke="#0E3A3A" stroke-width="2"/><path d="M48 4c4 0 7 3 7 6 0 6-7 9-12 13-5-4-12-7-12-13 0-3 3-6 7-6 2.5 0 4 1.3 5 3 1-1.7 2.5-3 5-3z" fill="url(#iCoral)" stroke="#fff" stroke-width="1.5"/></svg></span><span class="di-l">İletişim</span></button><button class="dicon" type="button" data-open="basvur"><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M23 16v-5a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v5" fill="none" stroke="#0E3A3A" stroke-width="3"/><rect x="5" y="16" width="54" height="38" rx="5" fill="url(#iTeal)" stroke="#0E3A3A" stroke-width="2"/><path d="M5 30h54" stroke="#0E3A3A" stroke-width="2"/><rect x="27" y="26" width="10" height="9" rx="2" fill="#FFE34D" stroke="#0E3A3A" stroke-width="2"/><path d="M10 20h30" stroke="#fff" stroke-width="3" opacity=".6" stroke-linecap="round"/></svg></span><span class="di-l">Ekibe katıl</span></button><button class="dicon" type="button" data-ai><span class="di-ic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="10" y="16" width="44" height="36" rx="12" fill="url(#iMetal)" stroke="#0E3A3A" stroke-width="2"/><rect x="16" y="24" width="32" height="18" rx="9" fill="#0A2928"/><circle cx="25" cy="33" r="4" fill="#83CBEB"/><circle cx="39" cy="33" r="4" fill="#FC7189"/><path d="M32 4v12" stroke="#0E3A3A" stroke-width="2.5"/><path d="M32 1c.5 3.6 1.4 4.5 5 5-3.6.5-4.5 1.4-5 5-.5-3.6-1.4-4.5-5-5 3.6-.5 4.5-1.4 5-5z" fill="#EF2953"/><path d="M6 30v10M58 30v10" stroke="#0E3A3A" stroke-width="4" stroke-linecap="round"/></svg></span><span class="di-l">Androzeka</span></button></nav>
@@ -6641,6 +8056,23 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
       <div class="hero-cta reveal" style="--d:.24s">
         <a class="btn primary" href="#iletisim">Bizi etkinliğe çağır <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn" href="#hizmetler">Hizmetlerimizi gör</a>
+      </div>
+      <div class="ny-cd ny-ocd" data-ny-cd role="timer" aria-label="Yeni yıla geri sayım">
+        <div class="ny-cd-head">
+          <span class="ny-cd-k"><svg class="ny-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>Yılbaşı özel</span>
+          <span class="ny-cd-year"><span class="ny-year">2027</span></span>
+        </div>
+        <div class="ny-cd-time">
+          <span class="ny-cd-u"><b data-u="d">000</b><small>gün</small></span>
+          <span class="ny-cd-u"><b data-u="h">00</b><small>saat</small></span>
+          <span class="ny-cd-u"><b data-u="m">00</b><small>dk</small></span>
+          <span class="ny-cd-u"><b data-u="s">00</b><small>sn</small></span>
+        </div>
+        <div class="ny-cd-msg">
+          <svg class="ny-spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1c.7 6 2.6 8.6 11 11-8.4 2.4-10.3 5-11 11-.7-6-2.6-8.6-11-11 8.4-2.4 10.3-5 11-11z"/></svg>
+          <b>Mutlu Yıllar!</b>
+          <span class="ny-msg-2"><span class="ny-year">2027</span> · <span>Yeni yılın kutlu olsun!</span></span>
+        </div>
       </div>
     </div>
     <div class="ticker" aria-hidden="true"><div class="tk-track"><span>★ ANDROMEDIA’ya hoş geldin! ★ MUN · Çalıştay · Konser · Zirve · Gala ★ Şarkını CD’den seç ★ Fotoğraf · Video · Kurgu · Canlı Paylaşım ★ Bizi etkinliğine çağır ★ </span><span>★ ANDROMEDIA’ya hoş geldin! ★ MUN · Çalıştay · Konser · Zirve · Gala ★ Şarkını CD’den seç ★ Fotoğraf · Video · Kurgu · Canlı Paylaşım ★ Bizi etkinliğine çağır ★ </span></div></div>
@@ -7133,6 +8565,7 @@ html[data-theme="koyu"] .os-orb{box-shadow:inset 0 2px 1px rgba(255,255,255,.6),
   <div class="tasks" id="tasks" role="toolbar" aria-label="Açık pencereler"></div>
   <div class="tray">
     <button class="search-btn" type="button" aria-label="Sitede ara" aria-haspopup="dialog" aria-controls="sx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span class="s-txt">Ara</span><kbd aria-hidden="true">/</kbd></button>
+    <button class="icon-btn ny-os-music" type="button" data-ny-os-mus aria-label="Yılbaşı müziğini çal" data-tip="Yılbaşı müziğini çal" title="Yılbaşı müziğini çal" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg><span class="ny-eq" aria-hidden="true"><b></b><b></b><b></b></span></button>
     <button type="button" class="os-orb back" data-classic title="Klasik siteye dön" aria-label="Klasik siteye dön"><span class="oo-ring" aria-hidden="true"></span><span class="oo-logo" aria-hidden="true"></span></button>
     <button class="icon-btn theme-btn mode-btn" type="button" aria-label="Koyu moda geç" title="Açık / koyu mod"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></button>
     <b class="clock tclock">--:--</b>
@@ -7950,7 +9383,7 @@ var DRIVE_API_KEY = (function(){try{return parent!==window&&parent.DRIVE_API_KEY
       'Şarkı ya da sanatçı ara…':'Search a song or artist…','Şarkı ara':'Search songs','AndroMedia profili':'AndroMedia profile','Albüm filtresi':'Album filter','Alt menü':'Footer menu','Yukarı çık':'Back to top',
       'Androzeka medya asistanını aç':'Open Androzeka media assistant','Androzeka’ya sor':'Ask Androzeka','Hizmet, etkinlik, albüm, soru ara…':'Search services, events, albums, questions…',
       'Aramayı kapat':'Close search','Arama sonuçları':'Search results','İletişim seçeneklerini aç':'Open contact options','İletişim seçenekleri':'Contact options','Şikayet ve öneri kutusu':'Feedback box','Kutuyu kapat':'Close box',
-      'Dil: English':'Language: English','Dil: Türkçe':'Language: Turkish'
+      'Yılbaşı özel':'New Year special','Yeni yıla geri sayım':'Countdown to the New Year','gün':'days','saat':'hrs','dk':'min','sn':'sec','Mutlu Yıllar!':'Happy New Year!','Yeni yılın kutlu olsun!':'Wishing you a happy new year!','Yeni yılınız kutlu olsun!':'Wishing you a happy new year!','Yeni yıl, yeni anılar — kaydı bizde.':'A new year, new memories — the footage is ours.','Çalıyor':'Playing','Duraklatıldı':'Paused','Last Christmas çalıyor · durdurmak için tıkla':'Last Christmas is playing · click to pause','Last Christmas duraklatıldı · çalmak için tıkla':'Last Christmas is paused · click to play','Yılbaşı müziğini duraklat':'Pause New Year music','Yılbaşı müziğini çal':'Play New Year music','Dil: English':'Language: English','Dil: Türkçe':'Language: Turkish'
     };
     var RX=[
       [/^EKİP KARTI · (\d+)$/,'TEAM CARD · $1'],[/^PARÇA (\d+)$/,'TRACK $1'],[/^KARE (\d+A)$/,'FRAME $1'],
@@ -9956,6 +11389,315 @@ html[data-theme="koyu"] .choice-block .opt.pkg-card::before{background:linear-gr
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
   })();
 <\/script>
+<script>
+/* ===================================================================
+   AndroMedia · Yılbaşı katmanı: yılbaşı geri sayımı + kar taneleri
+   Klasik sayfada ve OS belgesinde aynı betik çalışır.
+   =================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+
+  /* ---------- yılbaşı geri sayımı ---------- */
+  var cds=[].slice.call(document.querySelectorAll('[data-ny-cd]'));
+  if(cds.length){
+    var timer=0,lastKey='';
+    var pad=function(n,l){n=String(n);while(n.length<l)n='0'+n;return n;};
+    var tick=function(){
+      clearTimeout(timer);
+      var now=new Date(),y=now.getFullYear();
+      var zero=(now.getMonth()===0&&now.getDate()===1);
+      var showYear=zero?y:y+1;
+      var target=new Date(y+1,0,1);
+      var total=zero?0:Math.max(0,Math.ceil((target-now)/1000));
+      var d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),s=total%60;
+      var vals={d:pad(d,3),h:pad(h,2),m:pad(m,2),s:pad(s,2)},yr=String(showYear);
+      var key=vals.d+vals.h+vals.m+vals.s+yr+(zero?'z':'n');
+      if(key!==lastKey){
+        lastKey=key;
+        for(var i=0;i<cds.length;i++){
+          var cd=cds[i];
+          cd.classList.toggle('ny-zero',zero);
+          var u=cd.querySelectorAll('[data-u]');
+          for(var j=0;j<u.length;j++){
+            var v=vals[u[j].getAttribute('data-u')];
+            if(v!=null&&u[j].textContent!==v)u[j].textContent=v;
+          }
+        }
+        var ys=document.querySelectorAll('.ny-year');
+        for(var k=0;k<ys.length;k++){if(ys[k].textContent!==yr)ys[k].textContent=yr;}
+      }
+      timer=setTimeout(tick,zero?30000:1000-Math.min(920,Date.now()%1000)+8);
+    };
+    tick();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+  }
+
+  /* ---------- kar taneleri ---------- */
+  var isOS=root.classList.contains('ny-os');
+  var host=isOS?(document.querySelector('.desk')||document.body):document.body;
+  if(!host)return;
+  var cv=document.createElement('canvas');
+  cv.className=isOS?'ny-os-snow':'ny-snow';
+  cv.setAttribute('aria-hidden','true');
+  host.appendChild(cv);
+  var ctx=cv.getContext&&cv.getContext('2d');
+  if(!ctx)return;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var reduce=!!(mq&&mq.matches);
+  var flakes=[],W=1,H=1,DPR=1,raf=0,last=0,rt=0,acc=0;
+  var COLORS=['255,255,255','255,255,255','255,255,255','255,230,163','220,235,255','255,244,214'];
+
+  function hiddenMode(){return document.hidden||(!isOS&&root.classList.contains('os-on'));}
+  function size(){
+    var w,h;
+    if(isOS){w=host.clientWidth||window.innerWidth;h=host.clientHeight||window.innerHeight;}
+    else{w=window.innerWidth||root.clientWidth;h=window.innerHeight||root.clientHeight;}
+    W=Math.max(1,w);H=Math.max(1,h);
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    build();
+  }
+  function build(){
+    var lite=root.classList.contains('lite');
+    var n=Math.round(Math.min(110,Math.max(34,(W*H)/12000)));
+    if(lite)n=Math.round(n*.45);
+    if(reduce)n=Math.min(n,34);
+    if(isOS&&window.innerWidth<=760)n=Math.round(n*.7);
+    flakes=[];
+    for(var i=0;i<n;i++){
+      var big=Math.random()<.14;
+      var r=(big?1.5:1)*(1.1+Math.random()*1.6);
+      flakes.push({
+        x:Math.random()*W,y:Math.random()*H,
+        r:r,
+        vy:r*8+8+Math.random()*10,vx:(Math.random()-.5)*8,
+        amp:6+Math.random()*16,ph:Math.random()*6.283,sp:.4+Math.random()*.8,
+        a:.5+Math.random()*.35,
+        ci:Math.random()<.17?(Math.random()<.45?3:4):(Math.random()<.5?0:1+Math.floor(Math.random()*2))
+      });
+    }
+  }
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      if(dt>0){
+        var slow=reduce?.25:1;
+        f.y+=f.vy*dt*slow;
+        f.x+=(f.vx+Math.sin(f.ph+f.y*0.012)*f.amp*0.55)*dt*slow;
+        f.ph+=f.sp*dt;
+        if(f.y-f.r>H){f.y=-f.r*2;f.x=Math.random()*W;}
+        if(f.x<-24)f.x=W+18;else if(f.x>W+24)f.x=-18;
+      }
+      ctx.beginPath();
+      ctx.fillStyle='rgba('+COLORS[f.ci]+','+f.a+')';
+      ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fill();
+      ctx.lineWidth=.8;ctx.strokeStyle='rgba(95,135,185,'+(f.a*.6)+')';ctx.stroke();
+      if(f.r>2.2){
+        ctx.fillStyle='rgba(255,255,255,'+(f.a*.55)+')';
+        ctx.beginPath();ctx.arc(f.x-f.r*.3,f.y-f.r*.3,f.r*.34,0,6.2832);ctx.fill();
+      }
+    }
+  }
+  function loop(t){
+    raf=0;
+    if(hiddenMode())return;
+    var dt=last?Math.min(.05,(t-last)/1000):.016;
+    last=t;
+    var lite=root.classList.contains('lite');
+    if(lite&&!reduce){
+      acc+=dt;
+      if(acc<0.034){raf=requestAnimationFrame(loop);return;}
+      dt=acc;acc=0;
+    }
+    draw(dt);
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){
+    if(reduce){draw(0);return;}
+    if(hiddenMode())return;
+    if(!raf){last=0;acc=0;raf=requestAnimationFrame(loop);}
+  }
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+  size();start();
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){stop();last=0;size();start();},140);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)stop();
+    else {last=0;start();}
+  });
+  if(!isOS&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(root.classList.contains('os-on'))stop();
+      else {last=0;start();}
+    }).observe(root,{attributes:true,attributeFilter:['class']});
+  }
+  if(mq){
+    var onmq=function(){reduce=mq.matches;stop();last=0;size();start();};
+    if(mq.addEventListener)mq.addEventListener('change',onmq);else if(mq.addListener)mq.addListener(onmq);
+  }
+})();
+
+/* ===================================================================
+   Yılbaşı müziği: "Last Christmas" (Wham!) — site açılınca otomatik çalar
+   Tek oynatıcı dış (klasik) belgededir; OS belgesi tepsideki düğmeyle onu yönetir.
+   =================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var isOS=root.classList.contains('ny-os');
+  var SRC='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/59/f2/0a59f205-382d-f0a0-32ac-e7a61ad840d0/mzaf_7929677222644259686.plus.aac.p.m4a';
+  var KEY='andromedia-muzik';
+  var T_PLAY='Last Christmas çalıyor · durdurmak için tıkla';
+  var T_PAUSE='Last Christmas duraklatıldı · çalmak için tıkla';
+  var O_PLAY='Yılbaşı müziğini duraklat';
+  var O_PAUSE='Yılbaşı müziğini çal';
+
+  function paintBtn(el,on,os){
+    if(!el)return;
+    var l=os?(on?O_PLAY:O_PAUSE):(on?T_PLAY:T_PAUSE);
+    el.setAttribute('aria-label',l);
+    el.setAttribute('data-tip',l);
+    if(os){el.setAttribute('title',l);el.setAttribute('aria-pressed',on?'true':'false')}
+    el.classList.toggle('is-on',!!on);
+  }
+
+  if(!isOS){
+    /* ---------- dış belge: tek müzik oynatıcı ---------- */
+    var pill=document.querySelector('[data-ny-mus]');
+    var audio=new Audio();
+    audio.loop=true;audio.preload='auto';audio.volume=.5;audio.src=SRC;
+    var userPaused=false,armed=false,subs=[];
+    try{if(localStorage.getItem(KEY)==='0')userPaused=true}catch(e){}
+    function persist(on){try{if(on)localStorage.removeItem(KEY);else localStorage.setItem(KEY,'0')}catch(e){}}
+    function osFrame(){return document.querySelector('iframe.os-frame')}
+    function isPlaying(){return !audio.paused&&!audio.ended}
+    function notifyFrame(on){
+      var fr=osFrame();if(!fr)return;
+      var direct=false;
+      try{if(fr.contentWindow&&fr.contentWindow.__nyMusicSync){fr.contentWindow.__nyMusicSync(on);direct=true}}catch(e){}
+      if(!direct){try{fr.contentWindow.postMessage({type:'nyMusicState',playing:!!on},'*')}catch(e){}}
+    }
+    function render(on){
+      paintBtn(pill,on,false);
+      notifyFrame(!!on);
+      for(var i=0;i<subs.length;i++){try{subs[i](!!on)}catch(e){}}
+    }
+    function disarm(){
+      if(!armed)return;armed=false;
+      document.removeEventListener('pointerdown',gesture,true);
+      document.removeEventListener('keydown',gesture,true);
+      document.removeEventListener('touchstart',gesture,true);
+      document.removeEventListener('click',gesture,true);
+    }
+    function gesture(e){
+      if(userPaused){disarm();return}
+      var t=e&&e.target;
+      if(t&&t.closest&&t.closest('.ny-mus'))return;
+      attempt();
+    }
+    function arm(){
+      if(armed||userPaused)return;armed=true;
+      document.addEventListener('pointerdown',gesture,true);
+      document.addEventListener('keydown',gesture,true);
+      document.addEventListener('touchstart',gesture,{capture:true,passive:true});
+      document.addEventListener('click',gesture,true);
+    }
+    function attempt(){
+      if(userPaused)return;
+      try{
+        var p=audio.play();
+        if(p&&p.then)p.then(null,function(){if(!userPaused)arm()});
+        else arm();
+      }catch(e){arm()}
+    }
+    function playNow(){
+      userPaused=false;persist(true);attempt();
+    }
+    function pauseNow(){
+      userPaused=true;persist(false);disarm();
+      try{audio.pause()}catch(e){}
+      render(false);
+    }
+    function toggle(){
+      if(audio.paused||audio.ended)playNow();else pauseNow();
+    }
+    function resume(){
+      if(userPaused||!audio.paused)return;
+      attempt();
+    }
+    audio.addEventListener('playing',function(){disarm();render(true)});
+    audio.addEventListener('pause',function(){render(false)});
+    audio.addEventListener('error',function(){render(false)});
+    if(pill)pill.addEventListener('click',function(e){e.preventDefault();toggle()});
+    window.__nyMusic={
+      play:playNow,pause:pauseNow,toggle:toggle,resume:resume,
+      isPlaying:isPlaying,
+      subscribe:function(fn){
+        if(typeof fn!=='function')return function(){};
+        subs.push(fn);try{fn(isPlaying())}catch(e){}
+        return function(){var i=subs.indexOf(fn);if(i>-1)subs.splice(i,1)};
+      }
+    };
+    window.addEventListener('message',function(e){
+      var d=e.data;if(!d||typeof d!=='object')return;
+      var fr=osFrame();
+      if(fr&&e.source&&e.source!==fr.contentWindow)return;
+      if(d.type==='nyMusicToggle')toggle();
+      else if(d.type==='nyMusicResume')resume();
+      else if(d.type==='nyMusicQuery'){
+        if(fr){try{fr.contentWindow.postMessage({type:'nyMusicState',playing:isPlaying()},'*')}catch(err){}}
+      }
+    });
+    function hookFrame(){
+      var fr=osFrame();
+      if(fr&&!fr.__nyHook){fr.__nyHook=true;fr.addEventListener('load',function(){notifyFrame(isPlaying())})}
+    }
+    if(window.MutationObserver){new MutationObserver(hookFrame).observe(document.body,{childList:true});hookFrame()}
+    /* dil değişince i18n öznitelikleri İngilizceye sabitliyor; kendi düğmemizi güncel durumla yeniden boya */
+    window.addEventListener('andromedia:lang',function(){render(isPlaying())});
+    render(false);
+    if(!userPaused)attempt();
+  } else {
+    /* ---------- OS belgesi: tepsi düğmesi dış oynatıcıyı yönetir ---------- */
+    var btn=document.querySelector('[data-ny-os-mus]');
+    if(!btn)return;
+    var state=false;
+    function paint(on){state=!!on;paintBtn(btn,state,true)}
+    window.__nyMusicSync=function(on){paint(on)};
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var ok=false;
+      try{if(parent&&parent.__nyMusic&&parent.__nyMusic.toggle){parent.__nyMusic.toggle();ok=true}}catch(err){}
+      if(!ok){try{parent.postMessage({type:'nyMusicToggle'},'*')}catch(err){}}
+    });
+    window.addEventListener('message',function(e){
+      var d=e.data;if(d&&typeof d==='object'&&d.type==='nyMusicState')paint(!!d.playing);
+    });
+    function nudge(e){
+      if(state)return;
+      var t=e&&e.target;
+      if(t&&t.closest&&t.closest('[data-ny-os-mus]'))return;
+      var ok=false;
+      try{if(parent&&parent.__nyMusic&&parent.__nyMusic.resume){parent.__nyMusic.resume();ok=true}}catch(err){}
+      if(!ok){try{parent.postMessage({type:'nyMusicResume'},'*')}catch(err){}}
+    }
+    window.addEventListener('andromedia:lang',function(){paint(state)});
+    document.addEventListener('pointerdown',nudge,true);
+    document.addEventListener('keydown',nudge,true);
+    document.addEventListener('touchstart',nudge,{capture:true,passive:true});
+    paint(false);
+    var got=false;
+    try{if(parent&&parent.__nyMusic&&parent.__nyMusic.isPlaying){paint(parent.__nyMusic.isPlaying());got=true}}catch(err){}
+    if(!got){try{parent.postMessage({type:'nyMusicQuery'},'*')}catch(err){}}
+  }
+})();
+<\/script>
 </body>
 </html>
 </script>
@@ -10220,6 +11962,316 @@ html[data-theme="koyu"] .choice-block .opt.pkg-card::before{background:linear-gr
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addBtn);else addBtn();
   })();
+</script>
+<button class="ny-mus" type="button" data-ny-mus aria-label="Last Christmas duraklatıldı · çalmak için tıkla" data-tip="Last Christmas duraklatıldı · çalmak için tıkla"><span class="ny-mus-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg></span><span class="ny-mus-meta"><b lang="en">Last Christmas</b><small><span class="ny-mus-on">Çalıyor</span><span class="ny-mus-off">Duraklatıldı</span></small></span><span class="ny-mus-eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+<script id="nyScript">
+/* ===================================================================
+   AndroMedia · Yılbaşı katmanı: yılbaşı geri sayımı + kar taneleri
+   Klasik sayfada ve OS belgesinde aynı betik çalışır.
+   =================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+
+  /* ---------- yılbaşı geri sayımı ---------- */
+  var cds=[].slice.call(document.querySelectorAll('[data-ny-cd]'));
+  if(cds.length){
+    var timer=0,lastKey='';
+    var pad=function(n,l){n=String(n);while(n.length<l)n='0'+n;return n;};
+    var tick=function(){
+      clearTimeout(timer);
+      var now=new Date(),y=now.getFullYear();
+      var zero=(now.getMonth()===0&&now.getDate()===1);
+      var showYear=zero?y:y+1;
+      var target=new Date(y+1,0,1);
+      var total=zero?0:Math.max(0,Math.ceil((target-now)/1000));
+      var d=Math.floor(total/86400),h=Math.floor(total%86400/3600),m=Math.floor(total%3600/60),s=total%60;
+      var vals={d:pad(d,3),h:pad(h,2),m:pad(m,2),s:pad(s,2)},yr=String(showYear);
+      var key=vals.d+vals.h+vals.m+vals.s+yr+(zero?'z':'n');
+      if(key!==lastKey){
+        lastKey=key;
+        for(var i=0;i<cds.length;i++){
+          var cd=cds[i];
+          cd.classList.toggle('ny-zero',zero);
+          var u=cd.querySelectorAll('[data-u]');
+          for(var j=0;j<u.length;j++){
+            var v=vals[u[j].getAttribute('data-u')];
+            if(v!=null&&u[j].textContent!==v)u[j].textContent=v;
+          }
+        }
+        var ys=document.querySelectorAll('.ny-year');
+        for(var k=0;k<ys.length;k++){if(ys[k].textContent!==yr)ys[k].textContent=yr;}
+      }
+      timer=setTimeout(tick,zero?30000:1000-Math.min(920,Date.now()%1000)+8);
+    };
+    tick();
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});
+  }
+
+  /* ---------- kar taneleri ---------- */
+  var isOS=root.classList.contains('ny-os');
+  var host=isOS?(document.querySelector('.desk')||document.body):document.body;
+  if(!host)return;
+  var cv=document.createElement('canvas');
+  cv.className=isOS?'ny-os-snow':'ny-snow';
+  cv.setAttribute('aria-hidden','true');
+  host.appendChild(cv);
+  var ctx=cv.getContext&&cv.getContext('2d');
+  if(!ctx)return;
+  var mq=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+  var reduce=!!(mq&&mq.matches);
+  var flakes=[],W=1,H=1,DPR=1,raf=0,last=0,rt=0,acc=0;
+  var COLORS=['255,255,255','255,255,255','255,255,255','255,230,163','220,235,255','255,244,214'];
+
+  function hiddenMode(){return document.hidden||(!isOS&&root.classList.contains('os-on'));}
+  function size(){
+    var w,h;
+    if(isOS){w=host.clientWidth||window.innerWidth;h=host.clientHeight||window.innerHeight;}
+    else{w=window.innerWidth||root.clientWidth;h=window.innerHeight||root.clientHeight;}
+    W=Math.max(1,w);H=Math.max(1,h);
+    DPR=Math.min(window.devicePixelRatio||1,1.5);
+    cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    build();
+  }
+  function build(){
+    var lite=root.classList.contains('lite');
+    var n=Math.round(Math.min(110,Math.max(34,(W*H)/12000)));
+    if(lite)n=Math.round(n*.45);
+    if(reduce)n=Math.min(n,34);
+    if(isOS&&window.innerWidth<=760)n=Math.round(n*.7);
+    flakes=[];
+    for(var i=0;i<n;i++){
+      var big=Math.random()<.14;
+      var r=(big?1.5:1)*(1.1+Math.random()*1.6);
+      flakes.push({
+        x:Math.random()*W,y:Math.random()*H,
+        r:r,
+        vy:r*8+8+Math.random()*10,vx:(Math.random()-.5)*8,
+        amp:6+Math.random()*16,ph:Math.random()*6.283,sp:.4+Math.random()*.8,
+        a:.5+Math.random()*.35,
+        ci:Math.random()<.17?(Math.random()<.45?3:4):(Math.random()<.5?0:1+Math.floor(Math.random()*2))
+      });
+    }
+  }
+  function draw(dt){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      if(dt>0){
+        var slow=reduce?.25:1;
+        f.y+=f.vy*dt*slow;
+        f.x+=(f.vx+Math.sin(f.ph+f.y*0.012)*f.amp*0.55)*dt*slow;
+        f.ph+=f.sp*dt;
+        if(f.y-f.r>H){f.y=-f.r*2;f.x=Math.random()*W;}
+        if(f.x<-24)f.x=W+18;else if(f.x>W+24)f.x=-18;
+      }
+      ctx.beginPath();
+      ctx.fillStyle='rgba('+COLORS[f.ci]+','+f.a+')';
+      ctx.arc(f.x,f.y,f.r,0,6.2832);
+      ctx.fill();
+      ctx.lineWidth=.8;ctx.strokeStyle='rgba(95,135,185,'+(f.a*.6)+')';ctx.stroke();
+      if(f.r>2.2){
+        ctx.fillStyle='rgba(255,255,255,'+(f.a*.55)+')';
+        ctx.beginPath();ctx.arc(f.x-f.r*.3,f.y-f.r*.3,f.r*.34,0,6.2832);ctx.fill();
+      }
+    }
+  }
+  function loop(t){
+    raf=0;
+    if(hiddenMode())return;
+    var dt=last?Math.min(.05,(t-last)/1000):.016;
+    last=t;
+    var lite=root.classList.contains('lite');
+    if(lite&&!reduce){
+      acc+=dt;
+      if(acc<0.034){raf=requestAnimationFrame(loop);return;}
+      dt=acc;acc=0;
+    }
+    draw(dt);
+    raf=requestAnimationFrame(loop);
+  }
+  function start(){
+    if(reduce){draw(0);return;}
+    if(hiddenMode())return;
+    if(!raf){last=0;acc=0;raf=requestAnimationFrame(loop);}
+  }
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+  size();start();
+  window.addEventListener('resize',function(){
+    clearTimeout(rt);
+    rt=setTimeout(function(){stop();last=0;size();start();},140);
+  });
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)stop();
+    else {last=0;start();}
+  });
+  if(!isOS&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(root.classList.contains('os-on'))stop();
+      else {last=0;start();}
+    }).observe(root,{attributes:true,attributeFilter:['class']});
+  }
+  if(mq){
+    var onmq=function(){reduce=mq.matches;stop();last=0;size();start();};
+    if(mq.addEventListener)mq.addEventListener('change',onmq);else if(mq.addListener)mq.addListener(onmq);
+  }
+})();
+
+/* ===================================================================
+   Yılbaşı müziği: "Last Christmas" (Wham!) — site açılınca otomatik çalar
+   Tek oynatıcı dış (klasik) belgededir; OS belgesi tepsideki düğmeyle onu yönetir.
+   =================================================================== */
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var isOS=root.classList.contains('ny-os');
+  var SRC='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0a/59/f2/0a59f205-382d-f0a0-32ac-e7a61ad840d0/mzaf_7929677222644259686.plus.aac.p.m4a';
+  var KEY='andromedia-muzik';
+  var T_PLAY='Last Christmas çalıyor · durdurmak için tıkla';
+  var T_PAUSE='Last Christmas duraklatıldı · çalmak için tıkla';
+  var O_PLAY='Yılbaşı müziğini duraklat';
+  var O_PAUSE='Yılbaşı müziğini çal';
+
+  function paintBtn(el,on,os){
+    if(!el)return;
+    var l=os?(on?O_PLAY:O_PAUSE):(on?T_PLAY:T_PAUSE);
+    el.setAttribute('aria-label',l);
+    el.setAttribute('data-tip',l);
+    if(os){el.setAttribute('title',l);el.setAttribute('aria-pressed',on?'true':'false')}
+    el.classList.toggle('is-on',!!on);
+  }
+
+  if(!isOS){
+    /* ---------- dış belge: tek müzik oynatıcı ---------- */
+    var pill=document.querySelector('[data-ny-mus]');
+    var audio=new Audio();
+    audio.loop=true;audio.preload='auto';audio.volume=.5;audio.src=SRC;
+    var userPaused=false,armed=false,subs=[];
+    try{if(localStorage.getItem(KEY)==='0')userPaused=true}catch(e){}
+    function persist(on){try{if(on)localStorage.removeItem(KEY);else localStorage.setItem(KEY,'0')}catch(e){}}
+    function osFrame(){return document.querySelector('iframe.os-frame')}
+    function isPlaying(){return !audio.paused&&!audio.ended}
+    function notifyFrame(on){
+      var fr=osFrame();if(!fr)return;
+      var direct=false;
+      try{if(fr.contentWindow&&fr.contentWindow.__nyMusicSync){fr.contentWindow.__nyMusicSync(on);direct=true}}catch(e){}
+      if(!direct){try{fr.contentWindow.postMessage({type:'nyMusicState',playing:!!on},'*')}catch(e){}}
+    }
+    function render(on){
+      paintBtn(pill,on,false);
+      notifyFrame(!!on);
+      for(var i=0;i<subs.length;i++){try{subs[i](!!on)}catch(e){}}
+    }
+    function disarm(){
+      if(!armed)return;armed=false;
+      document.removeEventListener('pointerdown',gesture,true);
+      document.removeEventListener('keydown',gesture,true);
+      document.removeEventListener('touchstart',gesture,true);
+      document.removeEventListener('click',gesture,true);
+    }
+    function gesture(e){
+      if(userPaused){disarm();return}
+      var t=e&&e.target;
+      if(t&&t.closest&&t.closest('.ny-mus'))return;
+      attempt();
+    }
+    function arm(){
+      if(armed||userPaused)return;armed=true;
+      document.addEventListener('pointerdown',gesture,true);
+      document.addEventListener('keydown',gesture,true);
+      document.addEventListener('touchstart',gesture,{capture:true,passive:true});
+      document.addEventListener('click',gesture,true);
+    }
+    function attempt(){
+      if(userPaused)return;
+      try{
+        var p=audio.play();
+        if(p&&p.then)p.then(null,function(){if(!userPaused)arm()});
+        else arm();
+      }catch(e){arm()}
+    }
+    function playNow(){
+      userPaused=false;persist(true);attempt();
+    }
+    function pauseNow(){
+      userPaused=true;persist(false);disarm();
+      try{audio.pause()}catch(e){}
+      render(false);
+    }
+    function toggle(){
+      if(audio.paused||audio.ended)playNow();else pauseNow();
+    }
+    function resume(){
+      if(userPaused||!audio.paused)return;
+      attempt();
+    }
+    audio.addEventListener('playing',function(){disarm();render(true)});
+    audio.addEventListener('pause',function(){render(false)});
+    audio.addEventListener('error',function(){render(false)});
+    if(pill)pill.addEventListener('click',function(e){e.preventDefault();toggle()});
+    window.__nyMusic={
+      play:playNow,pause:pauseNow,toggle:toggle,resume:resume,
+      isPlaying:isPlaying,
+      subscribe:function(fn){
+        if(typeof fn!=='function')return function(){};
+        subs.push(fn);try{fn(isPlaying())}catch(e){}
+        return function(){var i=subs.indexOf(fn);if(i>-1)subs.splice(i,1)};
+      }
+    };
+    window.addEventListener('message',function(e){
+      var d=e.data;if(!d||typeof d!=='object')return;
+      var fr=osFrame();
+      if(fr&&e.source&&e.source!==fr.contentWindow)return;
+      if(d.type==='nyMusicToggle')toggle();
+      else if(d.type==='nyMusicResume')resume();
+      else if(d.type==='nyMusicQuery'){
+        if(fr){try{fr.contentWindow.postMessage({type:'nyMusicState',playing:isPlaying()},'*')}catch(err){}}
+      }
+    });
+    function hookFrame(){
+      var fr=osFrame();
+      if(fr&&!fr.__nyHook){fr.__nyHook=true;fr.addEventListener('load',function(){notifyFrame(isPlaying())})}
+    }
+    if(window.MutationObserver){new MutationObserver(hookFrame).observe(document.body,{childList:true});hookFrame()}
+    /* dil değişince i18n öznitelikleri İngilizceye sabitliyor; kendi düğmemizi güncel durumla yeniden boya */
+    window.addEventListener('andromedia:lang',function(){render(isPlaying())});
+    render(false);
+    if(!userPaused)attempt();
+  } else {
+    /* ---------- OS belgesi: tepsi düğmesi dış oynatıcıyı yönetir ---------- */
+    var btn=document.querySelector('[data-ny-os-mus]');
+    if(!btn)return;
+    var state=false;
+    function paint(on){state=!!on;paintBtn(btn,state,true)}
+    window.__nyMusicSync=function(on){paint(on)};
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var ok=false;
+      try{if(parent&&parent.__nyMusic&&parent.__nyMusic.toggle){parent.__nyMusic.toggle();ok=true}}catch(err){}
+      if(!ok){try{parent.postMessage({type:'nyMusicToggle'},'*')}catch(err){}}
+    });
+    window.addEventListener('message',function(e){
+      var d=e.data;if(d&&typeof d==='object'&&d.type==='nyMusicState')paint(!!d.playing);
+    });
+    function nudge(e){
+      if(state)return;
+      var t=e&&e.target;
+      if(t&&t.closest&&t.closest('[data-ny-os-mus]'))return;
+      var ok=false;
+      try{if(parent&&parent.__nyMusic&&parent.__nyMusic.resume){parent.__nyMusic.resume();ok=true}}catch(err){}
+      if(!ok){try{parent.postMessage({type:'nyMusicResume'},'*')}catch(err){}}
+    }
+    window.addEventListener('andromedia:lang',function(){paint(state)});
+    document.addEventListener('pointerdown',nudge,true);
+    document.addEventListener('keydown',nudge,true);
+    document.addEventListener('touchstart',nudge,{capture:true,passive:true});
+    paint(false);
+    var got=false;
+    try{if(parent&&parent.__nyMusic&&parent.__nyMusic.isPlaying){paint(parent.__nyMusic.isPlaying());got=true}}catch(err){}
+    if(!got){try{parent.postMessage({type:'nyMusicQuery'},'*')}catch(err){}}
+  }
+})();
 </script>
 </body>
 </html>
