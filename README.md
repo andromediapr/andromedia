@@ -26,6 +26,8 @@ Depo, yayındaki sitenin dağıtım paketini içerir:
 | Dosya | Açıklama |
 | --- | --- |
 | `index.html` | Tek dosyada çalışan sitenin tamamı (HTML + CSS + JS + gömülü görseller) |
+| `fotograflama.html`, `video-kurgu.html`, `canli-paylasim.html`, `etkinlik-it.html` | Hizmet sayfaları (SEO) |
+| `referanslar.html` | Vaka / referans sayfası |
 | `404.html`, `tesekkurler.html`, `yuz-tarama.html` | Yardımcı ve arama motoruna kapalı sayfalar |
 | `gizlilik.html`, `kullanim-kosullari.html` | Yasal metinler |
 | `robots.txt`, `sitemap.xml` | Arama motoru yönlendirmeleri |
@@ -61,8 +63,10 @@ Tarayıcıda `http://127.0.0.1:8765/index.html` adresini açın.
 
 ## Arama motoru (SEO) notları
 
-- `index.html` başlığında canonical, Open Graph, Twitter Card, `Organizasyon / ProfessionalService`, `WebSite`, `WebPage` ve `FAQPage` (SSS) yapılandırılmış verileri bulunur.
-- `sitemap.xml` ana sayfa ve iki yasal sayfayı listeler.
+- `index.html` başlığında canonical, Open Graph, Twitter Card, `Organization`/`ProfessionalService`, `WebSite`, `WebPage` ve `FAQPage` (SSS) yapılandırılmış verileri bulunur.
+- `fotograflama.html`, `video-kurgu.html`, `canli-paylasim.html`, `etkinlik-it.html` hizmet sayfaları; her biri `Service` + `WebPage` + `BreadcrumbList` JSON-LD'si taşır.
+- `referanslar.html` gerçek vaka çalışmasını listeler.
+- `sitemap.xml` ana sayfa, dört hizmet sayfası, referans ve iki yasal sayfayı listeler.
 - `robots.txt`; `tesekkurler.html`, `yuz-tarama.html` ve `yuzler.json` yollarını taramaya kapatır.
 - `google*.html` dosyası Search Console mülkiyet doğrulaması içindir.
 - `GOATCOUNTER` sabiti `index.html` içinde boştur; ücretsiz GoatCounter hesabı açıldığında kullanıcı adı yazılarak çerezsiz trafik ölçümü etkinleştirilebilir.
